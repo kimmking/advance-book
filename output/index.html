@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>程序员的进阶书 · 构建索引</title><style>
+:root{
+  --paper:#fbf8f1; --ink:#2f2b26; --ink-soft:#57503f; --rule:#ddd4bd;
+  --accent:#8a6d3b; --code-bg:#f2ecdd;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:#efe9db; color:var(--ink);
+  font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+  font-size:17px; line-height:1.9;
+}
+.page{
+  max-width:820px; margin:0 auto; background:var(--paper);
+  padding:72px 76px 96px; box-shadow:0 1px 24px rgba(80,66,40,.14);
+}
+.book-head{border-bottom:2px solid var(--rule); padding-bottom:26px; margin-bottom:40px}
+.book-head .series{font-family:"PingFang SC","Hiragino Sans GB",sans-serif; font-size:13px;
+  letter-spacing:.22em; color:var(--accent); text-transform:uppercase}
+.book-head h1{font-size:34px; line-height:1.35; margin:14px 0 8px; font-weight:700}
+.book-head .sub{font-family:"PingFang SC",sans-serif; font-size:14px; color:var(--ink-soft)}
+nav.toc{font-family:"PingFang SC",sans-serif; font-size:14px; background:#f6f1e3;
+  border:1px solid var(--rule); padding:22px 26px; margin:0 0 54px}
+nav.toc h2{font-size:14px; letter-spacing:.16em; margin:0 0 12px; color:var(--accent); font-weight:600}
+nav.toc ol{margin:0; padding-left:0; list-style:none}
+nav.toc li{margin:4px 0; line-height:1.55}
+nav.toc a{color:var(--ink); text-decoration:none; border-bottom:1px dotted transparent}
+nav.toc a:hover{color:var(--accent); border-bottom-color:#c4b795}
+nav.toc .lv1{margin-top:9px; font-weight:600}
+nav.toc .lv2{padding-left:20px; font-size:13px; color:var(--ink-soft); font-weight:400}
+nav.toc .lv2 a{color:var(--ink-soft)}
+article h1{font-size:28px; line-height:1.4; margin:64px 0 8px; padding-top:30px;
+  border-top:1px solid var(--rule); font-weight:700}
+article h1:first-child{margin-top:0; border-top:none; padding-top:0}
+article h2{font-size:21px; line-height:1.5; margin:44px 0 12px; font-weight:700; color:#3a3227}
+article h3{font-size:17.5px; margin:30px 0 10px; font-weight:700; color:#4a3f2e}
+article h2::before{content:""; display:inline-block; width:6px; height:6px; background:var(--accent);
+  vertical-align:middle; margin-right:10px; transform:translateY(-2px)}
+p{margin:0 0 18px; text-align:justify}
+strong{font-weight:700; color:#241f19}
+em{font-style:normal; border-bottom:1px solid #cfc2a3}
+blockquote{
+  margin:22px 0; padding:14px 22px; border-left:3px solid var(--accent);
+  background:#f7f2e4; color:var(--ink-soft); font-size:16px;
+}
+blockquote p:last-child{margin-bottom:0}
+ul,ol{margin:0 0 18px; padding-left:26px}
+li{margin:7px 0}
+li>p{margin:0}
+table{border-collapse:collapse; width:100%; margin:24px 0; font-size:15px;
+  font-family:"PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.7}
+th,td{border:1px solid var(--rule); padding:9px 12px; text-align:left; vertical-align:top}
+th{background:#f2ecdd; font-weight:600; color:#3a3227}
+tbody tr:nth-child(even){background:#fdfbf5}
+code{font-family:"SF Mono",Menlo,Consolas,monospace; font-size:.88em;
+  background:var(--code-bg); padding:1px 5px; border-radius:3px}
+pre{background:#f4efe1; border:1px solid var(--rule); padding:16px 18px; overflow:auto;
+  margin:20px 0; line-height:1.65}
+pre code{background:none; padding:0; font-size:13px}
+hr{border:none; border-top:1px solid var(--rule); margin:40px 0}
+svg{display:block; max-width:100%; height:auto; margin:26px auto}
+figure{margin:26px 0}
+a{color:#7a5c2e}
+.section-note{font-family:"PingFang SC",sans-serif; font-size:13px; color:var(--ink-soft)}
+@media print{
+  body{background:#fff; font-size:11.5pt}
+  .page{box-shadow:none; margin:0; padding:0 14mm; max-width:none}
+  nav.toc{page-break-after:always}
+  article h1{page-break-before:always}
+  article h1:first-child{page-break-before:auto}
+  h2,h3{page-break-after:avoid}
+  table,blockquote,svg{page-break-inside:avoid}
+}
+@media (max-width:700px){
+  .page{padding:34px 20px 60px}
+  body{font-size:16px}
+  .book-head h1{font-size:26px}
+}
+</style></head>
+<body><div class="page">
+<header class="book-head"><div class="series">程序员的进阶书</div>
+<h1>构建索引</h1><div class="sub">本页由 tools/build.py 生成，列出当前已构建的全部册</div></header>
+<article><ul><li><a href="v1-行业定位.html">第一册 行业定位：认清社会、行业、职业与自我</a></li><li><a href="v2-工程难题.html">第二册 工程难题：软件为什么难做，怎样才算做好</a></li><li><a href="v3-团队困境.html">第三册 团队困境：从写代码到带团队</a></li><li><a href="v4-设计悖论.html">第四册 设计悖论：架构决策与系统演进</a></li><li><a href="v5-其他讨论.html">第五册 其他讨论：学习、影响力与长期主义</a></li></ul>
+<p class="section-note">尚未开始正文的册，其设计见 docs/ 下的详细设计文件。</p>
+</article></div></body></html>

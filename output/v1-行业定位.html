@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>程序员的进阶书 · 第一册 行业定位：认清社会、行业、职业与自我</title>
+<style>
+:root{
+  --paper:#fbf8f1; --ink:#2f2b26; --ink-soft:#57503f; --rule:#ddd4bd;
+  --accent:#8a6d3b; --code-bg:#f2ecdd;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:#efe9db; color:var(--ink);
+  font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+  font-size:17px; line-height:1.9;
+}
+.page{
+  max-width:820px; margin:0 auto; background:var(--paper);
+  padding:72px 76px 96px; box-shadow:0 1px 24px rgba(80,66,40,.14);
+}
+.book-head{border-bottom:2px solid var(--rule); padding-bottom:26px; margin-bottom:40px}
+.book-head .series{font-family:"PingFang SC","Hiragino Sans GB",sans-serif; font-size:13px;
+  letter-spacing:.22em; color:var(--accent); text-transform:uppercase}
+.book-head h1{font-size:34px; line-height:1.35; margin:14px 0 8px; font-weight:700}
+.book-head .sub{font-family:"PingFang SC",sans-serif; font-size:14px; color:var(--ink-soft)}
+nav.toc{font-family:"PingFang SC",sans-serif; font-size:14px; background:#f6f1e3;
+  border:1px solid var(--rule); padding:22px 26px; margin:0 0 54px}
+nav.toc h2{font-size:14px; letter-spacing:.16em; margin:0 0 12px; color:var(--accent); font-weight:600}
+nav.toc ol{margin:0; padding-left:0; list-style:none}
+nav.toc li{margin:4px 0; line-height:1.55}
+nav.toc a{color:var(--ink); text-decoration:none; border-bottom:1px dotted transparent}
+nav.toc a:hover{color:var(--accent); border-bottom-color:#c4b795}
+nav.toc .lv1{margin-top:9px; font-weight:600}
+nav.toc .lv2{padding-left:20px; font-size:13px; color:var(--ink-soft); font-weight:400}
+nav.toc .lv2 a{color:var(--ink-soft)}
+article h1{font-size:28px; line-height:1.4; margin:64px 0 8px; padding-top:30px;
+  border-top:1px solid var(--rule); font-weight:700}
+article h1:first-child{margin-top:0; border-top:none; padding-top:0}
+article h2{font-size:21px; line-height:1.5; margin:44px 0 12px; font-weight:700; color:#3a3227}
+article h3{font-size:17.5px; margin:30px 0 10px; font-weight:700; color:#4a3f2e}
+article h2::before{content:""; display:inline-block; width:6px; height:6px; background:var(--accent);
+  vertical-align:middle; margin-right:10px; transform:translateY(-2px)}
+p{margin:0 0 18px; text-align:justify}
+strong{font-weight:700; color:#241f19}
+em{font-style:normal; border-bottom:1px solid #cfc2a3}
+blockquote{
+  margin:22px 0; padding:14px 22px; border-left:3px solid var(--accent);
+  background:#f7f2e4; color:var(--ink-soft); font-size:16px;
+}
+blockquote p:last-child{margin-bottom:0}
+ul,ol{margin:0 0 18px; padding-left:26px}
+li{margin:7px 0}
+li>p{margin:0}
+table{border-collapse:collapse; width:100%; margin:24px 0; font-size:15px;
+  font-family:"PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.7}
+th,td{border:1px solid var(--rule); padding:9px 12px; text-align:left; vertical-align:top}
+th{background:#f2ecdd; font-weight:600; color:#3a3227}
+tbody tr:nth-child(even){background:#fdfbf5}
+code{font-family:"SF Mono",Menlo,Consolas,monospace; font-size:.88em;
+  background:var(--code-bg); padding:1px 5px; border-radius:3px}
+pre{background:#f4efe1; border:1px solid var(--rule); padding:16px 18px; overflow:auto;
+  margin:20px 0; line-height:1.65}
+pre code{background:none; padding:0; font-size:13px}
+hr{border:none; border-top:1px solid var(--rule); margin:40px 0}
+svg{display:block; max-width:100%; height:auto; margin:26px auto}
+figure{margin:26px 0}
+a{color:#7a5c2e}
+.section-note{font-family:"PingFang SC",sans-serif; font-size:13px; color:var(--ink-soft)}
+@media print{
+  body{background:#fff; font-size:11.5pt}
+  .page{box-shadow:none; margin:0; padding:0 14mm; max-width:none}
+  nav.toc{page-break-after:always}
+  article h1{page-break-before:always}
+  article h1:first-child{page-break-before:auto}
+  h2,h3{page-break-after:avoid}
+  table,blockquote,svg{page-break-inside:avoid}
+}
+@media (max-width:700px){
+  .page{padding:34px 20px 60px}
+  body{font-size:16px}
+  .book-head h1{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="book-head">
+  <div class="series">程序员的进阶书 · 第一册</div>
+  <h1>行业定位：认清社会、行业、职业与自我</h1>
+  <div class="sub">源码：manuscript/v1/ · 构建：tools/build.py · 本文件为自动生成的阅读稿</div>
+</header>
+<nav class="toc"><h2>目录</h2><ol>
+<li class="lv1"><a href="#导言-为什么先要认清位置">导言　为什么先要认清位置</a></li>
+<li class="lv2"><a href="#四层坐标">四层坐标</a></li>
+<li class="lv2"><a href="#一个反直觉的结论">一个反直觉的结论</a></li>
+<li class="lv2"><a href="#怎么读这一册">怎么读这一册</a></li>
+<li class="lv2"><a href="#一句提醒">一句提醒</a></li>
+<li class="lv1"><a href="#第-1-章-手艺人-程序员是这个时代的手艺人">第 1 章　手艺人：程序员是这个时代的手艺人</a></li>
+<li class="lv2"><a href="#1-1-缝纫机与格子间">1.1 缝纫机与格子间</a></li>
+<li class="lv2"><a href="#1-2-什么叫-手艺人">1.2 什么叫"手艺人"</a></li>
+<li class="lv2"><a href="#1-3-技术红利在衰退-但还在">1.3 技术红利在衰退，但还在</a></li>
+<li class="lv2"><a href="#1-4-手艺也会贬值-三种方式">1.4 手艺也会贬值：三种方式</a></li>
+<li class="lv2"><a href="#1-5-管理预期-而不是放弃预期">1.5 管理预期，而不是放弃预期</a></li>
+<li class="lv2"><a href="#1-6-技术是程序员唯一的核心能力">1.6 技术是程序员唯一的核心能力</a></li>
+<li class="lv2"><a href="#1-7-时间给我们的两件事">1.7 时间给我们的两件事</a></li>
+<li class="lv1"><a href="#第-2-章-程序的价值-为什么我们需要软件">第 2 章　程序的价值：为什么我们需要软件</a></li>
+<li class="lv2"><a href="#2-1-一次改变认知的对话">2.1 一次改变认知的对话</a></li>
+<li class="lv2"><a href="#2-2-四个阶段-四次消灭约束">2.2 四个阶段，四次消灭约束</a></li>
+<li class="lv2"><a href="#2-3-第五个阶段">2.3 第五个阶段？</a></li>
+<li class="lv2"><a href="#2-4-价值的判据-有用-且有人用">2.4 价值的判据：有用，且有人用</a></li>
+<li class="lv2"><a href="#2-5-反例-上线就没人用的系统">2.5 反例：上线就没人用的系统</a></li>
+<li class="lv1"><a href="#第-3-章-重构中的坐标-当-实现-被商品化">第 3 章　重构中的坐标：当"实现"被商品化</a></li>
+<li class="lv2"><a href="#3-1-三个场景">3.1 三个场景</a></li>
+<li class="lv2"><a href="#3-2-被商品化的是-实现">3.2 被商品化的是"实现"</a></li>
+<li class="lv2"><a href="#3-3-没有被商品化的四件事">3.3 没有被商品化的四件事</a></li>
+<li class="lv2"><a href="#3-4-能力迁移表">3.4 能力迁移表</a></li>
+<li class="lv2"><a href="#3-5-三条应对-向上游-向深处-向跨界">3.5 三条应对：向上游、向深处、向跨界</a></li>
+<li class="lv2"><a href="#3-6-这是判断-不是预测">3.6 这是判断，不是预测</a></li>
+<li class="lv1"><a href="#第-4-章-软件不是行业-it-服务于具体行业">第 4 章　软件不是行业：IT 服务于具体行业</a></li>
+<li class="lv2"><a href="#4-1-一个持续了好几年的误会">4.1 一个持续了好几年的误会</a></li>
+<li class="lv2"><a href="#4-2-技术是提高生产力的手段-落进场景才等于价值">4.2 技术是提高生产力的手段，落进场景才等于价值</a></li>
+<li class="lv2"><a href="#4-3-it-作为一个通用基础设施-可以重构一切行业">4.3 IT 作为一个通用基础设施，可以重构一切行业</a></li>
+<li class="lv2"><a href="#4-4-技术是业务的伴生品">4.4 技术是业务的伴生品</a></li>
+<li class="lv2"><a href="#4-5-怎么判断一个行业处在生命的哪一段">4.5 怎么判断一个行业处在生命的哪一段</a></li>
+<li class="lv2"><a href="#4-6-对择业的三条指导">4.6 对择业的三条指导</a></li>
+<li class="lv1"><a href="#第-5-章-成本部门-开发为什么没有话语权">第 5 章　成本部门：开发为什么没有话语权</a></li>
+<li class="lv2"><a href="#5-1-声音最小的部门">5.1 声音最小的部门</a></li>
+<li class="lv2"><a href="#5-2-结构性弱势-你在财务上被定义成成本">5.2 结构性弱势：你在财务上被定义成成本</a></li>
+<li class="lv2"><a href="#5-3-业技鸿沟-我们自己也有一半责任">5.3 业技鸿沟：我们自己也有一半责任</a></li>
+<li class="lv2"><a href="#5-4-第一步-支撑-从业务角度思考问题">5.4 第一步：支撑——从业务角度思考问题</a></li>
+<li class="lv2"><a href="#5-5-第二步-促进-把资源矛盾上移到该去的层面">5.5 第二步：促进——把资源矛盾上移到该去的层面</a></li>
+<li class="lv2"><a href="#5-6-第三步-引领-用技术创造新的市场">5.6 第三步：引领——用技术创造新的市场</a></li>
+<li class="lv2"><a href="#5-7-翻译练习-把技术动作换成业务语言">5.7 翻译练习：把技术动作换成业务语言</a></li>
+<li class="lv2"><a href="#5-8-三级跳-支撑-促进-引领">5.8 三级跳：支撑、促进、引领</a></li>
+<li class="lv1"><a href="#第-6-章-产业链上的位置-甲方-乙方-大厂-创业">第 6 章　产业链上的位置：甲方、乙方、大厂、创业</a></li>
+<li class="lv2"><a href="#6-1-同一个我-五个价签">6.1 同一个我，五个价签</a></li>
+<li class="lv2"><a href="#6-2-产业链剖面">6.2 产业链剖面</a></li>
+<li class="lv2"><a href="#6-3-五类位置的收益结构">6.3 五类位置的收益结构</a></li>
+<li class="lv2"><a href="#6-4-大厂-确定性收益与螺丝钉风险">6.4 大厂：确定性收益与螺丝钉风险</a></li>
+<li class="lv2"><a href="#6-5-创业-期权-成长速度与生存率">6.5 创业：期权、成长速度与生存率</a></li>
+<li class="lv2"><a href="#6-6-甲方-it-与乙方-外包-稳定与密度的交换">6.6 甲方 IT 与乙方、外包：稳定与密度的交换</a></li>
+<li class="lv2"><a href="#6-7-地域与远程-算时薪-不算月薪">6.7 地域与远程：算时薪，不算月薪</a></li>
+<li class="lv2"><a href="#6-8-我待过的三个位置">6.8 我待过的三个位置</a></li>
+<li class="lv2"><a href="#6-9-位置不是终身制-三段式路径">6.9 位置不是终身制：三段式路径</a></li>
+<li class="lv1"><a href="#第-7-章-职业观-选择大于努力-努力决定下限">第 7 章　职业观：选择大于努力，努力决定下限</a></li>
+<li class="lv2"><a href="#7-1-职业观是一套标准-不是一句口号">7.1 职业观是一套标准，不是一句口号</a></li>
+<li class="lv2"><a href="#7-2-职业机会-这个行业还没固化">7.2 职业机会：这个行业还没固化</a></li>
+<li class="lv2"><a href="#7-3-卷的错觉-不是行业卷了-是大家进步了">7.3 卷的错觉：不是行业卷了，是大家进步了</a></li>
+<li class="lv2"><a href="#7-4-职业选择的错觉-你换的可能只是打扫的地点">7.4 职业选择的错觉：你换的可能只是打扫的地点</a></li>
+<li class="lv2"><a href="#7-5-技术和业务的围城">7.5 技术和业务的围城</a></li>
+<li class="lv2"><a href="#7-6-我的-两个半行业">7.6 我的"两个半行业"</a></li>
+<li class="lv2"><a href="#7-7-怎么形成自己的职业观-三步">7.7 怎么形成自己的职业观：三步</a></li>
+<li class="lv1"><a href="#第-8-章-生涯变动-跳槽-转型与裸辞的正确姿势">第 8 章　生涯变动：跳槽、转型与裸辞的正确姿势</a></li>
+<li class="lv2"><a href="#8-1-找工作跟谈恋爱一样">8.1 找工作跟谈恋爱一样</a></li>
+<li class="lv2"><a href="#8-2-五种提问-五种逃避">8.2 五种提问，五种逃避</a></li>
+<li class="lv2"><a href="#8-3-换工作前的四问">8.3 换工作前的四问</a></li>
+<li class="lv2"><a href="#8-4-裸辞的账-要算清楚">8.4 裸辞的账，要算清楚</a></li>
+<li class="lv2"><a href="#8-5-转型的正确姿势-先验证-再投入">8.5 转型的正确姿势：先验证，再投入</a></li>
+<li class="lv2"><a href="#8-6-冬天怎么过-四条建议">8.6 冬天怎么过：四条建议</a></li>
+<li class="lv2"><a href="#8-7-六项清单-给一个-offer-打分">8.7 六项清单：给一个 offer 打分</a></li>
+<li class="lv2"><a href="#8-8-两个同学的对照-同样想走-答案相反">8.8 两个同学的对照：同样想走，答案相反</a></li>
+<li class="lv1"><a href="#第-9-章-时间的账本-年龄曲线-机会成本与复利">第 9 章　时间的账本：年龄曲线、机会成本与复利</a></li>
+<li class="lv2"><a href="#9-1-两条曲线">9.1 两条曲线</a></li>
+<li class="lv2"><a href="#9-2-三个年龄节点-讲结构-不讲宿命">9.2 三个年龄节点：讲结构，不讲宿命</a></li>
+<li class="lv2"><a href="#9-3-机会成本-四个选择的四年账">9.3 机会成本：四个选择的四年账</a></li>
+<li class="lv2"><a href="#9-4-可迁移资产盘点">9.4 可迁移资产盘点</a></li>
+<li class="lv2"><a href="#9-5-复利从哪里来-可复用产出">9.5 复利从哪里来：可复用产出</a></li>
+<li class="lv2"><a href="#9-6-反脆弱-三条降低单点依赖的配置">9.6 反脆弱：三条降低单点依赖的配置</a></li>
+<li class="lv2"><a href="#9-7-一张三年表">9.7 一张三年表</a></li>
+<li class="lv1"><a href="#第-10-章-角色的多样-你在几重身份里切换">第 10 章　角色的多样：你在几重身份里切换</a></li>
+<li class="lv2"><a href="#10-1-角色是一组期望-不是一顶帽子">10.1 角色是一组期望，不是一顶帽子</a></li>
+<li class="lv2"><a href="#10-2-五重角色">10.2 五重角色</a></li>
+<li class="lv2"><a href="#10-3-角色随场景切换">10.3 角色随场景切换</a></li>
+<li class="lv2"><a href="#10-4-边缘岗位怎么破局">10.4 边缘岗位怎么破局</a></li>
+<li class="lv2"><a href="#10-5-接纳自己-人生蜕变的最大里程碑">10.5 接纳自己：人生蜕变的最大里程碑</a></li>
+<li class="lv2"><a href="#10-6-fake-it-make-it-可以装姿态-不能装结果">10.6 Fake it, Make it：可以装姿态，不能装结果</a></li>
+<li class="lv2"><a href="#10-7-角色切换的税">10.7 角色切换的税</a></li>
+<li class="lv1"><a href="#第-11-章-能力的矩阵-技术-产品-业务-管理">第 11 章　能力的矩阵：技术、产品、业务、管理</a></li>
+<li class="lv2"><a href="#11-1-技术有两个层次-方案与技巧">11.1 技术有两个层次：方案与技巧</a></li>
+<li class="lv2"><a href="#11-2-四个维度">11.2 四个维度</a></li>
+<li class="lv2"><a href="#11-3-矩阵怎么读-不同职级-要的是不同组合">11.3 矩阵怎么读：不同职级，要的是不同组合</a></li>
+<li class="lv2"><a href="#11-4-长板-短板与角色的接口">11.4 长板、短板与角色的接口</a></li>
+<li class="lv2"><a href="#11-5-技术热情的真相">11.5 技术热情的真相</a></li>
+<li class="lv2"><a href="#11-6-四维怎么练-一年的最小动作">11.6 四维怎么练：一年的最小动作</a></li>
+<li class="lv2"><a href="#11-7-能力如何被验证">11.7 能力如何被验证</a></li>
+<li class="lv1"><a href="#第-12-章-价值的度量-个人价值-岗位价值-贡献价值">第 12 章　价值的度量：个人价值、岗位价值、贡献价值</a></li>
+<li class="lv2"><a href="#12-1-三价值模型">12.1 三价值模型</a></li>
+<li class="lv2"><a href="#12-2-为什么-我很努力-不构成价格">12.2 为什么"我很努力"不构成价格</a></li>
+<li class="lv2"><a href="#12-3-三个市场-三个价签">12.3 三个市场，三个价签</a></li>
+<li class="lv2"><a href="#12-4-头部-30-10-的量化含义">12.4 头部 30% / 10% 的量化含义</a></li>
+<li class="lv2"><a href="#12-5-涨薪的三条路径">12.5 涨薪的三条路径</a></li>
+<li class="lv2"><a href="#12-6-自评量表-四坐标-五问">12.6 自评量表：四坐标 × 五问</a></li>
+<li class="lv2"><a href="#12-7-收尾-把四个坐标合成一句话">12.7 收尾：把四个坐标合成一句话</a></li>
+<li class="lv1"><a href="#附录-一页纸速查与书单">附录　一页纸速查与书单</a></li>
+<li class="lv2"><a href="#附录-a-十二句话">附录 A　十二句话</a></li>
+<li class="lv2"><a href="#附录-b-书单">附录 B　书单</a></li>
+<li class="lv2"><a href="#附录-c-职场新人自检-16-条">附录 C　职场新人自检 16 条</a></li>
+</ol></nav>
+<article>
+<h1 id="导言-为什么先要认清位置">导言　为什么先要认清位置</h1>
+<p>这套书有五册，第一册讲的不是技术，是位置。</p>
+<p>很多人会觉得奇怪：一本给程序员的书，为什么不从代码、框架、架构讲起，反而先讲社会、行业、职业这些"虚"的东西？</p>
+<p>因为绝大多数技术上的努力，最后都被位置问题抵消了。</p>
+<p>我见过技术很好的人，在一个正在消失的行业里苦熬十年，代码越写越漂亮，市场价越来越低；也见过技术一般的人，误打误撞站在一条上行的赛道上，三年就拿到了别人十年的回报。前者不是不努力，后者也不是更聪明，差别在于<strong>他们对自己所处的位置，判断得不一样</strong>。</p>
+<p>所以第一册只做一件事：给你四个坐标。</p>
+<svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四个坐标相乘决定你的价格">
+  <rect x="0" y="0" width="880" height="300" fill="#fbf8f1"/>
+  <text x="30" y="34" font-family="Songti SC, serif" font-size="18" fill="#3a3a3a" font-weight="bold">你值多少 ≈ 时代 × 赛道 × 位置 × 能力</text>
+  <g font-family="PingFang SC, sans-serif">
+    <rect x="34" y="60" width="180" height="150" rx="8" fill="#fffdf7" stroke="#c9bfa4"/>
+    <text x="124" y="92" font-size="15" fill="#8a6d3b" text-anchor="middle" font-weight="bold">社会</text>
+    <text x="124" y="120" font-size="12.5" fill="#3a3a3a" text-anchor="middle">这个时代还需不需要</text>
+    <text x="124" y="140" font-size="12.5" fill="#3a3a3a" text-anchor="middle">我们这种手艺人</text>
+    <text x="124" y="176" font-size="11.5" fill="#8a6d3b" text-anchor="middle">第 1–3 章</text>
+
+    <text x="228" y="145" font-size="18" fill="#a89b7c" text-anchor="middle">×</text>
+
+    <rect x="244" y="60" width="180" height="150" rx="8" fill="#fffdf7" stroke="#c9bfa4"/>
+    <text x="334" y="92" font-size="15" fill="#8a6d3b" text-anchor="middle" font-weight="bold">行业</text>
+    <text x="334" y="120" font-size="12.5" fill="#3a3a3a" text-anchor="middle">我在哪条产业链</text>
+    <text x="334" y="140" font-size="12.5" fill="#3a3a3a" text-anchor="middle">的哪一节</text>
+    <text x="334" y="176" font-size="11.5" fill="#8a6d3b" text-anchor="middle">第 4–6 章</text>
+
+    <text x="438" y="145" font-size="18" fill="#a89b7c" text-anchor="middle">×</text>
+
+    <rect x="454" y="60" width="180" height="150" rx="8" fill="#fffdf7" stroke="#c9bfa4"/>
+    <text x="544" y="92" font-size="15" fill="#8a6d3b" text-anchor="middle" font-weight="bold">职业</text>
+    <text x="544" y="120" font-size="12.5" fill="#3a3a3a" text-anchor="middle">我在这条路上</text>
+    <text x="544" y="140" font-size="12.5" fill="#3a3a3a" text-anchor="middle">走得对不对</text>
+    <text x="544" y="176" font-size="11.5" fill="#8a6d3b" text-anchor="middle">第 7–9 章</text>
+
+    <text x="648" y="145" font-size="18" fill="#a89b7c" text-anchor="middle">×</text>
+
+    <rect x="664" y="60" width="180" height="150" rx="8" fill="#fffdf7" stroke="#c9bfa4"/>
+    <text x="754" y="92" font-size="15" fill="#8a6d3b" text-anchor="middle" font-weight="bold">自我</text>
+    <text x="754" y="120" font-size="12.5" fill="#3a3a3a" text-anchor="middle">我手里到底</text>
+    <text x="754" y="140" font-size="12.5" fill="#3a3a3a" text-anchor="middle">有什么</text>
+    <text x="754" y="176" font-size="11.5" fill="#8a6d3b" text-anchor="middle">第 10–12 章</text>
+  </g>
+  <text x="30" y="248" font-family="PingFang SC, sans-serif" font-size="13" fill="#6b6355">这是乘法，不是加法：任何一个坐标为零，乘积就是零。</text>
+  <text x="30" y="276" font-family="PingFang SC, sans-serif" font-size="13" fill="#6b6355">技术能力再强，放错了坐标，也只能拿到一条很平的天花板。</text>
+</svg>
+<h2 id="四层坐标">四层坐标</h2>
+<p><strong>社会。</strong> 我们这一行值不值钱，先看这个时代还需不需要"用程序解决问题"的人。这不是宿命论，是前提。前提变了，个体的努力方向就得跟着变。</p>
+<p><strong>行业。</strong> 软件不是一个行业，它寄生在金融、制造、零售、医疗这些具体行业里。你所在的行业上行还是下行，比你的技术水平更能决定你的收入曲线。</p>
+<p><strong>职业。</strong> 同一个行业里，走技术路线、产品路线、管理路线，是三条不同的路。每条路的天花板、坑、节奏都不一样。</p>
+<p><strong>自我。</strong> 你手里有什么——技术深度、业务理解、表达能力、组织能力。这是唯一你能直接改变的一层，但它的价值完全由前三层定价。</p>
+<h2 id="一个反直觉的结论">一个反直觉的结论</h2>
+<p>初稿写到这里时，只有认知，没有落点。修订时补上第 12 章，是因为必须回答一个读者一定会问的问题：</p>
+<blockquote><p>说了这么多，那我怎么知道我现在值多少钱？怎么才能更值钱？</p></blockquote>
+<p>答案是三层价值模型：<strong>个人价值（你有什么）、岗位价值（这个位置要什么）、贡献价值（你交付了什么）</strong>。三者交集越大，你的议价能力越强。这个模型在全书的别的册里还会出现两次——第三册从管理者的角度讲怎么给团队分钱，第五册从个人的角度讲怎么让价值被看见。</p>
+<p>同一把尺子量三次，你才知道它是准的。</p>
+<h2 id="怎么读这一册">怎么读这一册</h2>
+<p>三种读法，任选：</p>
+<ol><li><strong>顺读</strong>：从第 1 章到第 12 章，按社会—行业—职业—自我的顺序，把坐标建起来。</li><li><strong>问题读法</strong>：焦虑年龄看第 9 章，纠结跳槽看第 8 章，怀疑这行看第 1 章和第 3 章，觉得自己没价值看第 12 章。</li><li><strong>共读</strong>：每章末尾有"思考与练习"，两三个问题，适合团队或训练营拿出来讨论。</li></ol>
+<h2 id="一句提醒">一句提醒</h2>
+<p>这一册里的判断，有些带时效性——技术红利、年龄曲线、AI 的冲击，这些话题五年后会变。我在涉及判断的地方会尽量写清楚：这是<strong>哪一年的观察</strong>，以及<strong>什么信号出现时这个判断就该修正</strong>。</p>
+<p>一本书最诚实的做法，不是假装自己永远正确，而是把自己的有效期写出来。</p>
+<hr/>
+<p><strong>本册结构</strong></p>
+<table><thead><tr><th>篇</th><th>章节</th><th>主题</th></tr></thead><tbody><tr><td>一</td><td>1–3</td><td>社会：技术在这个时代的位置</td></tr><tr><td>二</td><td>4–6</td><td>行业：IT 服务于谁</td></tr><tr><td>三</td><td>7–9</td><td>职业：路径与时间</td></tr><tr><td>四</td><td>10–12</td><td>自我：角色、能力与定价</td></tr></tbody></table>
+<p>说明：本册共 12 章，另附一页纸速查与书单。四篇各三章，每章可独立阅读；顺读能建起坐标，跳读能解一个具体困惑。第 12 章末尾有一张四坐标自评量表，建议先做一遍，再回头读前面觉得"跟我无关"的章——通常问题就在那里。</p>
+<h1 id="第-1-章-手艺人-程序员是这个时代的手艺人">第 1 章　手艺人：程序员是这个时代的手艺人</h1>
+<blockquote><p>章前引：很多年前有同学问我，kimmking老师，你怎么看程序员这个职业，能不能发财，怎么样才能财务自由？我当时的回答，让他有点失望。</p></blockquote>
+<h2 id="1-1-缝纫机与格子间">1.1 缝纫机与格子间</h2>
+<p>有一个段子说：现在公司格子间里做 PPT 的那些人，跟一百年前踩着缝纫机的纺织女工，没有本质区别。</p>
+<p>我很认可这个说法——但不是贬义，恰恰相反，是褒义。当我们还处在农业社会的时候，纺织女工其实是一份相当不错的工作机会。每个时代都有自己的产业工人，脱离时代局限去看，那都是当时非常体面的活计。</p>
+<p>所以这句话真正的意思是：<strong>每一代人都以为自己站在文明的顶端，其实只是站在自己时代的车间里。</strong> 认清这一点不会让你卑微，反而会让你踏实——你知道了自己靠什么吃饭，也就知道了该往哪里使劲。</p>
+<h2 id="1-2-什么叫-手艺人">1.2 什么叫"手艺人"</h2>
+<p>我的答案一直是：程序员就是一个掌握了一定手艺的手艺人。</p>
+<p>什么是手艺人？就是有几样专业技能，像几百年前的木匠、泥瓦匠、铁匠、皮匠——比一般的农业劳动者，能生活得好一些、体面一些，饿不死，在温饱线以上。</p>
+<p>这个定义里有两个关键点，很多人的痛苦都来自搞混了它们：</p>
+<p><strong>第一，下限高。</strong> 手艺人有一技傍身，只要这门手艺还有人要，你就不至于掉到生存线以下。这是程序员这个职业最被低估的优点：它的下限，比大多数行业都高。</p>
+<p><strong>第二，上限不由手艺决定。</strong> 手艺决定你能不能体面地活着，但不能决定你能不能发财、能不能财务自由。发财靠的是资产的增值、杠杆的使用、时机与选择——那是另一套逻辑，不在"把手艺做好"这个坐标系里。</p>
+<p>我用一张图来说明这件事：</p>
+<svg viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="不同职业的下限与上限区间">
+  <rect x="0" y="0" width="860" height="260" fill="#fbf8f1"/>
+  <text x="30" y="32" font-family="Songti SC, serif" font-size="17" fill="#3a3a3a" font-weight="bold">下限与上限：手艺决定下限，选择决定上限</text>
+  <g font-family="PingFang SC, sans-serif" font-size="12.5">
+    <!-- axis -->
+    <line x1="170" y1="210" x2="820" y2="210" stroke="#a89b7c"/>
+    <text x="820" y="232" fill="#8a6d3b" text-anchor="end">收益</text>
+    <text x="170" y="232" fill="#8a6d3b" text-anchor="middle">生存线</text>
+
+    <text x="150" y="76" fill="#3a3a3a" text-anchor="end">纯体力劳动</text>
+    <rect x="180" y="62" width="150" height="20" fill="#e8dfc8" stroke="#8a6d3b"/>
+
+    <text x="150" y="116" fill="#3a3a3a" text-anchor="end">手艺人（程序员）</text>
+    <rect x="300" y="102" width="330" height="20" fill="#dcd6c2" stroke="#8a6d3b"/>
+
+    <text x="150" y="156" fill="#3a3a3a" text-anchor="end">资产拥有者</text>
+    <rect x="430" y="142" width="380" height="20" fill="#c9c3ad" stroke="#8a6d3b"/>
+
+    <text x="150" y="196" fill="#3a3a3a" text-anchor="end">手艺人 + 选择/杠杆</text>
+    <rect x="300" y="182" width="500" height="20" fill="#e2dcc8" stroke="#8a6d3b" stroke-dasharray="4 3"/>
+  </g>
+  <text x="180" y="246" font-family="PingFang SC, sans-serif" font-size="12" fill="#6b6355">同一条手艺，加上行业选择、时机与杠杆，区间可以向右延伸——但那已经是另一门功夫。</text>
+</svg>
+<p>有了这层认知，很多事就想通了：</p>
+<ul><li>你不需要因为"没有发财"而否定自己的努力，那是坐标系用错了；</li><li>你也不能因为"手艺不错"就以为自己安全，上限不在手艺里；</li><li>判断一个机会好坏，要分开看它给你的是<strong>更高的下限</strong>（更稳、更贵的手艺），还是<strong>更高的上限</strong>（更好的赛道、杠杆、时机）。</li></ul>
+<h2 id="1-3-技术红利在衰退-但还在">1.3 技术红利在衰退，但还在</h2>
+<p>一百年前的纺织女工是一份体面的工作，前提是纺织业还在扩张。程序员也一样：只要技术红利还在，就能拿到比一般劳动行业更优厚一点的待遇。</p>
+<p>技术红利确实在衰退。行业增速放缓、岗位供给收缩、初级岗位被工具替代，这些都在发生。但我仍然认为，红利只是衰退了，没有消失。</p>
+<p>原因在于需求的方向没有变：<strong>未来的世界是数字化的，现在所有还没数字化的场景，都将会被数字化改造，成为这个数字世界的一部分。</strong> 这个过程要消耗大量的工程能力，只是它消耗的方式和我们过去十年熟悉的方式不一样了——更多是改造传统行业、更多是与业务深度结合、更多是"能把复杂系统讲清楚并维护好"的人，而不是"能快速堆出功能"的人。</p>
+<p>这个变化对第 3 章要专门讨论。这里先给一个结论：红利在换形态，不在消失。换形态的时候，站位比努力更重要。</p>
+<h2 id="1-4-手艺也会贬值-三种方式">1.4 手艺也会贬值：三种方式</h2>
+<p>手艺人最怕的不是累，是手里的活突然不值钱了。贬值有三种方式，应对办法完全不同，混在一起想就会只剩焦虑。</p>
+<p><strong>第一种：工具替代。</strong> 工具吃掉的从来不是"手艺"，是"熟练"。当年会用 Excel 做透视表是一门手艺，现在它是入职要求；低代码平台把表单和审批的搭建变成了配置；到今天，从"说清楚"到"跑起来"这一段也正在被替代（第 3 章）。工具替代的特点是：<strong>它先吃掉重复的部分，再往上吃，但很难吃到"处理例外"。</strong> 系统在正常流程里跑得比人稳，一旦出现没见过的状况，还得有人判断。</p>
+<p><strong>第二种：流程固化。</strong> 当你的活被写成 SOP、被拆成一个个可交接的步骤，你的价格就被写进了那份 SOP。银行柜员是最典型的例子：二十年前是技术工种，现在大部分业务被引导到机器上，人只处理机器处理不了的那部分。流程固化不淘汰人，它把人挤到"例外"那一点点空间里——<strong>空间变小，人就得变贵，否则留不下。</strong></p>
+<p><strong>第三种：需求消失。</strong> 传呼台的寻呼小姐曾经是体面工作，业务熟练、话术标准、收入不低。行业没了，手艺还在，但卖不掉了。这一种最残酷，因为它和你的努力完全无关。</p>
+<p>三种贬值对应的动作：</p>
+<table><thead><tr><th>贬值方式</th><th>你该做的</th><th>对应章节</th></tr></thead><tbody><tr><td>工具替代</td><td>从"做"迁到"判断"：定义、验收、兜底</td><td>第 3 章</td></tr><tr><td>流程固化</td><td>从"常规"迁到"例外"：故障、疑难、跨系统</td><td>第 11 章</td></tr><tr><td>需求消失</td><td>只能换行业，尽量不换手艺</td><td>第 4、6 章</td></tr></tbody></table>
+<p>所以"手艺傍身"这句话要加一个补语：<strong>傍身的是处理例外的能力，不是处理常规的熟练。</strong> 常规会被工具和流程吃掉，例外不会——因为例外之所以是例外，就是它还没被写进任何流程里。</p>
+<h2 id="1-5-管理预期-而不是放弃预期">1.5 管理预期，而不是放弃预期</h2>
+<p>天天低头写代码的人，很容易在两件事上失衡：一是对自己期待过高，二是对自己的选择反复后悔。</p>
+<p>墨问创始人池老师有两个观点，我很喜欢，也常拿来劝人：</p>
+<p><strong>第一，年纪越大，越要学会管理自己的预期。</strong> 高预期意味着你给自己设了一个很高的预设，一旦达不到就会失望、痛苦。管理预期不是躺平，是把"我应该得到什么"换成"我实际能拿到什么，以及怎么把下一个台阶垫高"。</p>
+<p><strong>第二，不要陷入过去的选择。</strong> 自己做过的选择就是必然的选择，接受它带来的后果；再去设想那些你没有选择的可能性，对现状于事无补。实际上哪怕你重新选过，也不会比现在好多少，都是徒增烦恼。</p>
+<p>这两句话的价值在于：它们把注意力从"我本可以"拉回到"我现在能做什么"。</p>
+<p>踏进软件开发这一行，就去拥抱它、热爱它。在自己的岗位上，用技术能力、知识经验去解决问题、影响他人、创造价值。人生没有白走的路，每一步都算数。</p>
+<h2 id="1-6-技术是程序员唯一的核心能力">1.6 技术是程序员唯一的核心能力</h2>
+<p>经常有人问：程序员最核心的能力是什么？懂业务？善交流？能管理？有资源？</p>
+<p>我的看法很直接：</p>
+<ul><li><strong>业务</strong>：总有人比你更懂。业务知识是必须的，但它是"进入某个行业"的门票，不是你的护城河。</li><li><strong>交流</strong>：交流是项目成功的润滑剂，不是发动机。</li><li><strong>管理</strong>：管理是"通过他人拿结果"的能力，它属于岗位，不完全属于你。</li><li><strong>资源</strong>：资源是外在的，现在有，不代表将来也有。</li></ul>
+<p>只有技术本身，是你随身带着、别人拿不走的东西。</p>
+<p>有个段子说得挺狠：一个公司突然倒闭，第二天管理人员都失业了，而技术人员都找到了新工作。这话有点极端，但它指出了一件真事——<strong>管理是软技能，两个做法完全相反的人，可能都能管好同一个团队；而技术是硬能力，你懂 JVM 就是懂 JVM，你会 SQL 优化就是会 SQL 优化，不会就是不会，不存在中间状态。</strong></p>
+<p>技术岗位在全社会的需求量是大几百万级的。这个基数意味着：只要你的技术过硬，你永远有得选。</p>
+<p>但要注意，"技术过硬"不是指你会 JVM 的多少个参数、SQL 的几种写法。<strong>技术能力是你能不能用技术解决实际问题。</strong> 参数和写法是弹药，解决问题才是射击。只有弹药的人，是军火库；能打中目标的人，才是战士。</p>
+<p>判断自己有没有硬能力，有一个可验证的标准：<strong>说出一件别人能验收的事。</strong> "我熟悉分布式事务"不可验收；"我处理过一次跨库转账的一致性问题，方案是本地消息表加对账兜底，上线后三个月的差异笔数为零"可验收。前者是自我评价，后者是证据。手艺人靠证据吃饭，不靠形容词。</p>
+<h2 id="1-7-时间给我们的两件事">1.7 时间给我们的两件事</h2>
+<p>当我们刚成为程序员的时候，二十来岁，岁月正好，芳华正茂，但遇到各种问题一头雾水，不知所措。</p>
+<p>当我们做了多年程序员以后，三十到四十岁，岁月给了我们很多经历和磨难，也许我们还在像二十来岁一样努力奋斗，却还是在艰难中存活。</p>
+<p>这两段经历看上去是矛盾的：年轻时缺经验，年长时缺机会。但它们其实是同一件事的两面——<strong>年轻时你在攒"能解决问题"的证据，年长时你在用这些证据换位置。</strong> 前者靠熬，后者靠选。熬不住的人等不到可选的机会，只想着选的人熬不出可选的资本。</p>
+<p>这些磨砺都是前进道路上的垫脚石。正所谓："所有过去，皆为序曲，不畏过往，不惧将来。"</p>
+<h2 id="本章要点">本章要点</h2>
+<ol><li>程序员是手艺人：下限高于平均，上限不由手艺决定。</li><li>手艺决定你能不能体面地活着，选择与杠杆决定你能走多远。判断机会时要分开看它抬高的是下限还是上限。</li><li>手艺会以三种方式贬值：工具替代、流程固化、需求消失。真正傍身的是处理例外的能力，不是处理常规的熟练。</li><li>技术红利在衰退，但在换形态；换形态的时候，站位比努力更重要。</li><li>管理预期不是放弃预期，是放弃"我本可以"，专注"我现在能做什么"。</li><li>技术是唯一的硬能力，但硬能力的定义是"解决实际问题"，不是"掌握多少知识"。</li></ol>
+<h2 id="思考与练习">思考与练习</h2>
+<ol><li>你能在简历上写成"硬能力"的三件事是什么？写完后问自己：这三件事，换成另一个人，需要多久能学会？</li><li>你现在的岗位，抬高的是你的下限还是上限？给出三条证据。</li><li>回想一个你反复后悔的选择。如果把它换成"必然的选择"，你接下来三个月会做什么不一样的事？</li></ol>
+<h1 id="第-2-章-程序的价值-为什么我们需要软件">第 2 章　程序的价值：为什么我们需要软件</h1>
+<blockquote><p>章前引：我刚毕业做的第一个项目，是给一个金融系统做各种增删改查。上千个业务模块，每天写的东西看起来都一样。我问我的 leader：这项工作的意义是什么？</p></blockquote>
+<h2 id="2-1-一次改变认知的对话">2.1 一次改变认知的对话</h2>
+<p>我的 leader 是这么回答的：</p>
+<blockquote><p>如果你只看到这些简单的增删改查，那么确实没有意义。但你要看到这些程序的背后，是全国所有金融系统都会涉及到的数据，全国人民都可能直接或间接地受益于这个系统的能力。有一些全金融行业的数据，之前没有统一口径来统计和分析，也没有在这个基础上对金融行业进行宏观调控和政策干预。有了这个系统，一切才成为可能。</p></blockquote>
+<p>这个认知的高度，一下子震撼了我当时那颗年轻懵懂的心：原来我敲的每一行代码背后，连着的是一整个行业的数据与决策。</p>
+<p>后来我们做全国的票据系统、大小额支付系统。虽然每个人都是项目里的一个螺丝钉，但当看到整体项目实现了全国票据流通、实现了全国人民的跨行转账，这些工作的意义立刻不一样了。</p>
+<p>也常有朋友问我：我现在做一个小区的居民卫生医疗 App，很简单，也没有几个人用，我工作的意义是什么？</p>
+<p>我的回答是：<strong>并不是只有高并发、海量用户的系统才能体现程序的价值。</strong> 服务于一个小区的人民群众，关系到大家的健康卫生，本身就是一个非常有价值、有意义的事。</p>
+<h2 id="2-2-四个阶段-四次消灭约束">2.2 四个阶段，四次消灭约束</h2>
+<p>从 1970 年代到现在，IT 行业的发展大致可以分为信息化、联网化、移动化、数字化几个阶段。如果换一个角度看，每个阶段其实都在消灭一种<strong>约束</strong>——软件的价值，就藏在这些被消灭的约束里。</p>
+<svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IT 四个阶段各自消灭的约束">
+  <rect x="0" y="0" width="880" height="330" fill="#fbf8f1"/>
+  <text x="30" y="32" font-family="Songti SC, serif" font-size="17" fill="#3a3a3a" font-weight="bold">软件的价值史：每上一个台阶，就消灭一种约束</text>
+  <!-- 阶梯连线 -->
+  <path d="M220,270 L248,270 L248,222 L428,222" fill="none" stroke="#a89b7c" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <path d="M428,222 L456,222 L456,174 L636,174" fill="none" stroke="#a89b7c" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <path d="M636,174 L664,174 L664,126 L844,126" fill="none" stroke="#a89b7c" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <g font-family="PingFang SC, sans-serif">
+    <rect x="40" y="240" width="180" height="60" rx="6" fill="#e8dfc8" stroke="#8a6d3b"/>
+    <text x="130" y="266" font-size="14" fill="#3a3a3a" text-anchor="middle" font-weight="bold">信息化</text>
+    <text x="130" y="286" font-size="11.5" fill="#6b6355" text-anchor="middle">消灭人力效率瓶颈</text>
+
+    <rect x="248" y="192" width="180" height="60" rx="6" fill="#e2dcc8" stroke="#8a6d3b"/>
+    <text x="338" y="218" font-size="14" fill="#3a3a3a" text-anchor="middle" font-weight="bold">联网化</text>
+    <text x="338" y="238" font-size="11.5" fill="#6b6355" text-anchor="middle">消灭物理距离</text>
+
+    <rect x="456" y="144" width="180" height="60" rx="6" fill="#dcd6c2" stroke="#8a6d3b"/>
+    <text x="546" y="170" font-size="14" fill="#3a3a3a" text-anchor="middle" font-weight="bold">移动化</text>
+    <text x="546" y="190" font-size="11.5" fill="#6b6355" text-anchor="middle">消灭场景限制</text>
+
+    <rect x="664" y="96" width="180" height="60" rx="6" fill="#d4cfba" stroke="#8a6d3b"/>
+    <text x="754" y="122" font-size="14" fill="#3a3a3a" text-anchor="middle" font-weight="bold">数字化</text>
+    <text x="754" y="142" font-size="11.5" fill="#6b6355" text-anchor="middle">消灭协同与决策损耗</text>
+  </g>
+  <text x="40" y="322" font-family="PingFang SC, sans-serif" font-size="12" fill="#8a6d3b">再上一级台阶是什么？见第 3 章。</text>
+</svg>
+<h3 id="信息化-消灭人力的效率瓶颈">信息化：消灭人力的效率瓶颈</h3>
+<p>人的计算和处理能力是有限的，而且受很多因素影响：精力、经验、知识、情绪。程序的效率则非常高且稳定，不受外界因素干扰，经过充分测试和业务验证之后，它的效率可以预测、可以控制。</p>
+<p>对于流程性、重复性的业务，计算机的效率是人的成千上万倍。举两个例子：</p>
+<ul><li><strong>银行转账。</strong> 人工处理一笔转账要多久？程序处理一笔要多久？上亿量级的转账，人工根本无法处理。</li><li><strong>城市地铁售票。</strong> 人工售票、检票，每人次需要多少秒？每天百万人次的客流，程序可以轻松做到自动售票、自动检票。</li></ul>
+<p>而且在硬件层面，虽然摩尔定律在部分领域已经失效，计算能力仍在提升、成本仍在下降，分布式与并行计算又把单个机器的能力放大了一个量级。很难想象，如果没有信息技术的支持，如何支撑超大规模的城市发展和海量经济活动，更无法满足几十亿人对效率和便捷的要求。</p>
+<p>同样地，在三个方面计算机也远强于人脑：</p>
+<table><thead><tr><th>维度</th><th>人</th><th>计算机</th></tr></thead><tbody><tr><td>存储容量</td><td>记忆有限且易失真</td><td>单机有限，但集群可视为近乎无限</td></tr><tr><td>计算正确性</td><td>会犯错，情绪影响判断</td><td>可长时间保持正确与"绝对理性"</td></tr><tr><td>进化速度</td><td>一代人几十年</td><td>每隔几年一次大跃迁</td></tr></tbody></table>
+<p>所以从计算机普及以来，各行各业都在逐步把业务处理交给计算机，这反过来又持续推动了软硬件的发展——这是一个正反馈。</p>
+<h3 id="联网化-消灭物理距离">联网化：消灭物理距离</h3>
+<p>单个人的能力有限，所以有重大价值的工作，都是靠社会分工与协作完成的。单台计算机的处理能力和信息容量也有限，同样需要分工与协作，形成庞大的工程处理能力。这个能力的基础，就是联网。</p>
+<p>基于联网，一家银行的多个网点数据可以实时汇总，于是我们能在北京存款、在上海取款，也能实时转账给深圳的朋友。</p>
+<p>随着网络普及，互联网应用兴起：你可以随时跟儿时的朋友视频，给大学同学留言，看最新资讯，浏览电子产品并下单，追最新的剧。互联网把地球从一个广袤星球变成一个地球村。只要你有一台电脑、接入了网络，就拥有了互联网上的天量信息，一切唾手可得。</p>
+<p>只要装了办公软件或行业系统，不管距离多远，你都可以和同事协同工作、一起处理订单和交易、随时服务客户。不管多复杂的项目、多大的团队规模，都可以多人协同、远程配合。</p>
+<h3 id="移动化-消灭场景限制">移动化：消灭场景限制</h3>
+<p>很难想象，智能手机在国内的普及只是最近十几年的事：先是大学生有了第一台智能手机，然后农村地区开始普及。当我们习惯打开手机点外卖、打车、订票、和朋友视频的时候，才发现手机软件已经深入到生活的方方面面，甚至重塑了人们参与社会活动与生产生活的全过程。</p>
+<p>与电脑不同，手机是几乎人人都有、随时都在身上的设备。老人、小孩都能用它接入互联网、使用线上服务，无论何时何地都能参与网络上的事务。</p>
+<p>仔细想想，这对 IT 行业是一个本质的飞跃：<strong>用户数从"有电脑的人"变成了"所有人"，使用场景从"坐在桌前"变成了"任何时刻"。</strong> 软件的价值因此被进一步放大。</p>
+<h3 id="数字化-消灭协同与决策损耗">数字化：消灭协同与决策损耗</h3>
+<p>近些年，随着经济活动越来越复杂、竞争越来越激烈，获取新机会和实现创新越来越难；组织规模越来越大，业务越来越复杂，协同效率自然会下降。于是"数字化转型"被越来越多地提上日程。</p>
+<p>数字化的本质，是把企业的业务流程全面搬到线上，用数据和技术提高流程的效率和质量，优化流程本身，挖掘新的机会，精确服务客户。</p>
+<p>"协同与决策损耗"听起来抽象，拆开就是三笔账，每一笔都在企业里天天发生：</p>
+<table><thead><tr><th>损耗形态</th><th>具体表现</th><th>数字化能做的</th></tr></thead><tbody><tr><td>信息不同步</td><td>同一笔业务，销售、风控、财务各有一份台账，月底对不上</td><td>单一数据源 + 口径统一</td></tr><tr><td>决策靠经验</td><td>定价、授信、排产凭老师傅的判断，人一走就断档</td><td>把判断规则化、可回溯</td></tr><tr><td>流程靠人情</td><td>跨部门审批靠打电话催，谁催得急谁先办</td><td>流程可视、时限可考核</td></tr></tbody></table>
+<p>这三笔账都算不出"技术含量"，但都能算出钱。这也是第 5 章要讲的：技术团队要争的不是"技术重要"，是"这三笔账里有几笔是我算清的"。</p>
+<p>我们很多程序员日常写的代码——不管是增删改查，还是搭了一个脚手架——很大可能都是数字化转型这张宏大蓝图中的一小步。放在这个大背景下，意义就不一样了。</p>
+<h2 id="2-3-第五个阶段">2.3 第五个阶段？</h2>
+<p>按这个逻辑推下去，下一个阶段要消灭什么约束？</p>
+<p>我的判断是<strong>认知约束</strong>：过去软件替代的是人的体力和流程，现在开始替代一部分"从模糊需求到具体实现"的翻译工作。这件事正在发生，但它会怎么重塑这个行业，需要在第 3 章单独讨论。</p>
+<h2 id="2-4-价值的判据-有用-且有人用">2.4 价值的判据：有用，且有人用</h2>
+<p>说了这么多，汇总成一句话：</p>
+<blockquote><p><strong>一个软件，只要本身有用，并且有人在用，就是非常有价值的。</strong></p></blockquote>
+<p>这种价值，往小里说，可能服务了一小部分人；往大里说，与国有益，造福万民。这就是我们写程序的意义。</p>
+<p>由此可以推出两个容易被忽略的结论：</p>
+<p><strong>第一，技术含量不构成价值。</strong> 正如技术水平不是你会多少技术、掌握多少知识、学会了多线程的几种写法、了解了 JVM 的多少个参数，而是你能用这些技术去解决多少实际问题、提高了团队多少效率、更好支撑了业务发展、或者降低了多少成本、减少了多少损失。</p>
+<p><strong>第二，最强的技术不一定活下来。</strong> 软件技术的发展史上，胜出的往往不是最强的技术，而是最适应当时需求的技术。物竞天择，适者生存，从来没说过强者生存。《技术的本质》里也是这个观点。</p>
+<h2 id="2-5-反例-上线就没人用的系统">2.5 反例：上线就没人用的系统</h2>
+<p>"有用，且有人用"这句话说起来简单，但我在项目里见过太多反过来的例子：需求评审通过、开发按时交付、验收签字、上线，然后没人用。</p>
+<p>按失败原因分类，大概三种：</p>
+<p><strong>第一种：替代了流程，没替代判断。</strong> 系统把审批做成了电子流，但每个节点还是要点开附件看一遍，等于把纸换成了屏幕。效率没提升，只多了一次录入。这类系统的错误在于<strong>只数字化了动作，没有数字化判断</strong>。</p>
+<p><strong>第二种：方便了管理，麻烦了干活的人。</strong> 报表做得很漂亮，数据要一线员工手工填。填的人得不到好处，看的人得到好处，于是数据越来越假。判断一个内部系统会不会死，有一个很简单的问法：<strong>它是给用的人省事，还是给管的人省事？</strong> 只给管的人省事的系统，生命周期都很短。</p>
+<p><strong>第三种：没进考核，也没进流程。</strong> 系统上线了，但业务照旧走线下，因为线下那套有人情、有弹性、出了问题口头就能协调。新系统没有成为"唯一通道"，就永远只是备选。</p>
+<p>反过来，判断一个系统是不是真的"有用且有人用"，三个检验：</p>
+<ol><li><strong>有人骂。</strong> 天天被骂说明真的有人在用；没人提，往往说明没人用。</li><li><strong>离了会疼。</strong> 停一天试试，业务是停摆还是照转。照转的，就是可替换的。</li><li><strong>有人绕过它。</strong> 如果有人私下用 Excel 补一份自己的台账，说明系统在最关键的那一步没接住。</li></ol>
+<p>这三个检验比任何满意度调研都准。<strong>价值不是上线那天宣布的，是上线三个月后还在被人用出来的。</strong></p>
+<h2 id="本章要点">本章要点</h2>
+<ol><li>IT 的四个阶段，本质是四次"消灭约束"：效率、距离、场景、协同。</li><li>软件的价值 = 有用 × 有人用。规模不是判据，技术含量也不是判据。</li><li>一个人写的 CRUD，可能连着一个行业的数据基础；意义取决于你看到的那一层。</li><li>技术的胜出逻辑是"适应"，不是"最强"。这对公司成立，对个人也成立。</li></ol>
+<h2 id="思考与练习">思考与练习</h2>
+<ol><li>用一句话说清：你手上的系统，消灭了谁的什么约束？不许出现技术名词。</li><li>你最近三个月做的功能里，哪些属于"提高效率"，哪些属于"减少损失"，哪些其实两者都不是？</li><li>如果第 2.3 节的判断成立（下一个阶段消灭认知约束），你现在的岗位会变成什么样？</li></ol>
+<h1 id="第-3-章-重构中的坐标-当-实现-被商品化">第 3 章　重构中的坐标：当"实现"被商品化</h1>
+<blockquote><p>章前引：2023 年冬天做代码评审，一个工作两年的同学提交了八百多行代码。我问他这段对账逻辑为什么这么写，他说："AI 写的，我跑通了。"</p></blockquote>
+<h2 id="3-1-三个场景">3.1 三个场景</h2>
+<p>第一个场景是需求评审。产品经理在会上把规则讲了一遍，会议结束前，有人已经把原型跑起来了。以前这个动作叫"排期两周"，现在叫"我回去试试"。</p>
+<p>第二个场景是老系统改造。一个跑了十几年的系统要加一个字段，牵连二十多个模块。以前的做法是找最熟悉这块的两个人，一行一行看调用链，看一周，然后赌自己没漏。现在的做法是把相关代码全丢给模型，让它列出所有写入点和读取点，人再去核。<strong>人不再负责"找全"，只负责"判断对不对"。</strong></p>
+<p>第三个场景是测试。过去一个中等模块补单元测试，三个人日；现在半天能出一个覆盖主干的可跑版本，人要做的变成挑选哪些用例值得留、哪些断言是假的。</p>
+<p>三个场景指向同一件事：<strong>被压缩的不是"编程"，是"从说清楚到跑起来"的那段时间。</strong></p>
+<p>这段时间，过去是我们这一行的主要工作量，也是我们定价的基础。它正在变成一种廉价的、随时可调用的公共资源。</p>
+<h2 id="3-2-被商品化的是-实现">3.2 被商品化的是"实现"</h2>
+<p>先把词定清楚。</p>
+<p>我把工作分成两段：<strong>定义</strong>（要解决谁的什么问题、什么算解决了、代价由谁承担）和<strong>实现</strong>（把已经说清楚的东西翻译成可运行的代码）。中间还有一段叫<strong>验证</strong>（怎么知道它真的解决了）。</p>
+<p>被商品化的是"实现"，而且商品化的三个标志同时出现了：</p>
+<ol><li><strong>价格趋零。</strong> 调用成本按月付费，摊到单个任务上接近零。</li><li><strong>边际成本趋零。</strong> 第一万次调用和第一次调用，成本一样。</li><li><strong>质量可预期。</strong> 输出不完美，但错误类型稳定、可检查——这恰恰是能被工程流程接住的错误。</li></ol>
+<svg viewBox="0 0 860 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="从定义到实现的价值分布">
+  <rect x="0" y="0" width="860" height="380" fill="#fbf8f1"/>
+  <text x="30" y="32" font-family="Songti SC, serif" font-size="17" fill="#3a3a3a" font-weight="bold">同一条工作链上，越往右越便宜：被商品化的是最右两段</text>
+
+  <!-- 基线 -->
+  <line x1="50" y1="292" x2="830" y2="292" stroke="#a89b7c"/>
+  <line x1="50" y1="292" x2="50" y2="70" stroke="#a89b7c"/>
+  <text x="40" y="80" font-family="PingFang SC, sans-serif" font-size="11.5" fill="#8a6d3b" text-anchor="end">稀缺度</text>
+
+  <!-- 柱 -->
+  <rect x="70" y="92" width="130" height="200" fill="#dcd6c2" stroke="#8a6d3b"/>
+  <text x="135" y="116" font-family="PingFang SC, sans-serif" font-size="13" fill="#3a3a3a" text-anchor="middle" font-weight="bold">定义问题</text>
+  <text x="135" y="136" font-family="PingFang SC, sans-serif" font-size="11" fill="#6b6355" text-anchor="middle">谁的什么，什么算解决</text>
+
+  <rect x="215" y="128" width="130" height="164" fill="#e2dcc8" stroke="#8a6d3b"/>
+  <text x="280" y="152" font-family="PingFang SC, sans-serif" font-size="13" fill="#3a3a3a" text-anchor="middle" font-weight="bold">方案取舍</text>
+  <text x="280" y="172" font-family="PingFang SC, sans-serif" font-size="11" fill="#6b6355" text-anchor="middle">代价分给谁</text>
+
+  <rect x="360" y="190" width="130" height="102" fill="#e8dfc8" stroke="#8a6d3b"/>
+  <text x="425" y="214" font-family="PingFang SC, sans-serif" font-size="13" fill="#3a3a3a" text-anchor="middle" font-weight="bold">系统集成</text>
+  <text x="425" y="234" font-family="PingFang SC, sans-serif" font-size="11" fill="#6b6355" text-anchor="middle">跨系统对齐与验证</text>
+
+  <rect x="505" y="242" width="130" height="50" fill="#efe6cf" stroke="#a89b7c"/>
+  <text x="570" y="266" font-family="PingFang SC, sans-serif" font-size="13" fill="#3a3a3a" text-anchor="middle" font-weight="bold">模块实现</text>
+  <text x="570" y="284" font-family="PingFang SC, sans-serif" font-size="11" fill="#6b6355" text-anchor="middle">按设计写代码</text>
+
+  <rect x="650" y="272" width="130" height="20" fill="#e8e2d2" stroke="#a89b7c" stroke-dasharray="4 3"/>
+  <text x="715" y="266" font-family="PingFang SC, sans-serif" font-size="12" fill="#6b6355" text-anchor="middle">样板 / 检索 / 翻译</text>
+
+  <!-- 分区标注 -->
+  <line x1="500" y1="60" x2="500" y2="300" stroke="#b5473a" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="275" y="60" font-family="PingFang SC, sans-serif" font-size="12.5" fill="#8a6d3b" text-anchor="middle">这一段由人定价：判断、责任、信任</text>
+  <text x="668" y="60" font-family="PingFang SC, sans-serif" font-size="12.5" fill="#b5473a" text-anchor="middle">这一段由成本定价：趋零</text>
+
+  <text x="30" y="326" font-family="PingFang SC, sans-serif" font-size="12" fill="#6b6355">虚线左边：AI 只能辅助，因为需要有人在不确定中做决定并承担后果。</text>
+  <text x="30" y="348" font-family="PingFang SC, sans-serif" font-size="12" fill="#6b6355">虚线右边：AI 已经能做，甚至做得比人快。价格正在向算力成本收敛。</text>
+  <text x="30" y="370" font-family="PingFang SC, sans-serif" font-size="11.5" fill="#8a6d3b">这张图的横轴不是职级，是同一条需求上的工作环节——同一个人一辈子都在上面来回移动。</text>
+</svg>
+<p>具体到任务类型，商品化的程度差别很大：</p>
+<table><thead><tr><th>任务类型</th><th>商品化程度</th><th>还剩什么价值</th></tr></thead><tbody><tr><td>样板代码（CRUD、表单校验、DTO 转换）</td><td>高</td><td>几乎没有，只剩"别忘了改哪个"</td></tr><tr><td>检索与解释（这段什么意思、这个报错为什么）</td><td>高</td><td>几乎没有，只剩"它说的对不对"</td></tr><tr><td>语言/框架翻译（Java 转 Python、SQL 转代码）</td><td>高</td><td>语法映射已无价值，语义等价还有</td></tr><tr><td>局部重构（提取方法、改名、拆类）</td><td>中高</td><td>边界划分、回归验证</td></tr><tr><td>跨模块改造（二十个服务一起改）</td><td>中</td><td>影响面判断、灰度、回滚</td></tr><tr><td>疑难定位（只在生产出现、依赖时序的问题）</td><td>低</td><td>观测能力、假设构造、复现</td></tr><tr><td>定义问题（到底要解决谁的什么）</td><td>极低</td><td>全部</td></tr><tr><td>权衡取舍（三个方案选一个，代价谁承担）</td><td>极低</td><td>全部</td></tr><tr><td>组织协同（让五个部门按同一口径改）</td><td>极低</td><td>全部</td></tr></tbody></table>
+<p>这张表最有用的读法不是"哪行安全"，而是：<strong>你的日常工作里，落在高商品化区的比例是多少？</strong> 如果超过七成，你不是不努力，你的努力放错了区间。</p>
+<p>还有一句要补上：<strong>商品化不等于消失。</strong> 打字机被淘汰了，打字这个需求没有；计算器让算术不值钱了，需要计算的场景反而多了十倍。实现变便宜之后，被实现出来的东西会变多，总工作量未必减少——变的是结构：中间那段人少了，两头（定义与验证）人多了。这个规律在经济学里有个名字，叫杰文斯悖论：效率提高会让总消耗上升，而不是下降。<strong>别把"我这段活便宜了"错读成"这行没了"。</strong></p>
+<h2 id="3-3-没有被商品化的四件事">3.3 没有被商品化的四件事</h2>
+<p><strong>定义。</strong> 业务方给你的从来不是问题，是方案：加个字段、加个审批节点、加个报表。模型只能回答你问的问题，你问错了，它会非常高效地帮你做错事。把一个模糊诉求变成一句可验收的定义——"哪个环节、哪种情况、多久之内、错了怎么算"——这件事没有商品化，反而更贵了，因为下游的实现变便宜之后，整条链的瓶颈就压到了这里。</p>
+<p><strong>权衡。</strong> 技术选择没有最优解，只有代价的分配：这个方案省人力但加运维负担，那个方案稳但慢三个月上线。代价不会消失，只会换一个人承担。模型可以列出二十个方案的优缺点，但它不能决定"这三个月由谁等"，那是组织里的人才有的权力。</p>
+<p><strong>担责。</strong> 出了事故要追到人。模型不背锅，所以模型的产出必须有人背书。<strong>背书这件事本身在升值</strong>：你敢签这个字，是因为你看过、想过、知道最坏会怎样。一个团队里，能签字的人永远比能写代码的人少。</p>
+<p><strong>协同。</strong> 让五个部门按同一个口径改数据、让乙方接受一个更严的验收标准、让监管接受一种新的对账方式——这些都是人和人之间的事。AI 能帮你写会议纪要，不能替你去谈。</p>
+<p>四件事可以合成一句话：<strong>稀缺性从"写得出来"迁移到"说得清楚、判得准确、担得起责"。</strong></p>
+<p>这里要专门说一段<strong>验证</strong>，因为它是被忽略得最厉害的一环。</p>
+<p>实现变便宜之后，验证的工作量反而上去了：你产出得快，积压的待验证产出就多。而验证恰好是最难被商品化的：</p>
+<ul><li>它需要真实环境。模型不知道你们生产库里那条三年前的手工补数逻辑，也不知道某个接口在月末峰值时会超时。</li><li>它需要判断"这算不算对"。业务规则里大量的是"一般情况下"和"除了这几种情况"，这些例外不在文档里，在老员工脑子里。</li><li>它需要有人负责。验收签字是要担责的，担责这件事没有 API。</li></ul>
+<p>所以一个很实际的推论是：<strong>团队里最该被加强的岗位，不是写代码最快的，是能把"什么算对"说清楚并守住的人。</strong> 这句话在十年里一直成立，只是现在更明显了。</p>
+<h2 id="3-4-能力迁移表">3.4 能力迁移表</h2>
+<table><thead><tr><th>正在贬值</th><th>为什么</th></tr></thead><tbody><tr><td>记住 API 与参数</td><td>查得到的东西不再值钱</td></tr><tr><td>按模板堆功能</td><td>模板本身被生成了</td></tr><tr><td>单一语言的语法熟练</td><td>跨语言翻译已接近免费</td></tr><tr><td>照文档配置中间件</td><td>配置可以生成、可以校验</td></tr><tr><td>写"能跑"的单元测试</td><td>覆盖率是最容易被自动化的指标</td></tr></tbody></table>
+<table><thead><tr><th>正在保值</th><th>为什么</th></tr></thead><tbody><tr><td>性能与稳定性定位</td><td>依赖真实环境与观测数据</td></tr><tr><td>数据模型与状态机设计</td><td>错了要很久才暴露，代价高</td></tr><tr><td>跨系统集成与灰度方案</td><td>需要判断影响面与回滚路径</td></tr><tr><td>故障应急与止损</td><td>高压、缺信息、要拍板</td></tr><tr><td>代码可维护性判断</td><td>关乎三年后的成本，不是当下的功能</td></tr></tbody></table>
+<table><thead><tr><th>正在升值</th><th>为什么</th></tr></thead><tbody><tr><td>把模糊需求变成可验收定义</td><td>成了整条链的瓶颈</td></tr><tr><td>方案取舍与代价说明</td><td>决定资源去向，需要背书</td></tr><tr><td>领域知识（业务、监管、行业惯例）</td><td>不在公开语料里</td></tr><tr><td>组织推动与跨团队协同</td><td>信任不可复制</td></tr><tr><td>质量与风险的判断力</td><td>越自动化，越需要人兜底</td></tr></tbody></table>
+<p>有一条反直觉的变化：<strong>"会写代码"从区分度变成了入场券。</strong> 十年前，会写代码本身就是稀缺的；现在它是所有岗位的默认前提，就像会计会打算盘。入场券不给你定价权，只给你进场资格。</p>
+<h2 id="3-5-三条应对-向上游-向深处-向跨界">3.5 三条应对：向上游、向深处、向跨界</h2>
+<p><strong>向上游走：从"实现需求"到"定义需求"。</strong></p>
+<p>具体动作很小：需求评审时不要只问"什么时候要"，要问"这个功能上线后，你看哪个数字判断它成了"；写方案时把验收标准写在第一段，而不是最后一段；接活之前先写一句"这件事不做会怎样"。这些动作都不需要额外资源，只需要你站到链条的上游去。</p>
+<p><strong>向深处走：在 AI 最不可靠的地方建立优势。</strong></p>
+<p>模型最不可靠的地方很稳定：生产环境的真实状态、并发下的时序、跨系统的数据一致性、性能的拐点、以及"这次改动会不会把三天前的一个 bug 唤醒"。这些恰好也是最能决定系统生死的地方。<strong>判断标准很简单：这件事出错，会不会让人半夜被叫起来？会，就值得深挖。</strong></p>
+<p><strong>向跨界走：技术 + 一个具体领域。</strong></p>
+<p>第 8 章讲过"技术 + 1~2 个具体非技术领域"的组合。AI 把"技术"这一半的门槛拉平了，于是差异化只能来自另一半：你懂收单的牌照与分润，你懂清算的轧差与对账，你懂监管报送的口径。这些知识不在公开语料里，模型学不到，只能有人教或者自己熬。</p>
+<p>三件事不要做：</p>
+<ul><li><strong>不要把学工具当成长。</strong> 工具半年换一轮，学工具的速度永远追不上工具出现的速度。</li><li><strong>不要拿 prompt 技巧当护城河。</strong> 它是操作技巧，会被产品化，产品化之后一文不值。</li><li><strong>不要用"AI 要取代人"的叙事给自己找借口。</strong> 叙事不能替你交房租，判断能。</li></ul>
+<p>还要提醒一句：<strong>被挤压得最狠的不是初级，是"中级实现者"。</strong></p>
+<p>初级靠学习速度活着——他们便宜、肯学、愿意干杂活，替代他们的成本不比用工具高多少，但组织仍需要人来做判断的入口。高级靠判断和担责活着，工具越强，他们的判断越值钱。真正尴尬的是中间那层：有五年经验，技术熟练，能独立完成模块，但还没形成不可替代的判断。他们的价格原来靠"比初级稳、比高级便宜"，现在这两头同时被压：初级那头的活被工具吃掉，高级那头的判断他们还没长出来。</p>
+<p>如果你正处在这一层，这一章的全部意义就是一句话：<strong>别再用"更熟练"保住位置，要用"更早判断"换位置。</strong></p>
+<h2 id="3-6-这是判断-不是预测">3.6 这是判断，不是预测</h2>
+<p>必须说清楚：以上是<strong>观察加推理</strong>，不是预言。我给自己的判断设了有效期和证伪条件。</p>
+<p>写作时间：2026 年 12 月。基线：模型能稳定完成中等复杂度的模块级实现，跨模块改造需要人核，生产环境定位基本不能独立完成。</p>
+<p>三年后（2029 年前后）用四个信号检验：</p>
+<ol><li><strong>初级岗位的招聘量与起薪。</strong> 如果岗位数量没降、起薪明显下降，说明是"实现"在降价，岗位还在；如果岗位数量下降，说明整段工作在消失。</li><li><strong>外包与驻场的人天单价。</strong> 若三年内下降三成以上，说明"实现"环节确实被替代；若基本持平，说明替代被交付质量、责任归属卡住了。</li><li><strong>需求变更率与返工率。</strong> 若显著上升，说明实现变快之后"定义"没跟上——价值会继续向上游迁移。</li><li><strong>团队结构。</strong> 设计与评审类岗位在团队中的占比。若上升，说明我的判断成立。</li></ol>
+<p>四个信号里如果有两个反向，这一章就该重写。我把这句话写在这里，是为了让读者将来能拿它来检验我，而不是只能相信我。</p>
+<h2 id="本章要点">本章要点</h2>
+<ol><li>被商品化的是"实现"——从说清楚到跑起来的那段时间；不是"编程"这件事本身。</li><li>稀缺性从"写得出来"迁移到"说得清楚、判得准确、担得起责"。</li><li>定义、权衡、担责、协同，四件事没有商品化，因为都需要人在不确定中做决定并承担后果。</li><li>"会写代码"从区分度变成了入场券；入场券不给你定价权。</li><li>向上游、向深处、向跨界；判断标准是"这件事出错，会不会让人半夜被叫起来"。</li><li>这是判断不是预测，四个可证伪的信号写在 3.6。</li></ol>
+<h2 id="思考与练习">思考与练习</h2>
+<ol><li>列出你最近三个月做的十件事，标出哪几件"现在可以被一个模型在十分钟内完成"。比例超过七成吗？</li><li>找一件你正在做的事，把它的验收标准写成一句话："当 ____ 时，就算做成了。" 写完再看：这句话是你写的，还是别人给你的？</li><li>你所在领域里，有哪三件事是"不在公开语料里"的？它们分别是怎么传下来的？</li></ol>
+<h1 id="第-4-章-软件不是行业-it-服务于具体行业">第 4 章　软件不是行业：IT 服务于具体行业</h1>
+<blockquote><p>章前引：刚工作那几年，我一直认为我属于"IT 行业"，技术是这个行业的根本，业务都是增删改查，有手就行。这个想法影响了我的技术选择，也差点影响了我的整个职业路径。</p></blockquote>
+<h2 id="4-1-一个持续了好几年的误会">4.1 一个持续了好几年的误会</h2>
+<p>刚踏出学校、开始工作的时候，我一直在想怎么精进技术、研究底层，哪怕工作中根本用不到。因为在我心目中，我所属的行业是 IT 行业，技术才是这个行业的根本，那些业务都是增删改查，有手就行。</p>
+<p>这种观念在我工作的前几年根深蒂固。</p>
+<p>后来我慢慢发现：我实际的行业并不是 IT 软件行业，而是<strong>金融、金融 IT</strong>；再后来是<strong>电商、电商 IT</strong>；再后来是<strong>数字资产、交易系统</strong>。在这个大的业务行业里，IT 只是起了支撑作用的一环。</p>
+<p>从某种程度上讲，我们可以认为自己是软件行业从业者；但软件这个所谓的行业里，软件本身无法靠"技术"独立存在。</p>
+<p>为金融系统提供 IT 能力的，是金融 IT，它为金融业务服务；为制造业提供 IT 能力的，是制造业 IT，它为制造业服务。IT 技术一旦形成规模，就变成一种非常基础的基础设施，跟水电煤一样：日常你不用感觉它的存在，但它确实无处不在。</p>
+<svg viewBox="0 0 820 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IT 技术与各行业交叠">
+  <rect x="0" y="0" width="820" height="480" fill="#fbf8f1"/>
+  <text x="30" y="30" font-family="Songti SC, serif" font-size="17" fill="#3a3a3a" font-weight="bold">IT 不是一个行业，是穿行在所有行业之间的能力</text>
+
+  <g>
+    <circle cx="290" cy="180" r="105" fill="#efe6cf" stroke="#c9bfa4"/>
+    <circle cx="500" cy="180" r="105" fill="#efe6cf" stroke="#c9bfa4"/>
+    <circle cx="290" cy="340" r="105" fill="#efe6cf" stroke="#c9bfa4"/>
+    <circle cx="500" cy="340" r="105" fill="#efe6cf" stroke="#c9bfa4"/>
+    <circle cx="395" cy="262" r="100" fill="#ded6ea" stroke="#8a6d3b" stroke-width="1.6"/>
+  </g>
+  <g font-family="PingFang SC, sans-serif" fill="#3a3a3a">
+    <text x="250" y="122" font-size="17" text-anchor="middle">制造</text>
+    <text x="545" y="122" font-size="17" text-anchor="middle">金融</text>
+    <text x="250" y="400" font-size="17" text-anchor="middle">服务</text>
+    <text x="545" y="400" font-size="17" text-anchor="middle">零售与电商</text>
+    <text x="395" y="268" font-size="17" text-anchor="middle" font-weight="bold">IT 技术</text>
+  </g>
+  <text x="30" y="466" font-family="PingFang SC, sans-serif" font-size="12" fill="#6b6355">中间那块紫色的交集，才是"软件行业"唯一能在的地方——它永远寄生在某个具体行业里。</text>
+</svg>
+<h2 id="4-2-技术是提高生产力的手段-落进场景才等于价值">4.2 技术是提高生产力的手段，落进场景才等于价值</h2>
+<p>技术本身不是一个行业。它需要结合一个落地的应用场景，给自己的直接或最终用户提供价值，才变成"行业"。</p>
+<p>这时候有人会抬杠：如果我是做技术框架、做中间件的，我不直接面对业务场景，我怎么服务于具体行业呢？</p>
+<p>道理其实很直接：<strong>如果你做的是一个开发工具、一个"纯技术"的中间件，那么你的客户就是开发者，你的业务场景就是开发者如何使用这个工具，你提供的价值就是效率提升。这就是你的行业和业务。</strong></p>
+<p>重点不在于你做的技术是什么系统，而在于你提供了什么支撑某些业务场景的服务能力。这个视角，同时决定了软件行业的两个特征：</p>
+<ul><li><strong>上限极高</strong>：所有行业都会成为 IT 一展拳脚的领域，而且 IT 自身的高速发展，会把技术红利带到这些行业，推动它们发生变化。</li><li><strong>下限较高</strong>：IT 作为一个技术工种、时代的手艺人，有一技傍身而相对稳定。当一个行业衰退时，哪怕换一个行业，你也可以立足。</li></ul>
+<p>这正是第 1 章那张"下限—上限"图的另一面：<strong>上限之所以高，是因为你有无限的行业可以进；下限之所以稳，是因为你可以换行业而不换手艺。</strong></p>
+<h2 id="4-3-it-作为一个通用基础设施-可以重构一切行业">4.3 IT 作为一个通用基础设施，可以重构一切行业</h2>
+<p>软件是 IT 里最贴近业务本身的一环，是各行各业信息化、数字化过程的头等大事。所谓三百六十行，行行都需要软件。</p>
+<p>通过 IT 技术与行业业务的深度融合，把业务不断数字化，来提高效率、降低成本，不仅推动了原有业务的发展，也创造了很多新的业务领域。</p>
+<p>那么一个自然而然的问题就是：<strong>我们应该如何去了解行业、理解行业、深入行业？</strong></p>
+<p>这是一个非常难的问题，而且很难从书上、网上找到具体有用的信息。</p>
+<h3 id="行业是一座冰山">行业是一座冰山</h3>
+<p>我们在一个行业待久了就会发现，这个行业是一个冰山模型：</p>
+<ul><li><strong>10% 在海平面之上</strong>，所有人都能看到：产品形态、功能列表、营销话术。</li><li><strong>60% 在海平面以下但可以研究</strong>：业务模式、合作方式、成本结构、技术选型。</li><li><strong>30% 在海平面以下且难以发现</strong>：真正的利益分配、决策逻辑、监管边界、不可言说的行业惯例。</li></ul>
+<p>真正有价值的东西（也可以简单对比：真正能赚钱的东西），人们一般会藏起来，自己赚钱就得了，不会拿出来吆喝。你想学到，必须花费大的功夫和代价。但这些一旦学会，从底层逻辑往上看，很多原先不理解的东西，马上就顺理成章了。</p>
+<h3 id="直销银行的故事">直销银行的故事</h3>
+<p>2015–2016 年，我们刚进入一家城商行工作。团队第一次跟董事长吃饭，有个刚工作不久的小同事跟董事长说，自己懂直销银行。</p>
+<p>那个时间点，国内银行业正掀起一阵"直销银行热"。我们团队当时下载了六十多个不同银行的直销银行 App，做了一系列研究。</p>
+<p>董事长就问他：那你说说，什么是直销银行。</p>
+<p>小同事把各家直销银行 App 有哪些业务功能、有什么特色、有什么共性和差异，包括相对熟悉的那几家大概用什么技术、由哪家厂商开发，blah blah 说了一大堆。</p>
+<p>董事长笑了笑说：有点意思，但是直销银行可能不是这样的。</p>
+<p>回到办公室，小同事问我什么情况。我跟他说：</p>
+<blockquote><p>你觉得这些直销银行都是什么业务模式？上面提供的那些业务是哪儿来的？各方如何合作？对银行来说，收益是什么，成本是什么？银行做这个东西最想要的是什么？</p>
+<p>这些可能才是直销银行本身的业务模式。至于 App 上展示的功能、有什么页面按钮、底层是 Java 还是 C#，反而没那么重要。</p>
+<p>而且我告诉你一个事：目前来看，市面上没有一家银行的直销银行是盈利的。</p></blockquote>
+<p>小同事懵懵懂懂。</p>
+<p>这个故事的教训是：<strong>海平面之上的功能清单，是可以下载、可以调研、可以抄的；海平面之下的业务模式，才是"懂行业"和"看过行业"的分界线。</strong> 而后者往往需要有人告诉你，或者你自己沉浸实践很久才能摸到。</p>
+<p>软件真正做的事，是把行业专家对业务的理解、流程，通过数字化手段流程化、自动化，并让流程可以快速改进和简化。所以软件满足业务的前提一定是：<strong>非常熟悉业务场景</strong>，才能保证做出来的东西满足业务要求、带来增量收益。</p>
+<p>同时，随着业务被数字化改造，信息系统中不断产生业务数据，这些数据又能被更及时地用来分析，从而提供更高效、更明智的运营决策——这是一个循环。</p>
+<h2 id="4-4-技术是业务的伴生品">4.4 技术是业务的伴生品</h2>
+<p>我以前写过一句话：<strong>"技术和业务是互联网行业的 DNA 双螺旋。"</strong> 放到更广泛的行业也是成立的，两者相互驱动、相互促进。</p>
+<p>我们常看到技术不断发展进化，本质上就是这个原因：技术推动业务发展、创造更多价值，业务拿出其中一部分加大技术投入，形成良性循环。</p>
+<p>以金融行业为例，大一点的银行、证券、基金、保险公司，都是动辄十亿以上的 IT 预算。互联网巨头的研发费用更是天价，常常见到百亿级的 IT 预算，很多科技公司里 80% 以上都是技术人员。这些高额投入推动了业务发展，也驱使了技术本身进步。</p>
+<h2 id="4-5-怎么判断一个行业处在生命的哪一段">4.5 怎么判断一个行业处在生命的哪一段</h2>
+<p>事物都有产生、发展、衰退和消亡的过程，行业也一样。软件既然藏身于所服务的行业里，必然受行业本身发展的影响。</p>
+<p>一个客观规律是：<strong>发展能解决一切问题。</strong> 当一个行业高速发展的时候，到处都是机会；当一个行业日落西山的时候，再兢兢业业的老手也会失业。</p>
+<p>所以择业时，尽量选长期可发展的行业，或者新兴且有庞大潜力的行业；具体岗位也尽量选行业内有上升空间、天花板不那么低的。</p>
+<p>判断行业处于生命周期的哪一段，我常用的工具是"技术成熟度曲线"，放在长时间尺度上看：</p>
+<svg viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="技术成熟度曲线">
+  <rect x="0" y="0" width="860" height="340" fill="#fbf8f1"/>
+  <text x="30" y="30" font-family="Songti SC, serif" font-size="17" fill="#3a3a3a" font-weight="bold">技术成熟度曲线：你要在哪一段进场，决定了你的收益结构</text>
+  <!-- axes -->
+  <line x1="70" y1="290" x2="810" y2="290" stroke="#a89b7c"/>
+  <line x1="70" y1="290" x2="70" y2="60" stroke="#a89b7c"/>
+  <text x="810" y="312" font-family="PingFang SC, sans-serif" font-size="12" fill="#8a6d3b" text-anchor="end">时间</text>
+  <text x="58" y="66" font-family="PingFang SC, sans-serif" font-size="12" fill="#8a6d3b" text-anchor="end">期望</text>
+
+  <path d="M80,282 C130,270 165,90 225,80 C285,70 310,215 360,240 C415,268 470,190 560,178 C650,168 720,172 790,174"
+        fill="none" stroke="#b5473a" stroke-width="2.4"/>
+
+  <g font-family="PingFang SC, sans-serif" font-size="11.5" fill="#3a3a3a">
+    <line x1="150" y1="120" x2="150" y2="292" stroke="#d8cfb8" stroke-dasharray="3 3"/>
+    <text x="150" y="326" text-anchor="middle">萌芽</text>
+    <line x1="225" y1="80" x2="225" y2="292" stroke="#d8cfb8" stroke-dasharray="3 3"/>
+    <text x="225" y="326" text-anchor="middle">膨胀顶峰</text>
+    <line x1="360" y1="240" x2="360" y2="292" stroke="#d8cfb8" stroke-dasharray="3 3"/>
+    <text x="360" y="326" text-anchor="middle">泡沫低谷</text>
+    <line x1="560" y1="178" x2="560" y2="292" stroke="#d8cfb8" stroke-dasharray="3 3"/>
+    <text x="560" y="326" text-anchor="middle">稳步爬升</text>
+    <line x1="740" y1="174" x2="740" y2="292" stroke="#d8cfb8" stroke-dasharray="3 3"/>
+    <text x="740" y="326" text-anchor="middle">生产成熟</text>
+  </g>
+  <g font-family="PingFang SC, sans-serif" font-size="11.5" fill="#8a6d3b">
+    <text x="150" y="106" text-anchor="middle">技术可行，故事先行</text>
+    <text x="225" y="64" text-anchor="middle">资本涌入，人才溢价</text>
+    <text x="360" y="262" text-anchor="middle">退潮，剩者为王</text>
+    <text x="560" y="162" text-anchor="middle">场景清晰，稳健增长</text>
+    <text x="740" y="158" text-anchor="middle">基础设施化，拼成本</text>
+  </g>
+</svg>
+<p>这张图对个人的含义很直接：<strong>在"膨胀顶峰"进场，你的价格会被资本抬高，但也要承受退潮；在"生产成熟"进场，你的价格由效率决定，稳定但上限有限。</strong> 没有哪一段绝对更好，关键是知道自己在哪一段，别用顶峰期的预期去过低谷期的日子。</p>
+<p>除了这张图，还有四个更"硬"的判据，可以拿来看任何一个细分领域：</p>
+<ol><li><strong>招聘量</strong>：同岗位在招聘平台的数量变化趋势（看季度，不看单月）。</li><li><strong>单价</strong>：甲方愿意为这类项目/这类人付的单价，是涨还是跌。</li><li><strong>毛利</strong>：这个细分领域的公司在变多还是变少，毛利率在扩还是缩。</li><li><strong>监管</strong>：政策是在鼓励、观望还是收紧。</li></ol>
+<p>很多新兴行业会在初期快速积累泡沫，然后快速衰退。这种风险会让很多人在新事物面前保持距离——但这不代表要远离新事物。新事物坚持下来，往往意味着新机会：</p>
+<ul><li>区块链能不能解决一部分信任问题？</li><li>能不能用 AI 技术分析卫星光谱图来预测大豆的种植规模？</li><li>大模型能不能改变传统业务的交互方式，提高响应速度、给用户更好的体验？</li></ul>
+<p>在行业交叉中寻找融合的新可能，是这一代程序员独有的机会。</p>
+<h2 id="4-6-对择业的三条指导">4.6 对择业的三条指导</h2>
+<ol><li><strong>选行业优先于选技术栈。</strong> 技术栈三年一换，行业周期十年一变。你可以在一个下行行业里成为最好的 Java 工程师，然后发现市场不需要那么多 Java 工程师了。</li><li><strong>选有上升空间的岗位。</strong> 同一行业里，有的岗位天花板很高，有的只是执行层。看这个岗位往上走能到哪，比看现在给多少钱更重要。</li><li><strong>警惕"技术含量幻觉"。</strong> 低代码平台已经能用配置和拖拽实现表单收集、流程审批。如果你的日常工作长期停留在纯 CRUD，那就需要认真想一想：我是在积累，还是在重复？</li></ol>
+<p>但无论选哪个行业，对程序员来说技术仍是根本。基础能力、解决问题的思路、能力迁移能力，是任何时候都不能丢的。选对行业会加速成长积累——<strong>努力决定下限，选择决定上限。</strong></p>
+<h2 id="本章要点">本章要点</h2>
+<ol><li>软件没有独立的行业属性，它的价值寄生在具体行业里。</li><li>做工具、做中间件也有行业：客户是开发者，场景是开发效率。</li><li>行业是冰山：10% 看得见，60% 可研究，30% 需要人或时间才能换到。</li><li>判断行业阶段：成熟度曲线 + 招聘量、单价、毛利、监管四个硬指标。</li><li>努力决定下限，选择决定上限。</li></ol>
+<h2 id="思考与练习">思考与练习</h2>
+<ol><li>写下你所在细分行业的"海平面以下 30%"里，你已经知道的三件事。它们是怎么知道的？</li><li>用四个硬指标（招聘量、单价、毛利、监管）给你所在的行业打一次分。</li><li>你现在的岗位，如果所在行业下行 30%，你还剩多少可迁移的能力？</li></ol>
+<h1 id="第-5-章-成本部门-开发为什么没有话语权">第 5 章　成本部门：开发为什么没有话语权</h1>
+<blockquote><p>章前引：常言道"科技是第一生产力"。但大家也都知道，技术人员在一般企业里是没有话语权的——平时做了很多事，没有功劳；一旦出了问题，恰恰是需要出来背锅的角色。</p></blockquote>
+<h2 id="5-1-声音最小的部门">5.1 声音最小的部门</h2>
+<p>产品、运营、业务人员的声音，往往比技术人员大得多。技术团队常常是企业里声音最小的那一群。</p>
+<p>如果我们深入探索，会发现这背后有两个大问题：一个是<strong>公司层面的结构性原因</strong>，一个是<strong>研发团队自己的问题</strong>。</p>
+<h2 id="5-2-结构性弱势-你在财务上被定义成成本">5.2 结构性弱势：你在财务上被定义成成本</h2>
+<p>第一个问题：开发被认为是中后台的成本部门，公司创造的价值都是业务部门带来的收入。</p>
+<p>业务部门的同事距离客户最近，贡献可以直接用收入衡量，这带来两个天然优势：</p>
+<ul><li>可以借"客户的意见是 XXX"在内部决策里获取主动权；</li><li>可以借"营收收入都是我们带来的"影响领导层的支持，从而提升话语权。</li></ul>
+<p>在这套逻辑下，中后台部门天然弱势。这不是谁偏心，是<strong>记账方式</strong>决定的：收入记在谁头上，谁就有定价权。</p>
+<p>认清这一点非常重要，因为它决定了你破局的方向：<strong>你不可能通过"强调技术很重要"来改变记账方式，你只能通过"让技术的贡献变得可计量"来改变它。</strong></p>
+<h2 id="5-3-业技鸿沟-我们自己也有一半责任">5.3 业技鸿沟：我们自己也有一半责任</h2>
+<p>如果说第一个问题是公司层面的，第二个问题就是研发团队自己的：开发和业务之间存在着比较大的鸿沟，双方没有深层次地融入和协作。</p>
+<p>最常见的问题是：技术人员陷入技术细节，没有去了解业务的真实背景和诉求细节——简单讲，没有从业务角度出发。</p>
+<p>这会产生严重的副作用：</p>
+<ul><li>业务团队觉得技术团队不懂业务，支撑力度不够；</li><li>技术团队觉得业务团队蛮不讲理，乱提要求。</li></ul>
+<p>这种内耗会随时间拉长而越来越严重，最终导致两边对立。等到对立形成，你提任何技术方案，对方的第一反应都是"又要给我们加活了"。</p>
+<p>所以，抱怨"没有话语权"之前，先问一句：<strong>我上次主动去理解业务，是什么时候？</strong></p>
+<h2 id="5-4-第一步-支撑-从业务角度思考问题">5.4 第一步：支撑——从业务角度思考问题</h2>
+<p>技术人员必须深入学习业务，把自己变成业务专家，站在业务本身的角度去思考研发问题。想让业务人员去了解技术，是不太现实的事。</p>
+<p>这事说起来容易，做起来非常难。难在两点：</p>
+<p><strong>难点一：区分"诉求"和"方案"。</strong> 业务方提过来的，往往已经是他们想好的方案（要一个报表、加一个字段、加一个审批节点），而不是诉求（我想知道哪个环节在漏钱、我想减少一次人工核对）。如果你只实现方案，就只能被动执行；如果你能追到诉求，就有可能给出更省的实现——甚至不用开发。</p>
+<p><strong>难点二：不要在"能不能做"上纠缠，要在"怎么做更值"上给选项。</strong> 技术人员常说的"这个需求不合理，我们做不出来"，在业务方听来就是"不想做"。换一种说法："要达到这个目的，有三个做法，成本分别是……我建议第二个"，你就从执行者变成了合作者。</p>
+<p>这一点才是问题的真正关键，也是最难的部分：<strong>透过业务人员提出的表面需求，去探究真实的诉求。</strong></p>
+<h2 id="5-5-第二步-促进-把资源矛盾上移到该去的层面">5.5 第二步：促进——把资源矛盾上移到该去的层面</h2>
+<p>研发资源永远不够。所以需要把研发资源的矛盾摆到明面上，特别是放到不同的维度、或者更高的层面去解决。</p>
+<p>我曾经在某城商行负责年度预算，遇到一个奇怪的现象：我们总预算是 1 亿，二十几个业务部门都来尽量给自己多要资源，平均每个部门要 1000 万，加起来就是 2 个多亿——明显超出很大一截。</p>
+<p>怎么处理？</p>
+<p>有同学第一时间会想到：按业务优先级、必要性、紧急程度，以及是否符合整体规划来判断。可问题是，每个业务部门老总都有自己的理由证明自己的业务非缺不可，提出来的都是深思熟虑后的重要业务，"搞不来明年就完不成业绩"。</p>
+<p>看起来是死局。我们用了两步来解开：</p>
+<p><strong>第一步：让业务部门在公开场合互相 PK 重要性，把"研发 vs 业务"的冲突转化为"业务 vs 业务"的冲突。</strong></p>
+<p>研发资源在任何组织都永远不够用。研发跟业务就资源进行 PK，往往是无效的——因为对方永远可以说"你不给我，业绩完不成你负责"。但转移到业务之间的 PK，他们自己就有办法做出妥协：谁的投入产出更高、谁的业务今年是战略重点、谁可以先等一个季度。</p>
+<p><strong>第二步：PK 完之后仍有拿不准的、或超出预算的部分，汇总上报管理层，由管理层确定优先级和资源倾斜方向。</strong></p>
+<p>管理层能从更高视角判断业务发展方向，也有决策权。做出判断后，如果业务部门有异议，可以自己去找管理层协调——这就把矛盾放到了它本该在的层面。</p>
+<p>这个方法的本质是：<strong>研发不该成为资源分配的裁判，也不该成为被分配的对象，而应该成为规则和数据的提供者。</strong> 你把账算清楚，把选项摆出来，让有能力决策的人决策。这样你既没有得罪人，也不再承担"资源不够"的罪名。</p>
+<h2 id="5-6-第三步-引领-用技术创造新的市场">5.6 第三步：引领——用技术创造新的市场</h2>
+<p>技术人员能深入理解业务、技术能有力支撑业务，接下来就可以考虑促进业务更好地发展，从而实现"研发本身就是价值的一部分"。</p>
+<p>以我的经验，这一部分反而没那么难了：只要技术团队跟业务团队建立了信任和协同关系，很多事就水到渠成。</p>
+<p>举个例子。跟业务人员一起梳理流程时，我们发现某个环节可以通过引入自动化处理提升效率：改造后，原先需要 3 个人协作两天的工作，现在 2 个人一天就能完成。业务被技术的武器武装之后，直接加快了处理速度，创造了更多价值。</p>
+<p>这就是业务与技术深度融合之后实现的流程优化。在这个阶段，最重要的事情往往是把原业务流程里可以优化的部分识别出来，用程序化、自动化的方式处理掉。这里的"可优化"不只是提升效率，也可以是：</p>
+<ul><li>提升用户体验（满意度上升 → 转化率、留存率上升）；</li><li>降低成本（人力、差错、返工）；</li><li>减少损失（风险、欺诈、资损）；</li><li>提升质量。</li></ul>
+<p>当我们在生产效率、用户体验、服务质量上都做到一定水平之后，边际效应递减开始出现：再投入一倍资源，收获往往非常微小。而且在大部分行业，此时会出现同质化竞争——你能做什么、做到什么程度，对手很快就能复制，大家在一个水平面上内卷。</p>
+<p>此时的突破方式，往往是基于技术能力去创造更大的市场、开拓更多可能性。比如：</p>
+<ul><li>通过多年积累的用户行为数据分析，找到重点的高价值客户，集中力量去打；</li><li>每次推出新品，借助更灵活的营销系统创造新的活动形式，拉新、激活老客，并在实践中打磨系统能力；</li><li>通过技术升级做出一款门槛很高的产品，让对手 1–2 个季度内追不上，在这个时间窗口实现最大利益，再把收益的一部分投入下一代研发，形成持续领先。</li></ul>
+<p>到了这一步，技术就变成了业务价值的推动器和放大器，业务在技术的带领下不断发展壮大。技术本身成了价值的核心要素。</p>
+<h2 id="5-7-翻译练习-把技术动作换成业务语言">5.7 翻译练习：把技术动作换成业务语言</h2>
+<p>技术人员失去话语权的第三个原因，不是没做事，是<strong>做的事说不出口</strong>。</p>
+<p>"我们做了缓存优化""我们重构了这层""我们加了链路追踪"——这三句话在业务方听来全是成本：又要占人、又要停机、又要改流程。同样三件事，换一种说法：</p>
+<table><thead><tr><th>技术动作</th><th>业务语言</th></tr></thead><tbody><tr><td>加了缓存、削了峰值</td><td>高峰期页面打开从 3 秒降到 0.8 秒，同类投诉少了一半</td></tr><tr><td>重构了交易链路</td><td>以后改一条业务规则，从两周缩到两天；一年能多发二十个版本</td></tr><tr><td>补了监控与告警</td><td>上次那种故障，能提前四十分钟发现，减少一次批量差错</td></tr><tr><td>拆了单体</td><td>新业务上线不用等老系统排期，从三个月变三周</td></tr><tr><td>补了自动化测试</td><td>每次上线前的人工回归从五天变半天，上线频率可以翻倍</td></tr><tr><td>统一了数据口径</td><td>两个部门对同一个指标不再各算一遍，月度对账少两天</td></tr></tbody></table>
+<p>翻译的规则只有一条：<strong>说结果，不说手段；说别人的收益，不说自己的辛苦。</strong> 时间、钱、风险，三个里至少要占一个，一个都占不到的技术动作，很难被批准，也很难被记住。</p>
+<p>再往前一步，把你负责的系统写成一段 300 字以内的说明，交给一个不懂技术的人看。他能不能看懂"这个系统不在了会怎样"，就是检验标准：</p>
+<blockquote><p>这套系统负责 ____（谁的什么业务）。它每天处理 ____（量级）。没有它，这些事要靠 ____（人、纸质、电话）来做，大约需要 ____（人力/时间）。它出问题时，最坏的影响是 ____（钱、合规、客户）。今年我们做了 ____，让 ____ 从 ____ 变成 ____。</p></blockquote>
+<p>这段话有三个用途：年度汇报的第一页、预算申请的第一段、以及你自己判断"这个系统值不值得继续投入"的尺子。写不出来，通常不是表达能力问题，是你确实没算过。</p>
+<h2 id="5-8-三级跳-支撑-促进-引领">5.8 三级跳：支撑、促进、引领</h2>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="技术团队价值的三级跳">
+  <rect x="0" y="0" width="860" height="300" fill="#fbf8f1"/>
+  <text x="30" y="30" font-family="Songti SC, serif" font-size="17" fill="#3a3a3a" font-weight="bold">从成本部门到价值部门：三级跳</text>
+  <g font-family="PingFang SC, sans-serif">
+    <rect x="50" y="200" width="220" height="72" rx="6" fill="#e8dfc8" stroke="#8a6d3b"/>
+    <text x="160" y="226" font-size="14" fill="#3a3a3a" text-anchor="middle" font-weight="bold">一、支撑</text>
+    <text x="160" y="248" font-size="11.5" fill="#6b6355" text-anchor="middle">把需求做对、做快、做稳</text>
+    <text x="160" y="264" font-size="11.5" fill="#8a6d3b" text-anchor="middle">换来"可信"</text>
+
+    <rect x="320" y="150" width="220" height="72" rx="6" fill="#e2dcc8" stroke="#8a6d3b"/>
+    <text x="430" y="176" font-size="14" fill="#3a3a3a" text-anchor="middle" font-weight="bold">二、促进</text>
+    <text x="430" y="198" font-size="11.5" fill="#6b6355" text-anchor="middle">优化流程、提升转化、降本减损</text>
+    <text x="430" y="214" font-size="11.5" fill="#8a6d3b" text-anchor="middle">换来"可分账的价值"</text>
+
+    <rect x="590" y="100" width="220" height="72" rx="6" fill="#dcd6c2" stroke="#8a6d3b"/>
+    <text x="700" y="126" font-size="14" fill="#3a3a3a" text-anchor="middle" font-weight="bold">三、引领</text>
+    <text x="700" y="148" font-size="11.5" fill="#6b6355" text-anchor="middle">创造新市场、建立技术门槛</text>
+    <text x="700" y="164" font-size="11.5" fill="#8a6d3b" text-anchor="middle">换来"定价权"</text>
+  </g>
+  <g stroke="#8a6d3b" stroke-width="1.4" fill="none">
+    <path d="M270,234 L316,206"/>
+    <path d="M540,184 L586,156"/>
+  </g>
+  <text x="50" y="292" font-family="PingFang SC, sans-serif" font-size="12" fill="#6b6355">三级不能跳级：没有"可信"，谈不了"分账"；没有"分账"，谈不上"定价权"。</text>
+</svg>
+<p>统观整个过程，业务和技术的融合程度，直接决定了技术能发挥多大价值。业技融合得越好、场景挖掘得越深，就越能让技术从后台走到前台，在企业业务发展中创造实际的、可计量的价值。</p>
+<p>而"话语权"，从来不是要来的，是<strong>换来的</strong>。</p>
+<h2 id="本章要点">本章要点</h2>
+<ol><li>技术团队弱势有两个成因：财务上被定义成成本中心，协作上存在业技鸿沟。前者你改变不了，后者你能改变一半。</li><li>不要试图证明"技术很重要"，要让技术的贡献变得可计量。</li><li>区分诉求与方案；不在"能不能做"上纠缠，在"怎么做更值"上给选项。</li><li>资源矛盾不要自己扛，把它上移到能决策的层面：规则和数据由你提供，决策由该决策的人做。</li><li>支撑 → 促进 → 引领，三级不能跳；话语权是换来的，不是要来的。</li></ol>
+<h2 id="思考与练习">思考与练习</h2>
+<ol><li>给你负责的系统写一份"业务价值说明"，不超过 300 字，不许出现技术名词。</li><li>找出你最近接到的三个需求，写出它们背后的真实诉求。有没有一个，其实不需要开发就能解决？</li><li>你所在团队现在处在"支撑/促进/引领"的哪一级？跳到下一级，最缺的是什么？</li></ol>
+<h1 id="第-6-章-产业链上的位置-甲方-乙方-大厂-创业">第 6 章　产业链上的位置：甲方、乙方、大厂、创业</h1>
+<blockquote><p>章前引：同一年毕业的四个同学，都写 Java。五年后一个在银行科技部，一个在软件服务商，一个在大厂，一个在人力外包。技术水平差不多，收入差三倍，焦虑的东西完全不一样。</p></blockquote>
+<h2 id="6-1-同一个我-五个价签">6.1 同一个我，五个价签</h2>
+<p>第 4 章说软件不是行业，它的价值寄生在具体行业里。紧接着读者一定会问下一个问题：<strong>那我该寄生在产业链的哪一节？</strong></p>
+<p>先看四个人的五年。这是我带过的人里比较典型的样本，不是统计，别当结论：</p>
+<table><thead><tr><th>位置</th><th>五年后的状态</th><th>主要焦虑</th></tr></thead><tbody><tr><td>城商行科技部</td><td>稳定，懂一套核心加外围，技术更新慢</td><td>技术退化，出去没人要</td></tr><tr><td>软件服务商（乙方）</td><td>项目密度高，见过五六个甲方，能独立带交付</td><td>出差、加班、单价被压</td></tr><tr><td>大厂</td><td>收入最高，专精一个中间件方向</td><td>螺丝钉化，晋升排队</td></tr><tr><td>人力外包</td><td>收入居中，换过四个甲方</td><td>归属感、涨薪靠跳</td></tr></tbody></table>
+<p>四个人写的代码难度差别不大。差别在于：<strong>他们的能力被放在了不同的价值分配结构里。</strong></p>
+<p>技术能力决定你能不能进这个结构，结构决定这个结构愿意分你多少。前者是努力，后者是选择。第 1 章说"选择决定上限"，这是它的具体形态。</p>
+<h2 id="6-2-产业链剖面">6.2 产业链剖面</h2>
+<p>一条完整的软件交付链，大致长这样：</p>
+<svg viewBox="0 0 880 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="软件产业链剖面与议价能力">
+  <rect x="0" y="0" width="880" height="360" fill="#fbf8f1"/>
+  <text x="30" y="30" font-family="Songti SC, serif" font-size="17" fill="#3a3a3a" font-weight="bold">离钱越近，议价能力越强；越往下游，越靠单价和规模活着</text>
+
+  <g font-family="PingFang SC, sans-serif">
+    <rect x="40" y="96" width="180" height="98" rx="6" fill="#e8dfc8" stroke="#8a6d3b"/>
+    <text x="130" y="122" font-size="13.5" fill="#3a3a3a" text-anchor="middle" font-weight="bold">行业甲方</text>
+    <text x="130" y="144" font-size="11.5" fill="#6b6355" text-anchor="middle">银行 / 制造 / 零售 / 医院</text>
+    <text x="130" y="164" font-size="11.5" fill="#6b6355" text-anchor="middle">手里有客户和牌照</text>
+    <text x="130" y="184" font-size="11.5" fill="#8a6d3b" text-anchor="middle">议价：定义需求</text>
+
+    <rect x="242" y="96" width="180" height="98" rx="6" fill="#e2dcc8" stroke="#8a6d3b"/>
+    <text x="332" y="122" font-size="13.5" fill="#3a3a3a" text-anchor="middle" font-weight="bold">总包 / 集成商</text>
+    <text x="332" y="144" font-size="11.5" fill="#6b6355" text-anchor="middle">拿项目、做方案、担责任</text>
+    <text x="332" y="164" font-size="11.5" fill="#6b6355" text-anchor="middle">不写全部代码</text>
+    <text x="332" y="184" font-size="11.5" fill="#8a6d3b" text-anchor="middle">议价：能不能验收</text>
+
+    <rect x="444" y="96" width="180" height="98" rx="6" fill="#dcd6c2" stroke="#8a6d3b"/>
+    <text x="534" y="122" font-size="13.5" fill="#3a3a3a" text-anchor="middle" font-weight="bold">产品 / 平台方</text>
+    <text x="534" y="144" font-size="11.5" fill="#6b6355" text-anchor="middle">标准产品、云、中间件</text>
+    <text x="534" y="164" font-size="11.5" fill="#6b6355" text-anchor="middle">一份代码卖很多次</text>
+    <text x="534" y="184" font-size="11.5" fill="#8a6d3b" text-anchor="middle">议价：可替换成本</text>
+
+    <rect x="646" y="96" width="196" height="98" rx="6" fill="#efe6cf" stroke="#a89b7c"/>
+    <text x="744" y="122" font-size="13.5" fill="#3a3a3a" text-anchor="middle" font-weight="bold">人力 / 外包</text>
+    <text x="744" y="144" font-size="11.5" fill="#6b6355" text-anchor="middle">按人头和工期结算</text>
+    <text x="744" y="164" font-size="11.5" fill="#6b6355" text-anchor="middle">交付密度高、沉淀少</text>
+    <text x="744" y="184" font-size="11.5" fill="#8a6d3b" text-anchor="middle">议价：人天单价</text>
+  </g>
+
+  <g stroke="#8a6d3b" stroke-width="1.4" fill="none">
+    <path d="M220,145 L240,145" marker-end="url(#a1)"/>
+    <path d="M422,145 L442,145" marker-end="url(#a1)"/>
+    <path d="M624,145 L644,145" marker-end="url(#a1)"/>
+  </g>
+  <defs>
+    <marker id="a1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#8a6d3b"/>
+    </marker>
+  </defs>
+
+  <line x1="40" y1="236" x2="842" y2="236" stroke="#c9bfa4" stroke-dasharray="4 4"/>
+  <text x="40" y="222" font-family="PingFang SC, sans-serif" font-size="11.5" fill="#b5473a">利润池的分配顺序</text>
+  <path d="M60,248 L60,268 L200,268 L200,248" fill="none" stroke="#b5473a"/>
+  <text x="130" y="286" font-family="PingFang SC, sans-serif" font-size="11.5" fill="#b5473a" text-anchor="middle">拿走大头</text>
+  <path d="M620,248 L620,268 L840,268 L840,248" fill="none" stroke="#b5473a"/>
+  <text x="730" y="286" font-family="PingFang SC, sans-serif" font-size="11.5" fill="#b5473a" text-anchor="middle">拿走剩余，且要先垫人力</text>
+
+  <text x="40" y="320" font-family="PingFang SC, sans-serif" font-size="12" fill="#6b6355">越靠左，你决定"做什么"；越靠右，你决定"怎么做得更快更便宜"。</text>
+  <text x="40" y="342" font-family="PingFang SC, sans-serif" font-size="12" fill="#6b6355">同一个人可以在这条链上移动，但每移动一次，都要重新证明一次自己。</text>
+</svg>
+<h2 id="6-3-五类位置的收益结构">6.3 五类位置的收益结构</h2>
+<p>把"大厂"从链条里单独拿出来，因为它同时占着产品方和平台方两个位置。加上创业这个"所有权维度"，一共五类：</p>
+<table><thead><tr><th>位置</th><th>现金流</th><th>成长速度</th><th>议价能力</th><th>主要风险</th><th>适合谁</th></tr></thead><tbody><tr><td>甲方 IT</td><td>稳定，涨幅小</td><td>慢，前三年快后三年钝</td><td>中（懂业务才有）</td><td>技术折旧、组织内卷</td><td>求稳、想深扎一个行业</td></tr><tr><td>乙方 / 服务商</td><td>中，随项目波动</td><td>快（项目密度高）</td><td>中高（能独立交付就贵）</td><td>出差、加班、被压价</td><td>想快速见世面、能扛压</td></tr><tr><td>产品 / 平台方</td><td>较高</td><td>中（深度换广度）</td><td>高（可替换成本高）</td><td>技术栈窄化</td><td>想做深一个技术方向</td></tr><tr><td>大厂</td><td>高</td><td>前两年极快，之后取决于是否换维度</td><td>高（平台背书）</td><td>螺丝钉化、晋升排队、优化</td><td>想攒履历和现金</td></tr><tr><td>创业</td><td>低或零</td><td>极快（全栈压力）</td><td>波动极大</td><td>生存率、期权作废</td><td>能承受失败、想赌上限</td></tr></tbody></table>
+<p>这张表最重要的一列是最后一列。<strong>不是哪一类更好，是"你的约束条件"决定哪一类对你更好。</strong> 家里等着你每月还房贷，创业就不是选项；三十岁前想快速补齐认知，甲方 IT 的稳定反而是负担。</p>
+<h2 id="6-4-大厂-确定性收益与螺丝钉风险">6.4 大厂：确定性收益与螺丝钉风险</h2>
+<p>大厂卖的是确定性：品牌背书、流程规范、技术密度、现金回报。它买的是你的专业化和可预测性。</p>
+<p>进去的前两年，成长速度会快得让你不适应：你第一次见到万级 QPS 的真实系统、第一次见到规范的评审与灰度、第一次见到把故障当项目管理来做的复盘。这些东西在别处学不到，或者要付很大代价才能学到。</p>
+<p>两年之后会出现分岔：</p>
+<ul><li><strong>换维度的人</strong>继续向上：从"我这个模块"到"这条链路"，从"技术方案"到"技术加业务加资源"，这是第 11 章讲的换维度。</li><li><strong>加刻度的人</strong>留在原地：技术越来越精，但只在那一小块，换个业务就从零开始。</li></ul>
+<p>螺丝钉风险的真实含义不是"你会被裁"，而是<strong>你的能力被平台借用了</strong>。第 12 章会讲一个判断方法：把你的平台拿掉，你还能做成什么？答案越少，你的价格越依赖这个平台。</p>
+<p>一句实话：大厂的 title 在市场上是硬通货，但硬通货会折旧。三十五岁拿着一个五年前的 title 出去，议价能力不如三十岁带着一个刚做完的项目。</p>
+<h2 id="6-5-创业-期权-成长速度与生存率">6.5 创业：期权、成长速度与生存率</h2>
+<p>创业是一个<strong>收益分布极度偏斜</strong>的选择：绝大多数回报为零，极少数回报极大。这类选择不能用"平均"来评估，要用期望值和承受力来评估。</p>
+<p>算一笔账（假设演算，不是真实案例）：</p>
+<ul><li>公司给你 1% 期权，四年成熟。若公司最后以 10 亿估值退出，理论价值 1000 万。</li><li>但创业公司能走到那一步的概率，量级在百分之几。按 5% 算，期望值 50 万，摊四年，一年 12 万。</li><li>再打三个折：后续融资稀释、清算优先权（普通股常常排在后面）、行权价与税。打完折，期望值可能只剩一半。</li></ul>
+<p>所以：<strong>期权不是工资的替代品，是彩票的替代品。</strong> 评估创业机会时，先看现金能不能覆盖生活，再看股权；反过来算的人，最后大多在第三年被迫离开。</p>
+<p>创业真正的收益不在钱上，在速度上：一个人一年里同时要管产品、技术、客户、现金流，这种压力下长出来的判断力，在大厂要五年才能凑齐。<strong>如果你能承受失败，创业是买"成长密度"最贵也最快的方式。</strong></p>
+<h2 id="6-6-甲方-it-与乙方-外包-稳定与密度的交换">6.6 甲方 IT 与乙方、外包：稳定与密度的交换</h2>
+<p>甲方 IT 的核心资产是<strong>行业知识</strong>：这套核心系统怎么跑、监管怎么查、哪个环节最容易被罚。这些东西外人拿不到，也抄不走，但它们的保质期跟着行业走。</p>
+<p>乙方和服务商的核心资产是<strong>交付能力</strong>：见得多、上手快、能扛验收。代价是每个项目都在重新开始，沉淀要靠自己有意识地做。</p>
+<p>外包的核心资产是<strong>适应速度</strong>，最缺的是<strong>归属与纵深</strong>。外包最容易出现的问题不是技术不进步，是<strong>没有人对你的长期成长负责</strong>——甲方要的是这个月的人天，乙方要的是验收，只有你自己能对自己负责。</p>
+<p>三者的转换路径是通的，但方向有讲究：</p>
+<ul><li>外包 → 乙方 → 甲方，是常规路线，越走越稳；</li><li>甲方 → 乙方，只在你有明确的行业纵深时成立，否则是降级；</li><li>乙方 → 甲方，通常发生在你带着一个行业经验过去的时候，这是最常见的"上岸"。</li></ul>
+<h2 id="6-7-地域与远程-算时薪-不算月薪">6.7 地域与远程：算时薪，不算月薪</h2>
+<p>同样的岗位，一线、新一线、二线、远程，名义薪资差距很大，实际差距没那么大：</p>
+<table><thead><tr><th>口径</th><th>一线</th><th>新一线</th><th>远程（三四线生活）</th></tr></thead><tbody><tr><td>月薪（相对）</td><td>100</td><td>70–80</td><td>60–90</td></tr><tr><td>房租（相对）</td><td>100</td><td>45</td><td>15</td></tr><tr><td>通勤（每天小时）</td><td>1.5–2.5</td><td>0.8–1.5</td><td>0</td></tr><tr><td>机会密度</td><td>高</td><td>中</td><td>低（但可远程触达）</td></tr><tr><td>35 岁后的选择</td><td>多</td><td>少</td><td>取决于是否有远程岗位</td></tr></tbody></table>
+<p>换算的关键是<strong>时薪</strong>而不是月薪：把通勤、加班、房租折算进去，一线的"高薪"经常被吃掉三到四成。而机会密度是无法用钱折算的——它在你的下一次跳槽时才兑现。</p>
+<p>一个实用的判断：<strong>三十岁前，机会密度比时薪重要；三十五岁后，时薪比机会密度重要。</strong> 因为前者决定你的上限在哪，后者决定你的下限能不能守住。</p>
+<h2 id="6-8-我待过的三个位置">6.8 我待过的三个位置</h2>
+<p>我自己在三个位置待过：金融 IT、电商、数字资产与交易系统。不是规划出来的，大半是被机会推着走的。回头看，每个位置给我的东西不一样：</p>
+<p><strong>金融 IT 给的是"敬畏"。</strong> 一个字段改错，牵连的是全国范围的对账；一次上线失败，第二天要报送的口径就是错的。这段经历让我把"影响面"当成第一反应，而不是把"实现得快"当成第一反应。</p>
+<p><strong>电商给的是"密度"。</strong> 大促、峰值、频繁迭代、跨团队协作，一年里见到的真实问题比前几年加起来还多。这段经历让我知道什么叫"系统在压力下的样子"，也让我第一次意识到：技术方案的好坏，很多时候取决于组织能不能接得住。</p>
+<p><strong>数字资产与交易系统给的是"边界"。</strong> 撮合、清结算、钱包与密钥，每一块都没有现成答案，也没有可以照抄的先例。这段经历逼着我从"实现一个需求"走到"定义一套规则"，并且要为规则的后果负责。</p>
+<p>三个位置之间，我带走的东西只有三样：<strong>技术判断力、行业知识、以及别人愿不愿意再跟我合作。</strong> 前两样可以靠时间攒，第三样最贵——每次换位置，信誉都要从零重建，通常要两年。</p>
+<p>这也是我给"要不要换位置"这个问题最诚实的答案：<strong>先算你能带走什么，再算你能拿到什么。</strong> 带走得多，换位置是升级；带走得少，换位置就是从第一级台阶重来，只是换了个楼梯。</p>
+<h2 id="6-9-位置不是终身制-三段式路径">6.9 位置不是终身制：三段式路径</h2>
+<p>我的建议是三段，不是一步到位：</p>
+<p><strong>第一段：攒密度（0–5 年）。</strong> 去项目密度最高的地方，不管是大厂、乙方还是创业公司。这一段的唯一目标是"见过足够多的真实问题"，钱是次要的。</p>
+<p><strong>第二段：换位置（5–10 年）。</strong> 你已经知道自己擅长什么，这时候换的是<strong>结构位置</strong>：从执行换到设计，从乙方换到甲方，从模块换到链路。换位置的判断标准只有一个：新位置能不能让你的长板被更多人看见。</p>
+<p><strong>第三段：换赛道（10 年以后）。</strong> 换的是行业而不是公司。这一段的风险最大，因为你带着一身在这个行业里才值钱的经验。所以第三段要提前两年准备，不是被裁了才想。</p>
+<p>最后一句告诫：<strong>不要为了 title 换位置。</strong> "高级架构师""技术专家""负责人"这些词在不同公司值不同的钱，也对应完全不同的活。你要换的是"每天在解决哪一类问题"，不是名片上印什么。名片会换，问题会跟着你。</p>
+<h2 id="本章要点">本章要点</h2>
+<ol><li>技术能力决定你能不能进这个结构，结构决定结构愿意分你多少。</li><li>产业链上越靠左越决定"做什么"，越靠右越决定"怎么更快更便宜"。</li><li>五类位置没有优劣，只有与你的约束条件是否匹配。</li><li>大厂的真实风险不是被裁，是能力被平台借用；title 会折旧。</li><li>期权是彩票的替代品，不是工资的替代品；创业买的是成长密度。</li><li>换位置之前先算"能带走什么"：带走得多是升级，带走得少是换了个楼梯从第一级开始。</li><li>三十岁前看机会密度，三十五岁后看时薪；不要为了 title 换位置。</li></ol>
+<h2 id="思考与练习">思考与练习</h2>
+<ol><li>给你现在的岗位填一遍 6.3 的四维表，找出最弱的一维。它是结构问题还是你的问题？</li><li>把"公司名字"从你的简历里删掉，只留你做过的事。还剩多少说服力？</li><li>写下你未来五年的三段式路径：第一段攒什么密度、第二段换到哪个位置、第三段要不要换赛道。每段写一句可检验的判断标准。</li></ol>
+<h1 id="第-7-章-职业观-选择大于努力-努力决定下限">第 7 章　职业观：选择大于努力，努力决定下限</h1>
+<blockquote><p>章前引：大家经常说"选择大于努力"。但选择是什么？选择不是运气，选择是你手里的那套标准。</p></blockquote>
+<h2 id="7-1-职业观是一套标准-不是一句口号">7.1 职业观是一套标准，不是一句口号</h2>
+<p>所谓的职业观，其实就是每个人选择职业方向时参考的一些标准和原则。</p>
+<p>没有标准的人，只能被行情推着走：涨薪了觉得自己选对了，裁员了觉得自己完了，永远在解释已经发生的事，永远赶不上下一个路口。</p>
+<p>有标准的人，至少能做三件事：<strong>知道自己为什么来、什么时候该走、什么条件下值得留。</strong> 这一章想帮你建立的就是这套标准。</p>
+<h2 id="7-2-职业机会-这个行业还没固化">7.2 职业机会：这个行业还没固化</h2>
+<p>时至今日，程序员这个行业仍然有很大的职业红利，软件开发仍然是一个不错的职业机会。特别是当你成长为技术专家、架构师这类角色时，发展空间会更大。</p>
+<p>本质原因在于：<strong>软件开发还是一个处于发展期、并不那么"成熟"或固化的领域。</strong></p>
+<p>软件设计里的很多概念和方法来源于建筑行业。我们可以对比一下建筑：经过几千年漫长发展，建筑行业已经非常成熟。建筑设计师（Architect）科班出身就是建筑师，不用从工地搬砖开始；反过来，工地的技术工人——哪怕是电焊工这样的熟练工种——几乎不可能跨越职业鸿沟变身为建筑设计师。</p>
+<p>换句话说，经过成熟而稳定的发展后，一个领域内部的职业角色天然就被区分开了。我们可以理解为<strong>职业身份的固化</strong>。</p>
+<p>但在软件开发领域，目前还能很难得地看到：几乎所有的技术专家和架构师，都是从一线开发人员成长起来的。撸码多了，技术能力提升了，变成了设计师。<strong>这条职业上升通道一直存在，没有出现身份固化。</strong> 这恰恰反过来说明：软件开发行业还处在迅速发展的过程中。</p>
+<p>不过，近三十年来一直有各种尝试想让这个领域固化下来，特别是让大规模业务研发通过工程化、标准化、去技术化来降低复杂性，试图把软件工程变成建筑工程那样的现代工程领域：让画图纸的人和搬砖的人之间画一条严格的线，彼此毫无交集。</p>
+<p>这些尝试包括：早期的快速开发框架、可复用组件组成的技术平台，以及后来的各种云、低代码/无代码、Serverless/FaaS——都是在做更大范围、更深刻的尝试。</p>
+<p>所以普通程序员的机会在哪里？<strong>转型，成为画图纸的人，成为技术专家或者架构师。</strong></p>
+<p>这才是这一章真正想说的东西：随着基础技术不断发展完善，特别是 AI 和云原生逐渐成为基础设施，软件工程的奇点可能就快来了。<strong>早点转变为设计者，而不是实现者</strong>，才能在这个浪潮里乘风破浪。</p>
+<h2 id="7-3-卷的错觉-不是行业卷了-是大家进步了">7.3 卷的错觉：不是行业卷了，是大家进步了</h2>
+<p>现在很多人理解的"卷"，是不对的。</p>
+<p>电影院那个例子：前排的人站起来，后面每一排都得站起来，最后所有人都站着看电影。这是真的卷，因为没有人获得更好的视野，只是所有人都更累了。</p>
+<p>但是一个行业里，所有人都去学习更好的知识、使用更有价值的技术，这不是卷，这是社会发展的阶梯。</p>
+<p>不信？看一个数字：解放前，全国 5.4 亿人口中文盲率高达 80%，识几个字的是知识分子，初中毕业就是高级知识分子，还挺有社会地位。建国后 15 年，文盲率下降到 38%；再过 50 年到 2015 年，下降到 3.6%。</p>
+<p>这个过程里，所有中学生、大中专生都会说"读书导致学历太卷了"：</p>
+<ul><li>一个初中生工作几年，发现周围一堆都是高中生，大呼真的太卷了；</li><li>一个高中生工作几年，发现周围一堆都是大学生，大呼真的太卷了；</li><li>……</li></ul>
+<p>事实上，不是大家的学历卷了，是<strong>时代发展了，所有人都发展了</strong>。</p>
+<p>所以，作为一个从事科技或 IT 行业的人，需要认真思考一下：到底是行业卷了，还是大家在进步发展，而你还停留在原地？</p>
+<p>很多人只是借助"卷"这个词，给自己的不努力找一个逃避的借口。</p>
+<p>我讲过我自己的例子。我小时候在村里的小学是年级前几名，但我们乡镇有几十个小学，我们学校垫底。我想着去乡镇的初中就完蛋了，肯定倒数。结果去了镇上初一，努力学习，啥也不干，第一学期期末，年级第一。高中去县里也是如此，我们镇是县里十几个乡镇里最差的，我去了努力学习一学期，年级前三——我们高中一个年级有 16 个班。</p>
+<p>我的经验是：<strong>无论在哪里，凭借不懈努力，一定可以在自己的圈子里做到 30%；加倍努力，一定能到 10%。根本不用去拼天赋、拼背景。</strong> 卷不卷、忙不忙、环境好不好、领导蠢不蠢，都是借口。</p>
+<p>需要说明的是，这个经验有它的有效期。它成立的前提是：<strong>你的圈子还在扩张，努力还能换来位置。</strong> 如果整个行业在收缩，"努力做到前 30%"未必还能兑现成价格——这是第 9 章要算的账。但在任何情况下，努力至少能保证你不成为最先被淘汰的那一批，这就是"努力决定下限"。</p>
+<p>终极的人生真理，其实藏在王者荣耀的内置聊天用语里：<strong>"猥琐发育，别浪！"</strong></p>
+<h2 id="7-4-职业选择的错觉-你换的可能只是打扫的地点">7.4 职业选择的错觉：你换的可能只是打扫的地点</h2>
+<p>第 4 章说过，软件其实不是一个"行业"，而要结合一个具体的行业。这就带来一个巨大的思维误区：<strong>很多人搞不清楚自己真正的职业。</strong></p>
+<p>经常有同学问我：kimmking老师，我做了 5 年 Java 业务系统开发，现在做不下去了，我想转行到 AI 行业/大数据领域，我觉得这两个领域非常有前途。</p>
+<p>我就问他：你想去 AI 行业做什么呢？AI 的哪些算法和应用场景你了解吗？你想去大数据行业具体做什么？大数据的工具、方法、技术你懂吗？这次换工作对你带来的好处是什么？能不能大于你放弃 5 年技术和业务积累的代价？</p>
+<p>然后同学会说：我现在手上有 2 个 offer，一个是 AI 行业，一个是大数据行业，都是做他们公司内部业务系统的增删改查，语言还是 Java，所以应该不会有大的挑战。</p>
+<p>我就释然了：本质上，他还是做之前几乎一模一样的工作。</p>
+<p>我想起一个段子：一个在餐馆里打扫卫生的大嫂，突然有一天跟大家报喜说，自己要去银行行业工作了。大家很纳闷——一没学历，二没关系，怎么突然进银行了？后来大家去银行办事，才发现大嫂是在银行大厅里打扫卫生。</p>
+<p>她干的还是保洁，只是换了个地点。</p>
+<p>所以我们要搞清楚：<strong>自己做的事，本质是什么，离行业业务有多近、有多远，在这个行业里的核心价值在哪里。</strong> 尽量选择那些有核心价值的领域工作。（关于"要不要换"的判断方法，第 8 章有一个更完整的框架。）</p>
+<h2 id="7-5-技术和业务的围城">7.5 技术和业务的围城</h2>
+<p>做技术还是做业务？这是一个两难问题。</p>
+<p>2011 年我刚加入淘宝时，最开始在技术团队，后来由于各种原因转到了业务研发团队。这两个不同性质的团队，对"到底做什么好"正好有截然相反的看法，当时真的令我觉得不可思议。</p>
+<p><strong>技术研发团队的兄弟说：</strong> 自己花两年时间坐冷板凳搞出来一套技术框架，结果推销不出去，业务研发的兄弟们都不愿意改变现有技术选型，这套东西无人问津最后死掉，自己在公司也没有业绩，晋升加薪都没指望。好羡慕业务研发的兄弟，只要两年业务线不出大事故，业务量上去了，自己就能跟着水涨船高，拿到好业绩，实现晋升涨薪。</p>
+<p><strong>业务研发团队的兄弟说：</strong> 自己最近几年做的东西千篇一律，无一例外全是增删改查，一点技术含量都没有。技术在原地踏步甚至不断退步，跟技术趋势严重脱节。就怕哪天失业了，很难再找到好工作。特别羡慕技术研发的兄弟，天天捣鼓新技术、研究新框架和中间件，技术实力强，底层原理都懂，去哪儿都有人抢。</p>
+<p>这件事给我最大的启发是：<strong>每个研发方向都有自己的特点和优势，也都有短板。</strong> 不用太纠结于"哪条路更好"，选择自己更适合、更感兴趣、能长期坚持的那条，就一定能做出价值来。</p>
+<p>围城的本质是：你只看见对方那条路的收益，看不见它的代价。</p>
+<h2 id="7-6-我的-两个半行业">7.6 我的"两个半行业"</h2>
+<p>所谓职业观，就是选择职业方向时参考的标准和原则。熟悉我的同学知道，我的职业选择观是"两个半行业"：</p>
+<p><strong>一个是大健康行业。</strong> 只要人类存在，就需要医疗、健康、医药，这类基业长青的行业保障人类自身的生理健康发展。</p>
+<p><strong>一个是教育文化行业。</strong> 同大健康类似，这类行业保障人类灵魂的健康发展。</p>
+<p><strong>还有半个是金融行业。</strong> 经济形势好的时候，大家都有钱，需要金融把多出来的钱适当配置出去；经济形势不好的时候，大家都缺钱，此时又需要金融帮大家融资。所以它也是一个持续发展的领域。</p>
+<p>这三者有一个共同点：<strong>需求不会因为周期消失，只会改变形式。</strong> 这就是我选择它们的理由——它们抬高的是我的"下限"。</p>
+<p>当然，每个人都可以有自己的职业选择观。有人喜欢转做技术产品销售，跟更多的人、更大的市场打交道；有人喜欢做方案，接触更多需求，经过思考转化为可行的解决办法；有人喜欢做 toC 业务，也有人喜欢做 toB 产品。这些都是好思路，关键是<strong>你得有</strong>，而不是每年重新拍一次脑袋。</p>
+<h2 id="7-7-怎么形成自己的职业观-三步">7.7 怎么形成自己的职业观：三步</h2>
+<ol><li><strong>列约束。</strong> 写下你不可让步的三条硬约束（例如：城市、家庭时间、收入下限、技术方向）。约束先于偏好，因为它决定了可行域。</li><li><strong>排序。</strong> 在可行域内，把"成长速度、收入、稳定性、技术密度、话语权"这几项排序。不要试图全都要——第 5 册会讲，这是典型的"两难问题"。</li><li><strong>设检验点。</strong> 给自己设三个可验证的时间点（例如：12 个月后我是否掌握了 X 能力、24 个月后我的市场价是否上升、36 个月后我是否能独立负责一个方向）。到点检验，而不是天天怀疑。</li></ol>
+<svg viewBox="0 0 820 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="职业观的三道筛子">
+  <rect x="0" y="0" width="820" height="450" fill="#fbf8f1"/>
+  <text x="80" y="34" font-family="Songti SC, serif" font-size="17" fill="#3a3a3a" font-weight="bold">职业观的三道筛子：约束 → 偏好 → 检验点</text>
+
+  <g font-family="PingFang SC, sans-serif">
+    <rect x="80" y="66" width="660" height="66" rx="6" fill="#efe6cf" stroke="#8a6d3b" stroke-width="1.4"/>
+    <circle cx="114" cy="99" r="15" fill="#fbf8f1" stroke="#8a6d3b" stroke-width="1.4"/>
+    <text x="114" y="104" font-size="15" fill="#8a6d3b" text-anchor="middle" font-weight="bold">1</text>
+    <text x="142" y="94" font-size="14" fill="#3a3a3a" font-weight="bold">约束：不可让步的硬边界</text>
+    <text x="142" y="116" font-size="11.5" fill="#57503f">城市 · 家庭时间 · 收入下限 · 技术方向——任何一条不满足，直接出局</text>
+
+    <line x1="410" y1="132" x2="410" y2="160" stroke="#8a6d3b" stroke-width="1.4"/>
+    <polygon points="410,168 405,157 415,157" fill="#8a6d3b"/>
+
+    <rect x="130" y="168" width="560" height="66" rx="6" fill="#e6dcc6" stroke="#8a6d3b" stroke-width="1.4"/>
+    <circle cx="164" cy="201" r="15" fill="#fbf8f1" stroke="#8a6d3b" stroke-width="1.4"/>
+    <text x="164" y="206" font-size="15" fill="#8a6d3b" text-anchor="middle" font-weight="bold">2</text>
+    <text x="192" y="196" font-size="14" fill="#3a3a3a" font-weight="bold">偏好：只能排序，不能全要</text>
+    <text x="192" y="218" font-size="11.5" fill="#57503f">成长速度 · 收入 · 稳定性 · 技术密度 · 话语权——列个次序</text>
+
+    <line x1="410" y1="234" x2="410" y2="262" stroke="#8a6d3b" stroke-width="1.4"/>
+    <polygon points="410,270 405,259 415,259" fill="#8a6d3b"/>
+
+    <rect x="190" y="270" width="440" height="66" rx="6" fill="#dcd2ba" stroke="#8a6d3b" stroke-width="1.4"/>
+    <circle cx="224" cy="303" r="15" fill="#fbf8f1" stroke="#8a6d3b" stroke-width="1.4"/>
+    <text x="224" y="308" font-size="15" fill="#8a6d3b" text-anchor="middle" font-weight="bold">3</text>
+    <text x="252" y="298" font-size="14" fill="#3a3a3a" font-weight="bold">检验点：到点看数据</text>
+    <text x="252" y="320" font-size="11.5" fill="#57503f">12 / 24 / 36 个月，各设一个可验证的结果</text>
+
+    <line x1="410" y1="336" x2="410" y2="362" stroke="#8a6d3b" stroke-width="1.4"/>
+    <polygon points="410,370 405,359 415,359" fill="#8a6d3b"/>
+
+    <rect x="290" y="370" width="240" height="42" rx="21" fill="#ded6ea" stroke="#8a6d3b" stroke-width="1.4"/>
+    <text x="410" y="396" font-size="13.5" fill="#3a3a3a" text-anchor="middle" font-weight="bold">现在该做的那一个方向</text>
+
+    <text x="80" y="440" font-size="12" fill="#6b6355">约束决定可行域；偏好决定次序；检验点决定你什么时候可以改主意。</text>
+  </g>
+</svg>
+<p>有了这三步，你就不需要每年都重新焦虑一次"我该不该转行"——你只需要在检验点上，看数据。</p>
+<h2 id="本章要点">本章要点</h2>
+<ol><li>职业观是一套标准：为什么来、什么时候走、什么条件下留。</li><li>软件行业还没固化，从实现者转向设计者，是这个行业给普通人的最大机会。</li><li>"卷"多半是错觉，是时代整体在进步；但要承认努力的有效期。</li><li>换工作前先看清本质：你换的是行业，还是只换了打扫的地点。</li><li>技术和业务是围城，你只看见对方的收益，看不见对方的代价。</li><li>职业观要写下来：列约束、排序、设检验点。</li></ol>
+<h2 id="思考与练习">思考与练习</h2>
+<ol><li>写下你的三条择业硬约束和三条软偏好，然后检查：你现在的岗位满足几条？</li><li>你最近一次觉得"行业太卷"，具体是哪件事？把它拆成"环境变化"和"我的能力没跟上"两部分，各占多少？</li><li>用"打扫卫生"的标准检查你现在的岗位：如果把公司名字遮住，你的工作内容跟三年前有什么本质不同？</li></ol>
+<h1 id="第-8-章-生涯变动-跳槽-转型与裸辞的正确姿势">第 8 章　生涯变动：跳槽、转型与裸辞的正确姿势</h1>
+<blockquote><p>章前引：工作这些年，我被问得最多的一类问题是"我要不要换工作"。我的回答往往不是"换"或"不换"，而是先问一句：你是在换环境，还是在换问题？</p></blockquote>
+<h2 id="8-1-找工作跟谈恋爱一样">8.1 找工作跟谈恋爱一样</h2>
+<p>找工作跟谈恋爱一样：多接触，深入了解，过程中思考是不是合适，能不能长期坚持下去。</p>
+<p>这个类比的价值在于：<strong>它把"跳槽"从一次赌博，变成一次评估。</strong> 评估需要标准，标准来自前面的第 7 章；而这一章，讲的是评估的方法，以及最常见的几种误判。</p>
+<p>下面我用五个真实的提问展开。这五个人问的问题看起来不同，但他们的困境可以归成五类。</p>
+<h2 id="8-2-五种提问-五种逃避">8.2 五种提问，五种逃避</h2>
+<h3 id="类型一-想得太多-做得太少">类型一：想得太多，做得太少</h3>
+<blockquote><p><strong>提问（2019 届毕业生）</strong>：毕业前考了一次研没过线，毕业后再考，过线了但复试被刷。两次都是 985，理论基础很好（操作系统、网络、数据结构）。去年 6 月开始社招工作，第一份做了 4 个月，因为工作比较简单，那 4 个月也在疯狂补课，希望找更好的机会。之后去了一家创业型互联网公司，但公司做的东西不合规，过年前离职了。年后到了现在这家公司，主要是证券 IT 业务，算是国内龙头。HR 说加班不多，结果一个半月后发现是标准 996，做的东西比较基础，工作量大，平常根本没时间学习。现在出去面试感觉还好，但这么频繁跳槽，也没有完整的项目经验，感觉只是比 18 年校招时实战水平好点、理论更好一些。我一直在想自己的问题在哪：浮躁、焦虑，还是好高骛远？刷过很多网课，写过很多 demo，但都比较片面。现在纠结再跳还是坚持 996。</p></blockquote>
+<p>我的回答：<strong>你的问题不是浮躁，是想得太多、做得太少。</strong></p>
+<p>刚毕业时间很短，我相信你的几份工作里都有值得学习和思考的地方，只是你自己看不到。就像同样在家里待着，你妈眼里到处都是活，你平时啥也看不见。</p>
+<p>这不是反对你跳出去看看。我一直鼓励年轻人多尝试，不管是工作还是恋爱。但<strong>尝试的前提是清楚明白你在做什么，而不是一味逃避之前的困难。逃避会让你换了地方，依然陷入老循环。</strong></p>
+<h3 id="类型二-逃避年龄">类型二：逃避年龄</h3>
+<blockquote><p><strong>提问（35+）</strong>：一直做 Java 开发，今年公司业务比较差，Java 很卷。想学人工智能（CV 和 NLP），未来跳槽换行的概率大吗？值得投入去博一下吗？</p></blockquote>
+<p>这是一个非常普遍的问题。我们需要搞清楚：想换一件事去做，到底是因为什么？</p>
+<p>因为卷？换的另一个领域可能不仅卷，还很难。比如 CV 和 NLP，如果没有很好的数学基础甚至学术背景，这两个是做不来的。这样就算换了，其实还是换个地方做 Java，并不是去做人工智能。</p>
+<p>我以前常举的例子是：假如我们是个打扫卫生的，在门口大街上打扫，跟在银行大厅里打扫，本质上没有区别。如果你只是换个地方做 Java，你的优势是什么？这个门槛很低，别人也能做，你的价值如何体现？</p>
+<p>实际上，80% 找我说想转方向的同学，我的初步判断是：<strong>与其转方向，不如把当前方向做深、做精、做宽</strong>，成功的可能性更大，成本代价更小。</p>
+<p>你觉得转到某个领域更好，往往只是在逃避当前遇到的瓶颈。换到另一个领域入门之后，你非常大概率会发现一样会遇到那个领域的瓶颈，而且更难越过去。</p>
+<p>这也是为什么在大学里想转专业，学校会要求你在当前专业必须是年级前几——就是为了防止这种情况。</p>
+<p>当然我也不是完全不建议转方向。你自己想清楚：另一个方向的大坑就在那里，咬牙跳进去，从头吃一遍苦，你能做到无怨无悔吗？</p>
+<h3 id="类型三-逃避沉没成本">类型三：逃避沉没成本</h3>
+<blockquote><p><strong>提问（十年 .NET 转 Java）</strong>：之前做了十年 .NET，公司转 Java 才学的 Java。项目都是内部管理系统，要求不高，多是增删改查。转了两年多，觉得 Java 基础还比较差，工作中能熟练使用公司框架，很多互联网的知识还不懂。最近看到有培训机构推出"百万后端架构师、千亿级真实项目"的实战营，十几个项目，价格 2 万多。想问值不值得报名。年龄 35+ 了，就想早点彻底转到 Java，学好知识、积累经验，跳槽去好一点的公司。</p></blockquote>
+<p>我的回答：说实话，我也不知道你是否值得报。但你需要先回答四个问题：</p>
+<ol><li>你要转变的决心有多大？</li><li>你对转 Java 的预期付出代价有多大？</li><li>你对自己的定位是否真的合适？</li><li>.NET 的技术积累，放弃是否值得？</li></ol>
+<p>我认识很多 .NET 架构师，技术很厉害，对操作系统很了解，对业务也了解很深，职业也可以一直向上发展。</p>
+<p>很多时候，我们觉得自己想走另一条路，不是因为它更简单更好走，也不是因为它更适合我们，而是因为<strong>我们目前这条路自己觉得太难了</strong>。就像很多人觉得本科毕业找工作压力太大就去读研，并不是因为好学，而是不想面对找不到好工作、工作压力大的环境，用读研逃避 2–3 年。但过了几年，一样还是要面对。</p>
+<p><strong>任何一门编程语言都是表象，到分布式、到架构层次，本质上差不多，都是用所有可能的办法去解决问题。</strong> 想清楚你真正缺的是什么，再做决定。</p>
+<h3 id="类型四-逃避困难">类型四：逃避困难</h3>
+<blockquote><p><strong>提问</strong>：去年 11 月换的工作不理想，准备 8 月裸辞换新工作。不到一年换工作是不是不太好？</p></blockquote>
+<p>我的回复：由于你提供的信息太少，我假设你工作年限不长。一般来说，工作不到一年就换，是稍微有点影响。特别是目前一些新兴互联网公司有所谓的红线：五年三跳、十年五跳。但大部分情况下，这不算原则性问题。</p>
+<p>为什么这么说？每个人都会在信息不对称的情况下做出一些不太适合的选择。特别是在工作最开始的几年，你的认知、你对方向的想法还不成熟。不管从外部看还是从自身看，<strong>及时止损都是最优解</strong>。</p>
+<p>所以我经常劝年轻的同学：20 来岁的时候，所有有兴趣的事、搞不懂的事，都可以去尝试、去经历，多谈谈恋爱，多交几个朋友，多试几个方向，多学几种不同领域的技能。</p>
+<p>每个人终其一生都在寻找自我，所有的经历最终会让你成为真正的你自己。</p>
+<p>但最后我要提醒：你不需要担心害怕，也不需要裸辞。好好思考——你想要什么，你愿意为此付出什么，你的目标到底是什么，你有没有准备好，你的信心和决心有多大。一旦想好了，什么时候都是改变的好时候。<strong>如果你没想好，那么有可能你只是在逃避现在的问题；换一家也许也待不长，过几个月又会来问我同样的问题。</strong></p>
+<h3 id="类型五-逃避周期">类型五：逃避周期</h3>
+<blockquote><p><strong>提问</strong>：现在大环境不行，行业冬天来了，技术红利没有了，怎么办？</p></blockquote>
+<p>我的回复，四条建议：</p>
+<ol><li><strong>不管在哪个行业方向，混到头部 30%，甚至 10% 以内</strong>，让自己处在安全地带。</li><li><strong>积蓄力量</strong>，或者再卷一些，熬过这个冬天。</li><li><strong>找一个细分的或新兴的小赛道</strong>，比如在 LLM 领域找一个具体的应用场景，去做一些不一样的事，找找新机会。</li><li>无论如何，<strong>考虑"技术 + 1~2 个具体非技术领域"的组合</strong>，多方向尝试，不要把自己的能力局限在很窄的领域。</li></ol>
+<h2 id="8-3-换工作前的四问">8.3 换工作前的四问</h2>
+<p>把上面五类整理一下，换工作前只需要问自己四个问题：</p>
+<table><thead><tr><th>问题</th><th>判断标准</th><th>危险信号</th></tr></thead><tbody><tr><td>我在换环境，还是在换问题？</td><td>新环境里，"同一个问题"是否还会出现</td><td>答案里出现"应该不会那么倒霉了"</td></tr><tr><td>我缺的是机会，还是能力？</td><td>上一次同样的机会，我抓住了吗</td><td>连续三次都归因于"公司不行"</td></tr><tr><td>我是被什么推着走？</td><td>推力（不满）和拉力（机会）哪个更大</td><td>只有推力，没有拉力</td></tr><tr><td>我准备好付代价了吗？</td><td>最坏情况下（试用期不过）我能承受多久</td><td>没有现金流缓冲</td></tr></tbody></table>
+<p>这四个问题回答不清楚，就不要动。因为<strong>一次糟糕的跳槽，损失的不只是几个月工资，还有简历上的一段说服成本。</strong></p>
+<h2 id="8-4-裸辞的账-要算清楚">8.4 裸辞的账，要算清楚</h2>
+<p>裸辞不是道德问题，是现金流问题。算三笔账：</p>
+<ul><li><strong>现金账</strong>：无收入期 = 找工作时间（按当前市场，中位数 2–4 个月）+ 试用期风险。请准备 6 个月的家庭开支。</li><li><strong>心理账</strong>：裸辞后的第 3 周开始，人的判断力会明显下降，容易"抓到一个 offer 就签"，结果是从一个坑跳到另一个坑。</li><li><strong>简历账</strong>：连续两段短期经历之后，第三段会被面试官重点盘问；此时你的议价能力是最低的。</li></ul>
+<p><strong>结论</strong>：能不裸辞就不裸辞；必须裸辞时，先把"6 个月现金 + 明确的求职计划 + 一个可展示的作品"三件事准备好。</p>
+<h2 id="8-5-转型的正确姿势-先验证-再投入">8.5 转型的正确姿势：先验证，再投入</h2>
+<p>想转方向的人，90% 犯的错是"先付费，再验证"。正确顺序是：</p>
+<ol><li><strong>低成本验证（2–4 周）</strong>：用业余时间做一个真实的小项目，而不是看课。做完之后你会知道自己是喜欢"这个领域的名气"，还是喜欢"这个领域的活"。</li><li><strong>找人验证（1 周）</strong>：找 2–3 个在那个领域干了 3 年以上的人，问三个问题：你每天在做什么？最烦的是什么？如果重来你还选吗？</li><li><strong>市场化验证（1 个月）</strong>：投 10 份简历，看有没有面试。面试是最好的能力体检。</li><li><strong>再决定投入</strong>：报班、脱产、读研这些高成本动作，放在最后。</li></ol>
+<p>这个顺序的价值在于：<strong>把"沉没成本"控制在几千块和一个月以内，而不是几万块和三年。</strong></p>
+<h2 id="8-6-冬天怎么过-四条建议">8.6 冬天怎么过：四条建议</h2>
+<p>如果确认现在是大环境收缩期，除了前面"头部 30%"那条，还有几条更具体的：</p>
+<ol><li><strong>学历和经历不够加分的</strong>，想办法补一个非全日制的更高学历，或者哪怕降薪也去大公司/大机构刷一段经历。</li><li><strong>该考的职业资格、专业认证要去考</strong>：系统架构师、PMP、TOGAF、DAMA 之类。它们不直接等于能力，但在筛选环节是有效信号。</li><li><strong>技术上要有亮点</strong>：不管是最新技术还是广泛使用的技术，要有能对比其他人的东西，或者项目上让人眼前一亮的东西。记住：<strong>一个高级岗位如果有 1000 个人投简历，你的对手是其他 999 个人，不是面试官。</strong> 你要让自己的简历比那 990 个人更有特点，才有面试机会。</li><li><strong>职业需要规划，简历需要打磨。</strong> 简历不是经历的清单，是"你能解决什么问题"的证据。</li></ol>
+<p>顺带说一句宏观判断：这一轮和以往不同的地方在于，<strong>是大范围的海量技术人才被同时抛向市场</strong>。上一个层次公司或岗位的人，会往下挤压下一个层次的空间。拿金融 IT 外包行业来说，以前招聘都找不到学历好、背景好的人，现在收简历，大厂背景的一大把。所以教育背景和工作经历不占优的人，如果简历技能上再没有亮点，连初筛都过不去。</p>
+<p>这个判断也有有效期：<strong>当"AI 替代初级岗位"的效应开始放缓、或新的技术范式带来新增需求时，挤压会缓解。</strong> 观察指标是初级岗位的招聘量与起薪，而不是媒体标题。</p>
+<h2 id="8-7-六项清单-给一个-offer-打分">8.7 六项清单：给一个 offer 打分</h2>
+<p>拿到 offer 别急着感动，按六项各打 1–5 分，加权看总分：</p>
+<table><thead><tr><th>维度</th><th>权重</th><th>打分要点</th></tr></thead><tbody><tr><td>薪资与现金结构</td><td>25%</td><td>不是绝对数，是"同岗位市场分位"</td></tr><tr><td>职级与成长路径</td><td>20%</td><td>这个位置往上走是哪里，有没有先例</td></tr><tr><td>技术密度</td><td>20%</td><td>一年后我的技术是升值还是折旧</td></tr><tr><td>业务上行</td><td>15%</td><td>所在业务线是在扩张还是收缩</td></tr><tr><td>汇报关系</td><td>10%</td><td>你的直属上级是不是你能学到东西的人</td></tr><tr><td>通勤与生活成本</td><td>10%</td><td>每天 2 小时通勤，一年是 500 小时</td></tr></tbody></table>
+<p>低于 3 分的项，就是你未来两年抱怨的来源。<strong>打分不是为了选出最好的 offer，是为了让你在签字之前，知道自己买的是什么。</strong></p>
+<h2 id="8-8-两个同学的对照-同样想走-答案相反">8.8 两个同学的对照：同样想走，答案相反</h2>
+<p>有两个真实感很强的场景。两位同学都说"想换工作"，给的建议却完全相反。</p>
+<table><thead><tr><th></th><th>A 同学</th><th>B 同学</th></tr></thead><tbody><tr><td>现状</td><td>小公司，负责几十上百人日常使用的几个中间件</td><td>传统金融公司开发部门，技术陈旧，做螺丝钉</td></tr><tr><td>苦恼</td><td>接触不到一线业务，天天翻源码、支持别人，很累</td><td>自己是部门技术核心，但新技术在公司用不上</td></tr><tr><td>建议</td><td><strong>至少再干两年</strong>，把这几个中间件吃透</td><td><strong>尽快走</strong>，最好去更大的平台</td></tr><tr><td>判据</td><td>他正在积累的能力，市场上没几个人有机会练</td><td>他所在的位置，天花板已经压住能力的上限</td></tr></tbody></table>
+<p>两个人都在"不舒服"里，区别不在感受，在<strong>曲线</strong>：A 的曲线还在上升，只是过程不舒适；B 的曲线已经平了，舒适反而是危险信号。</p>
+<svg viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两个同学的能力曲线对比">
+  <rect x="1" y="1" width="818" height="358" rx="10" fill="#f7f2e4" stroke="#ddd4bd" stroke-width="2"/>
+  <text x="410" y="34" font-size="17" font-weight="bold" fill="#3a3227" text-anchor="middle">同样想走，答案相反：看曲线，不看感受</text>
+  <rect x="36" y="58" width="340" height="218" rx="6" fill="#fbf8f1" stroke="#ddd4bd"/>
+  <rect x="444" y="58" width="340" height="218" rx="6" fill="#fbf8f1" stroke="#ddd4bd"/>
+  <text x="206" y="84" font-size="14.5" font-weight="bold" fill="#3a3227" text-anchor="middle">A 同学：曲线还在上升</text>
+  <text x="614" y="84" font-size="14.5" font-weight="bold" fill="#3a3227" text-anchor="middle">B 同学：曲线已经平了</text>
+  <line x1="76" y1="242" x2="352" y2="242" stroke="#8a6d3b" stroke-width="1.5"/>
+  <polygon points="352,242 345,238 345,246" fill="#8a6d3b"/>
+  <line x1="76" y1="242" x2="76" y2="102" stroke="#8a6d3b" stroke-width="1.5"/>
+  <polygon points="76,102 72,109 80,109" fill="#8a6d3b"/>
+  <line x1="484" y1="242" x2="760" y2="242" stroke="#8a6d3b" stroke-width="1.5"/>
+  <polygon points="760,242 753,238 753,246" fill="#8a6d3b"/>
+  <line x1="484" y1="242" x2="484" y2="102" stroke="#8a6d3b" stroke-width="1.5"/>
+  <polygon points="484,102 480,109 488,109" fill="#8a6d3b"/>
+  <path d="M 88 226 C 152 220, 214 184, 342 124" fill="none" stroke="#8a6d3b" stroke-width="3"/>
+  <path d="M 496 186 C 560 182, 632 184, 750 186" fill="none" stroke="#8a6d3b" stroke-width="3"/>
+  <circle cx="342" cy="124" r="4" fill="#8a6d3b"/>
+  <circle cx="750" cy="186" r="4" fill="#8a6d3b"/>
+  <text x="318" y="112" font-size="12" fill="#6b6355" text-anchor="end">还在增值</text>
+  <text x="738" y="174" font-size="12" fill="#6b6355" text-anchor="end">已经折旧</text>
+  <text x="214" y="262" font-size="12" fill="#6b6355" text-anchor="middle">时间</text>
+  <text x="622" y="262" font-size="12" fill="#6b6355" text-anchor="middle">时间</text>
+  <text x="56" y="112" font-size="12" fill="#6b6355" text-anchor="middle">能力</text>
+  <text x="464" y="112" font-size="12" fill="#6b6355" text-anchor="middle">能力</text>
+  <rect x="198" y="294" width="424" height="44" rx="22" fill="#ded6ea" stroke="#8a6d3b" stroke-width="1.5"/>
+  <text x="410" y="321" font-size="13.5" fill="#3a3227" text-anchor="middle">今天离开，丢掉的是增值资产，还是折旧位置？</text>
+</svg>
+<p>这也是 8.2 那五种逃避的一个补充：<strong>想走不一定是在逃避，留也不一定是在面对。</strong> 判断只看一条——如果今天离开，你丢掉的是一个还在增值的资产，还是一个已经折旧的位置？</p>
+<p>还有一个常见的混淆：有人说"我学不到东西想转数据"，但转过去如果还是做低技术含量的重复劳动，那就只是换了个领域继续增删改查。<strong>换方向之前先问：新方向里我要做的那一块，是不是真的比现在上一个台阶？</strong> 回答不了这个问题，换多少次都一样。</p>
+<h2 id="本章要点">本章要点</h2>
+<ol><li>变动本身不是问题，用变动逃避困难才是问题。</li><li>五种最常见的逃避：逃避行动、逃避年龄、逃避沉没成本、逃避困难、逃避周期。</li><li>换工作前四问：换环境还是换问题、缺机会还是缺能力、推力还是拉力、能否付代价。</li><li>裸辞是现金流问题，不是勇气问题。</li><li>转型要"先验证再投入"，把试错成本控制在几千块和一个月以内。</li><li>拿 offer 之前先打分，知道自己在买什么。</li></ol>
+<h2 id="思考与练习">思考与练习</h2>
+<ol><li>用"四问"回答你当前最纠结的一次变动，把答案写下来。</li><li>用六项清单给你手上任何一个 offer 打分。最低的那一项，你能忍两年吗？</li><li>如果明天失业，你的现金流能支撑几个月？把这个数字写下来——它是你所有决策的底气。</li></ol>
+<h1 id="第-9-章-时间的账本-年龄曲线-机会成本与复利">第 9 章　时间的账本：年龄曲线、机会成本与复利</h1>
+<blockquote><p>章前引：一个三十二岁的同学问我，是不是三十五岁就完了。我说，先把账算一遍再决定要不要慌。算完他沉默了一会儿，说：那我慌的不是年龄。</p></blockquote>
+<h2 id="9-1-两条曲线">9.1 两条曲线</h2>
+<p>关于年龄的焦虑，几乎都来自一个模糊的感觉：钱涨得慢了，事变多了，年轻人便宜又能干。</p>
+<p>把它拆成两条曲线就清楚了：</p>
+<ul><li><strong>价格曲线</strong>：市场愿意为你这类人付的钱。它由供需决定，前期陡，后期平，某些行业会掉。</li><li><strong>能力曲线</strong>：你能解决的问题的难度与稀缺度。它由你投入的方式决定，可以一直涨，也可以提前走平。</li></ul>
+<svg viewBox="0 0 860 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="价格曲线与能力曲线">
+  <rect x="0" y="0" width="860" height="380" fill="#fbf8f1"/>
+  <text x="30" y="30" font-family="Songti SC, serif" font-size="17" fill="#3a3a3a" font-weight="bold">焦虑不是年龄带来的，是两条曲线的斜率差带来的</text>
+
+  <line x1="80" y1="300" x2="800" y2="300" stroke="#a89b7c"/>
+  <line x1="80" y1="300" x2="80" y2="60" stroke="#a89b7c"/>
+  <text x="800" y="322" font-family="PingFang SC, sans-serif" font-size="12" fill="#8a6d3b" text-anchor="end">工作年限</text>
+  <text x="70" y="66" font-family="PingFang SC, sans-serif" font-size="12" fill="#8a6d3b" text-anchor="end">水平</text>
+
+  <!-- 价格曲线：先陡后平 -->
+  <path d="M100,286 C200,240 260,170 340,146 C430,120 520,132 620,150 C700,164 760,178 790,190"
+        fill="none" stroke="#b5473a" stroke-width="2.6"/>
+  <text x="640" y="140" font-family="PingFang SC, sans-serif" font-size="12.5" fill="#b5473a">价格曲线（市场定价）</text>
+
+  <!-- 能力曲线 A：持续 -->
+  <path d="M100,292 C220,276 320,246 420,204 C520,162 620,122 780,86"
+        fill="none" stroke="#4a6b57" stroke-width="2.6"/>
+  <text x="600" y="104" font-family="PingFang SC, sans-serif" font-size="12.5" fill="#4a6b57">能力曲线（可持续）</text>
+
+  <!-- 能力曲线 B：走平 -->
+  <path d="M100,292 C200,272 260,244 330,232 C420,218 500,222 600,226 C680,228 740,230 790,232"
+        fill="none" stroke="#8a6d3b" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="620" y="252" font-family="PingFang SC, sans-serif" font-size="12" fill="#8a6d3b">能力曲线（停在"熟练"）</text>
+
+  <!-- 剪刀差 -->
+  <line x1="560" y1="146" x2="560" y2="222" stroke="#b5473a" stroke-dasharray="3 3"/>
+  <text x="572" y="192" font-family="PingFang SC, sans-serif" font-size="11.5" fill="#b5473a">这一段就是焦虑：</text>
+  <text x="572" y="210" font-family="PingFang SC, sans-serif" font-size="11.5" fill="#b5473a">价格在平，能力也在平</text>
+
+  <line x1="330" y1="60" x2="330" y2="300" stroke="#d8cfb8" stroke-dasharray="3 3"/>
+  <text x="330" y="336" font-family="PingFang SC, sans-serif" font-size="11.5" fill="#6b6355" text-anchor="middle">≈ 第 5 年</text>
+  <text x="330" y="356" font-family="PingFang SC, sans-serif" font-size="11" fill="#6b6355" text-anchor="middle">从"学得快"转为"判得准"的分界</text>
+</svg>
+<p>这张图上有三件事值得说清：</p>
+<p><strong>第一，两条线前期几乎重合。</strong> 前五年，你的价格和能力一起涨，因为你在学的东西正好是市场要的东西。这段时间的"努力就有回报"是真的。</p>
+<p><strong>第二，价格曲线一定会走平。</strong> 不是因为你不行了，是因为<strong>同质供给变多了</strong>，而且市场对你这一类人的定价有天花板。走平是结构现象，不是个人失败。</p>
+<p><strong>第三，分岔在于能力曲线是不是也走平。</strong> 如果能力停在"熟练"——做得快、做得稳、但难度没提升——两条线就在中年交叉，交叉点之后价格开始压能力。这才是"三十五岁"这个数字背后的机制。</p>
+<p>所以焦虑的根源不是年龄，是<strong>能力增速低于价格增速</strong>。年龄只是让这个差值有时间显形。</p>
+<h2 id="9-2-三个年龄节点-讲结构-不讲宿命">9.2 三个年龄节点：讲结构，不讲宿命</h2>
+<p>下面的分法是经验观察，不是规律，也不该被当成 deadline。</p>
+<p><strong>二十五岁前后：比的是密度。</strong> 这个阶段最重要的不是你会在多深，而是你见过多少种问题：高并发、异构集成、线上故障、跨团队协作、从零到一。密度决定你后面十年的"素材库"。此时的正确策略是<strong>去问题密度最高的地方，忍受较低的时薪</strong>。</p>
+<p><strong>三十二岁前后：比的是结构。</strong> 你已经有素材了，接下来要比"你解决的是哪一类问题"。同样写代码，有人解决的是"这个功能怎么做"，有人解决的是"这条链路为什么总在深夜出问题"。后者的价格不随时间下降，因为它的难度不随时间消失。此时的正确策略是<strong>换维度</strong>（第 11 章），不是加班。</p>
+<p><strong>三十八岁前后：比的是信用。</strong> 到这个阶段，你能做的事多半已经定了，市场买的是"你敢签字"这件事：你带的项目会不会翻车，你给的判断准不准，你答应的时间能不能守住。信用是复利资产，也是唯一在四十岁以后还在升值的东西。此时的正确策略是<strong>减少承诺、提高兑现率</strong>。</p>
+<p>三个节点不是三张考卷，是同一条曲线的三个观测点。有人在二十五岁就有结构，有人在四十岁还在攒密度——顺序可以乱，但不能缺。</p>
+<h2 id="9-3-机会成本-四个选择的四年账">9.3 机会成本：四个选择的四年账</h2>
+<p>所有"要不要"的问题，本质都是"用四年换什么"。做一个演算，假设基准是：一线城市、五年经验、月薪 3 万（年 36 万）、行业平缓、年涨幅 8%。这是假设，不是统计，你的数字自己替换。</p>
+<table><thead><tr><th>选择</th><th>直接成本</th><th>四年后的位置</th><th>主要风险</th></tr></thead><tbody><tr><td>全日制读研（3 年）</td><td>学费约 10 万 + 放弃收入约 118 万</td><td>学历门槛打开，起薪可能低一档，项目经验少三年</td><td>读完发现岗位仍看经历不看学历</td></tr><tr><td>在职转管理</td><td>技术深度停滞约两年</td><td>带过团队，但换公司可迁移性差</td><td>只会管不会做，三十八岁被动</td></tr><tr><td>转行（脱产 6–12 个月）</td><td>收入断档 + 五年经验沉没</td><td>回到初级岗，与二十五岁的人竞争</td><td>两年后遇到同一类瓶颈</td></tr><tr><td>裸辞（3–6 个月）</td><td>现金支出 + 议价能力下降</td><td>有可能换到更好的位置，也可能更差</td><td>第三周开始判断力下降（第 8 章）</td></tr></tbody></table>
+<p>这张表最容易被忽略的一列是<strong>"四年后的位置"</strong>。人做决定时看的是"投入多少"，市场给的价格看的是"你在哪个位置"。<strong>投入是沉没成本，位置才是定价依据。</strong></p>
+<p>四个选择里，唯一"稳赚"的是第五个：<strong>不换位置，换难度。</strong> 在同一个岗位上主动接一个更难的活——没人愿意接的那种、出了问题要背锅的那种。它的直接成本几乎为零，收益是能力曲线的斜率变陡。这一条我在第 7 章说过一次，这里再说一次，因为它是最被低估的选项。</p>
+<h2 id="9-4-可迁移资产盘点">9.4 可迁移资产盘点</h2>
+<p>年龄焦虑的另一半，来自"我的东西带不走"。带得走的东西，我按折旧速度排一遍：</p>
+<table><thead><tr><th>资产</th><th>折旧速度</th><th>说明</th></tr></thead><tbody><tr><td>具体工具与框架</td><td>极快（2–3 年）</td><td>版本一换，经验清零一半</td></tr><tr><td>单点技术深度</td><td>中（5–8 年）</td><td>除非它长在原理上，而不是长在某个产品上</td></tr><tr><td>业务与领域知识</td><td>慢（行业存续期内）</td><td>换行业就归零，换公司仍在</td></tr><tr><td>判断力（定位、取舍、风险）</td><td>极慢</td><td>越老越值钱，但要用案例喂养</td></tr><tr><td>信誉与人脉</td><td>极慢，且会复利</td><td>只能积累，不能购买</td></tr><tr><td>作品</td><td>不折旧</td><td>你做过的东西会一直替你说话</td></tr></tbody></table>
+<p>盘点方法很简单：拿一张纸，左边写"换一家公司还剩什么"，右边写"换一个行业还剩什么"。左边很满、右边很空，说明你是"公司型资产"；两边都满，说明你是"能力型资产"。</p>
+<p><strong>公司型资产不是错，但要对冲。</strong> 一个在核心系统上干了十年的人，价值极高也极脆——系统一换、公司一卖，价格立刻重估。对冲的办法只有在 9.6。</p>
+<h2 id="9-5-复利从哪里来-可复用产出">9.5 复利从哪里来：可复用产出</h2>
+<p>复利在职业里的公式不是"时间 × 努力"，是三件事：</p>
+<pre><code>复利 ≈ 可复用产出 × 影响半径 × 不中断</code></pre>
+<ul><li><strong>可复用产出</strong>：做完之后明年还能用的东西。一份被沿用的设计规范、一个被别人接手的工具、一套讲清楚了的排查方法。一次性交付（每个项目从零开始）是单利，做十年也只攒了一堆经历。</li><li><strong>影响半径</strong>：你的产出被多少人用到。一个人用的脚本和三个团队用的平台，复用次数差两个量级。</li><li><strong>不中断</strong>：复利最怕归零。换行业、换技术栈、换城市，每次归零都要重新计息。这不是说不该换，是说<strong>换的时候要带走能带走的部分</strong>。</li></ul>
+<p>判断一件事值不值得做，有一个很土的标准：<strong>这件事做完，明年还有用吗？</strong> 如果答案是"没有，但领导要"，那就做，但别把它当成你的积累。</p>
+<p>把复利算一遍，会更清楚。以一份"故障排查手册"为例（假设，可替换成你自己的数字）：</p>
+<ul><li>投入：10 个小时（整理近半年的排查记录，按根因分类，写出识别信号与处置步骤）。</li><li>影响半径：团队 8 个人。</li><li>每人每年遇到这类问题约 6 次，每次节省 1.5 小时 → 8 × 6 × 1.5 = 72 小时/年。</li><li>第一年净收益：72 − 10 = 62 小时。若手册能用三年：216 小时。</li></ul>
+<p>同一份投入，如果只写给自己看（影响半径 1），三年收益是 27 小时，刚够回本。<strong>复利的差别几乎全在"影响半径"上</strong>，而扩大影响半径的动作（写清楚、给人用、维护它）恰恰是大多数人懒得做的部分。</p>
+<p>反过来说，为什么"每个项目重新造一遍轮子"是单利：投入进去了，下个项目从零开始，本金每年归零。做了十年，账面上是十段经历，复利上是零。</p>
+<h2 id="9-6-反脆弱-三条降低单点依赖的配置">9.6 反脆弱：三条降低单点依赖的配置</h2>
+<p>塔勒布说的反脆弱，落到个人身上就是：<strong>不要让任何一个环节出问题就全盘崩塌。</strong> 三条配置：</p>
+<p><strong>第一条：现金流。</strong> 至少六个月家庭开支的现金，放在随时能取的地方。它的作用不是理财，是让你在被迫选择时还有的选。第 8 章说裸辞是现金流问题，其实所有决策都是。</p>
+<p><strong>第二条：技能栈。</strong> 一个深（你的定价来源），两个能接活（你的退路）。只有深的人，行业一变就没有降落伞；只有浅的人，永远在打零工。</p>
+<p><strong>第三条：地域与身份。</strong> 不要把全部身家押在一个城市、一家公司、一种身份上。远程能力、第二语言、第二个行业的人脉，都是低成本的期权。</p>
+<p>对照着做一张单点依赖清单：</p>
+<table><thead><tr><th>依赖项</th><th>断掉会怎样</th><th>降级方案</th></tr></thead><tbody><tr><td>现在这家公司</td><td>收入归零，简历空档</td><td>现金流 6 个月 + 可展示作品</td></tr><tr><td>现在这个技术栈</td><td>三年后可能没人要</td><td>原理层能力 + 一个相邻栈</td></tr><tr><td>现在这个行业</td><td>行业下行时无处可去</td><td>一个可迁移的通用能力（数据、架构、交付）</td></tr><tr><td>现在的身体</td><td>一切归零</td><td>睡眠、体检、运动——这条最俗，也最真</td></tr></tbody></table>
+<p>最后一行不是凑数。我见过太多人把所有配置都做对了，唯独把身体当成无限资源。</p>
+<h2 id="9-7-一张三年表">9.7 一张三年表</h2>
+<p>焦虑没法靠想清楚解决，只能靠记账解决。建议每年填一次这张表，四行就够：</p>
+<table><thead><tr><th>行</th><th>今年</th><th>明年</th><th>第三年</th></tr></thead><tbody><tr><td>收入（现金 + 可预期权益）</td><td></td><td></td><td></td></tr><tr><td>能力（一句：我现在能解决哪类问题）</td><td></td><td></td><td></td></tr><tr><td>可迁移资产（今年新增的一件，明年还能用）</td><td></td><td></td><td></td></tr><tr><td>配置（现金流月数 / 技能栈 / 地域）</td><td></td><td></td><td></td></tr></tbody></table>
+<p>填法有三个讲究：</p>
+<p><strong>第一，第二行必须写成"问题类型"，不能写成"技术名词"。</strong> "能独立负责交易链路的重构"是可验证的；"精通 Java"无法验证，也无法定价。</p>
+<p><strong>第二，第三行每年只能写一件。</strong> 写三件说明没有一件是真正的资产。这一件要经得起那个土标准：明年还有用吗？</p>
+<p><strong>第三，第四行是底线，不参与比较。</strong> 它是你在被迫选择时还有得选的保证，不是成绩。</p>
+<p>三年填完，你会得到两个东西：一条自己的曲线，和一个不太好受的发现——<strong>大部分年份的进步，来自两次主动选择，其余时间在维持。</strong> 这不丢人，这就是大多数职业生涯的样子。承认它，比每年重新焦虑一次有用。</p>
+<h2 id="本章要点">本章要点</h2>
+<ol><li>焦虑的根源不是年龄，是能力增速低于价格增速。</li><li>价格曲线一定会走平，这是结构现象；分岔在于能力曲线是否也走平。</li><li>三个节点：二十五岁比密度，三十二岁比结构，三十八岁比信用。顺序可乱，不能缺。</li><li>决策看"四年后的位置"，不看"投入多少"；投入是沉没成本。</li><li>复利 = 可复用产出 × 影响半径 × 不中断；一次性交付是单利。</li><li>反脆弱三条：现金流、技能栈、地域与身体。</li></ol>
+<h2 id="思考与练习">思考与练习</h2>
+<ol><li>画出你自己的两条曲线（近八年，价格用你自己的收入，能力用"能解决的问题难度"自评）。交叉点在哪？</li><li>算一遍过去十二个月你的"可迁移资产"增量：写下三样今年新增、明年还能用的东西。</li><li>填一遍 9.6 的单点依赖清单。哪一行的"降级方案"是空的？那就是你下一步该补的。</li></ol>
+<h1 id="第-10-章-角色的多样-你在几重身份里切换">第 10 章　角色的多样：你在几重身份里切换</h1>
+<blockquote><p>章前引：一位同学问我：老师，我在公司做收单业务研发，处在组里有点边缘的位置，分到的活基本都是非核心业务需求或者基建杂活，不知道该怎么分析自己在团队中的定位，该做哪些活以后更好发展？</p></blockquote>
+<h2 id="10-1-角色是一组期望-不是一顶帽子">10.1 角色是一组期望，不是一顶帽子</h2>
+<p>这个提问背后，是绝大多数职场痛苦的真正来源：<strong>角色错位。</strong></p>
+<p>角色不是头衔，角色是<strong>一组期望</strong>——别人对你在这个位置上"应该产出什么、应该怎么反应、应该承担什么"的期待总和。</p>
+<ul><li>你以为是"我技术好就该被重视"，老板的期望是"你能不能让这条业务线不延期"；</li><li>你以为是"我管着 8 个人所以我说了算"，下属的期望是"你替我挡住不该我背的锅"；</li><li>你以为是"我是专家，只对技术负责"，合作的期望是"出了事你得说人话解释清楚"。</li></ul>
+<p>期待对不上，努力就变成了委屈。所以这一章不讲怎么努力，讲<strong>你现在到底在扮演哪个角色，以及该不该换</strong>。</p>
+<h2 id="10-2-五重角色">10.2 五重角色</h2>
+<p>技术人的职业生涯里，会反复出现五种角色。它们不是职级，而是<strong>任务类型</strong>——同一个人在同一天里，可能上午是执行者，下午是设计者，晚上是教练。</p>
+<table><thead><tr><th>角色</th><th>核心产出</th><th>被怎么评价</th><th>失败模式</th></tr></thead><tbody><tr><td><strong>执行者</strong></td><td>把确定的任务做完、做好</td><td>按时、保质、少返工</td><td>只会等指令；把"做完"当"做好"</td></tr><tr><td><strong>专家</strong></td><td>在某个领域给出可信判断</td><td>判断的准确率、被请教的次数</td><td>只会答不会问；把深度当成正确</td></tr><tr><td><strong>设计者</strong></td><td>把模糊问题变成可执行方案</td><td>方案的可行性、代价是否说清</td><td>画图不落地；方案只在纸上成立</td></tr><tr><td><strong>教练</strong></td><td>让别人也能做成事</td><td>团队整体的产出与成长</td><td>抢回方向盘；只会自己干</td></tr><tr><td><strong>经营者</strong></td><td>决定做什么、不做什么</td><td>投入产出、方向是否正确</td><td>用战术勤奋掩盖方向错误</td></tr></tbody></table>
+<p>对照这张表，你可以给自己做一次体检：<strong>我这一周 80% 的时间，花在哪一个角色上？这个角色，是我的岗位真正需要的那个吗？</strong></p>
+<p>大多数人的痛苦来自两种错位：</p>
+<ul><li><strong>低配错位</strong>：岗位需要你当设计者，你还在当执行者。表现是"我很忙、我很累、但我说不上来我做出了什么"。</li><li><strong>高配错位</strong>：岗位只需要你当执行者，你却一直想当设计者。表现是"我觉得这事儿应该这么干"，但没人听，于是抱怨"不被重视"。</li></ul>
+<p>第二种在小公司、在业务收缩期尤其常见。这不是你的错，是<strong>角色的供给方（组织）还没准备好</strong>。要么等，要么换。</p>
+<p>补一句容易被忽略的事：<strong>角色是被授予的，也是会被收回的。</strong> 你被叫去参加一次架构评审，不等于你是设计者；你在会上说的方案被采纳了三次，那个角色才真的归你。反过来，一个人调岗之后还在替原来的团队做决定，就是角色被收回了他没接住——这种失落感，比降薪更难消化。</p>
+<h2 id="10-3-角色随场景切换">10.3 角色随场景切换</h2>
+<p>同一个人，在四个方向上要切换四种姿态：</p>
+<svg viewBox="0 0 840 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四个方向的角色切换">
+  <rect x="0" y="0" width="840" height="300" fill="#fbf8f1"/>
+  <text x="30" y="30" font-family="Songti SC, serif" font-size="17" fill="#3a3a3a" font-weight="bold">同一个你，四个方向，四种说法</text>
+  <g font-family="PingFang SC, sans-serif">
+    <rect x="330" y="120" width="180" height="60" rx="8" fill="#ded6ea" stroke="#8a6d3b"/>
+    <text x="420" y="156" font-size="14" fill="#3a3a3a" text-anchor="middle" font-weight="bold">你</text>
+
+    <rect x="330" y="50" width="180" height="52" rx="6" fill="#fffdf7" stroke="#c9bfa4"/>
+    <text x="420" y="72" font-size="12.5" fill="#8a6d3b" text-anchor="middle" font-weight="bold">对上级：给选项</text>
+    <text x="420" y="90" font-size="11.5" fill="#6b6355" text-anchor="middle">结论先行 + 三个方案与代价</text>
+
+    <rect x="330" y="198" width="180" height="52" rx="6" fill="#fffdf7" stroke="#c9bfa4"/>
+    <text x="420" y="220" font-size="12.5" fill="#8a6d3b" text-anchor="middle" font-weight="bold">对下级：给边界</text>
+    <text x="420" y="238" font-size="11.5" fill="#6b6355" text-anchor="middle">目标、底线、可用的资源</text>
+
+    <rect x="96" y="124" width="200" height="52" rx="6" fill="#fffdf7" stroke="#c9bfa4"/>
+    <text x="196" y="146" font-size="12.5" fill="#8a6d3b" text-anchor="middle" font-weight="bold">对平级：给机制</text>
+    <text x="196" y="164" font-size="11.5" fill="#6b6355" text-anchor="middle">接口、时间窗、责任划分</text>
+
+    <rect x="544" y="124" width="200" height="52" rx="6" fill="#fffdf7" stroke="#c9bfa4"/>
+    <text x="644" y="146" font-size="12.5" fill="#8a6d3b" text-anchor="middle" font-weight="bold">对客户：给价值</text>
+    <text x="644" y="164" font-size="11.5" fill="#6b6355" text-anchor="middle">你能得到什么，代价是什么</text>
+  </g>
+  <g stroke="#c9bfa4" fill="none">
+    <path d="M420,120 L420,102"/>
+    <path d="M420,180 L420,198"/>
+    <path d="M330,150 L296,150"/>
+    <path d="M510,150 L544,150"/>
+  </g>
+  <text x="30" y="286" font-family="PingFang SC, sans-serif" font-size="12" fill="#6b6355">角色错位的典型症状：对上讲技术细节，对下讲技术细节，对平级讲技术细节，对客户也讲技术细节。</text>
+</svg>
+<p>这四句话可以当成一个自查工具。<strong>如果你对四个方向说的话是同一套，那你其实只有一个角色。</strong></p>
+<h2 id="10-4-边缘岗位怎么破局">10.4 边缘岗位怎么破局</h2>
+<p>回到开头那个提问。他的处境很典型：</p>
+<ol><li>做了 7 年业务研发，研发能力和态度中上，比一般研发能多做一些产品和项管的活；</li><li>团队技术基建刚起步，但业务亏损两年、急需盈利，重心全在业务需求上；分给他的是非核心需求和杂活，核心业务是领导带过来的同事在做；</li><li>他做的一些精细的技术基建，在团队当前阶段不受重视。</li></ol>
+<p>他的问题不是能力，是<strong>选择了一个还没被需要的角色</strong>。</p>
+<p>在"业务亏损两年、急需盈利"的阶段，公司只买一种角色：能直接带来收入的人。此时你做基建、做精细技术，是<strong>高配错位</strong>——不是没用，是现在没人买。</p>
+<p>那怎么办？我给的建议是一句话：<strong>先把边角料做到没人能替代，用效率换机会。</strong></p>
+<p>具体三步：</p>
+<p><strong>第一步：把杂活变成"可移植的成果"。</strong> 非核心需求也是需求，做完不算完，要把它们抽象成一套能复用的东西：一个需求模板、一个检查清单、一个自动化脚本。这样你的产出从"我做了 30 个小需求"变成"我把这类需求的处理时间从 3 天压到 1 天"。前者是工作量，后者是可分账的价值（第 5 章的三级跳）。</p>
+<p><strong>第二步：吃透这块业务的上下游。</strong> 他做的是收单——支付系统的一个子业务。收单有哪些种类？跟其他支付方式什么关系？收单涉及的多方（商户、收单机构、清算机构、发卡行）如何协作？怎么盈利？怎么扩大规模？牌照有什么影响？市场规模和趋势如何？在线支付、预付卡这些相邻业务怎么设计和盈利？</p>
+<p>这些问题搞清楚，他就不是"做收单需求的人"，而是"懂收单业务的人"。<strong>业务知识是边缘岗位最便宜、最有效的护城河</strong>，因为它不需要组织给你资源。</p>
+<p><strong>第三步：等一个可展示的机会。</strong> 前面两步做完，你会在某次业务梳理、某次故障复盘、某次方案评审里，给出别人给不出的判断。那一次，就是你从边缘走到中间的入口。</p>
+<p>我在第 8 章讲过一句：<strong>很多时候我们觉得自己做的事没有技术含量，实际上是自已没有搞懂。</strong> 我在家里从来看到不家务活，但我妈眼里到处是活，干不完。工作中也是一样的。提升自己最简单直接的办法，就是把自己日常工作中的问题都顺利解决掉，提升效率，节省出时间空间做更多更有价值的事。</p>
+<p>边边角角的事，理顺做好，你就有机会做核心业务。<strong>这不是鸡汤，这是路径。</strong></p>
+<h2 id="10-5-接纳自己-人生蜕变的最大里程碑">10.5 接纳自己：人生蜕变的最大里程碑</h2>
+<p>不知道大家有没有意识到：<strong>接纳自己是人生蜕变的最大里程碑，没有之一。</strong></p>
+<p>自卑、自尊、自信、自负——我们从意识到自己的存在开始，就在这四个词之间摇摆。家庭环境、成长经历对性格、行为、思维方式的影响，自己的优缺点，自己处理他人关系的方式，在对自我的否定和盲目自大之间来回。</p>
+<p>大部分情况下，我们正视不了真实的自己：要么把一次失败解释成"我就是不行"，要么把一次成功解释成"我天生就行"。</p>
+<p>超越自卑、抛却自负——人这一辈子总有某一个时间，会跟自己和解，接纳自我，在自尊和自信之间找到一个平衡点。从这个点开始，你才作为一个真正大写的人，存在于这个世界上。</p>
+<p>这个平衡点有一个很实用的判断标准：<strong>你能不能平静地说出自己不会什么，而不觉得被冒犯；也能平静地说出自己擅长什么，而不觉得心虚。</strong></p>
+<h2 id="10-6-fake-it-make-it-可以装姿态-不能装结果">10.6 Fake it, Make it：可以装姿态，不能装结果</h2>
+<p>"Fake it till you make it" 这句话被用滥了，也害了不少人。我的理解是：</p>
+<p><strong>可以装的</strong>：</p>
+<ul><li>姿态（先按更高的标准要求自己做事）</li><li>语言（先学会用那个层次的人的方式描述问题）</li><li>参与（先坐进那个会议室，听他们在争什么）</li></ul>
+<p><strong>不能装的</strong>：</p>
+<ul><li>结果（交付不了就是交付不了）</li><li>判断（说不清取舍，一次评审就露底）</li><li>责任（出了事你担不担，装不出来）</li></ul>
+<p>原则很简单：<strong>装是向上够的动作，不是向外骗的动作。</strong> 前者让你成长，后者让你出局。</p>
+<h2 id="10-7-角色切换的税">10.7 角色切换的税</h2>
+<p>一个人一天里切换四次角色，是常态：上午写代码（执行者），中午开会定方案（设计者），下午带新人（教练），晚上跟老板汇报（经营者）。</p>
+<p>这件事的成本，很少有人算过。每一次切换，你都要把上一个角色的上下文卸载、把下一个角色的上下文加载：之前想到哪了、有哪些未决问题、跟谁承诺过什么。<strong>这个重载过程，快则十几分钟，慢则半天。</strong></p>
+<p>所以"忙了一天什么也没做成"往往不是时间不够，是<strong>切换太碎，没有一段完整的时间停留在同一个角色里</strong>。</p>
+<p>按代价从高到低排，四种切换最贵：</p>
+<table><thead><tr><th>切换类型</th><th>隐性成本</th><th>降低办法</th></tr></thead><tbody><tr><td>执行 → 设计</td><td>刚进入状态就被打断，思路要重来</td><td>把设计类工作放到一天最早的两小时，不看消息</td></tr><tr><td>专家 → 教练</td><td>忍不住自己上手，把对方的手感抢走</td><td>说清边界后离开现场，只在卡点介入</td></tr><tr><td>对客户 → 对内部</td><td>语气和承诺尺度全变，容易带情绪</td><td>中间留十分钟，写下"我刚才答应了什么"</td></tr><tr><td>经营者 → 执行者</td><td>决策做完还想亲手做，两头都做不好</td><td>明确"这件事我只做决定，不做实现"</td></tr></tbody></table>
+<p>三个可执行的动作：</p>
+<p><strong>第一，批量处理。</strong> 把同类的活集中到同一时段：评审都放周二下午，一对一面谈都放周五，深度工作放上午。批量不是为了省时间，是为了省"重载"。</p>
+<p><strong>第二，写一句话交接。</strong> 切换前用一句话写下"我现在停在哪、下一步是什么"。花十秒，省十分钟。这也是为什么有人写工作日志不觉得累——它本质上是给自己做上下文快照。</p>
+<p><strong>第三，把会议按角色分开。</strong> 同步会（信息交换）和决策会（要拍板）混在一起，是最贵的会：既没同步清楚，也没人敢拍。分开开，各半小时，比混着开两小时有效。</p>
+<p>最后一句话：<strong>角色切换不是时间管理问题，是上下文管理问题。</strong> 你觉得累，往往不是活多，是切换多。</p>
+<h2 id="本章要点">本章要点</h2>
+<ol><li>角色是一组期望，不是一顶帽子；错位是所有委屈的源头。</li><li>五种角色：执行者、专家、设计者、教练、经营者。每周做一次"我 80% 时间在哪"的体检。</li><li>两种错位：低配（该设计还在执行）、高配（组织还买不起你的角色）。</li><li>边缘岗位破局三步：把杂活变成可移植成果、吃透上下游业务、等一个可展示的机会。</li><li>接纳自己 = 能平静地说出不会什么和擅长什么。</li><li>Fake it 可以装姿态，不能装结果、判断和责任。</li></ol>
+<h2 id="思考与练习">思考与练习</h2>
+<ol><li>写下你这一周花时间最多的三件事，各属于哪个角色？你的岗位真正需要的是哪个角色？</li><li>找一件你认为是"杂活"的事，把它改写成"可移植的成果"（一句话：把 X 的处理时间从 A 压到 B）。</li><li>你所在业务的上游和下游分别是谁？各写出三个你还没搞清的问题。</li></ol>
+<h1 id="第-11-章-能力的矩阵-技术-产品-业务-管理">第 11 章　能力的矩阵：技术、产品、业务、管理</h1>
+<blockquote><p>章前引：一位在大厂工作了大半年的同学问我：每天都忙碌在业务和线上问题排查上，很少有时间停下来钻研技术，相比以前感觉对技术的敏锐度和热情下降了。怎么能在做好业务的同时也做好技术？</p></blockquote>
+<h2 id="11-1-技术有两个层次-方案与技巧">11.1 技术有两个层次：方案与技巧</h2>
+<p>先把一件事说清楚：<strong>技术能力不是一根刻度尺，至少是两个不同的东西。</strong></p>
+<ul><li><strong>方案层</strong>：战略的、结构性的东西。怎么用技术支撑一个大型业务系统，一个行业的软件现在的痛点在哪儿、该怎么逐步解决，怎么把研发、产品、运营通过项目协调一致。这类东西适用面广，但"务虚"。</li><li><strong>技巧层</strong>：战术的、具体的东西。一个问题的特定解法，一行代码的 N 种写法哪个最快，某个中间件的某个参数怎么调。这类东西很实，但<strong>过时得很快</strong>，需要你持续待在一线保持敏感度。</li></ul>
+<p>年轻时我们往往追技巧：学会了几个绝招，感觉自己变强了。年纪大了反而会在扩大视野的过程中去思考方案：这个系统三年后会在哪里出问题，这个团队的瓶颈在技术还是在协作。</p>
+<p><strong>技巧决定你现在的效率，方案决定你三年后的位置。</strong> 只有技巧的人，三十岁会遇到天花板；只有方案的人，容易在具体问题上被现实打脸。</p>
+<h2 id="11-2-四个维度">11.2 四个维度</h2>
+<p>技术人的能力，我习惯拆成四维：技术、产品、业务、管理。每一维的"深"，长的样子完全不同：</p>
+<table><thead><tr><th>维度</th><th>浅</th><th>中</th><th>深</th></tr></thead><tbody><tr><td><strong>技术</strong></td><td>会用框架写功能</td><td>能定位疑难问题、能做技术选型</td><td>能设计出别人愿意长期维护的系统，能判断技术方向的生死</td></tr><tr><td><strong>产品</strong></td><td>需求来了就做</td><td>能指出需求背后的目标，能提出替代方案</td><td>能定义"该做什么"，能判断一个功能值不值得做</td></tr><tr><td><strong>业务</strong></td><td>知道自己模块在流程里的位置</td><td>懂上下游、懂成本收益、懂监管边界</td><td>能预判业务走向，能用业务语言跟客户/老板对话</td></tr><tr><td><strong>管理</strong></td><td>能协调几个人配合</td><td>能带一个小团队拿到结果</td><td>能通过多层组织拿结果，能建机制、能培养人</td></tr></tbody></table>
+<p>一个反直觉的观察：<strong>这四维不是"越深越好"，而是"匹配越好"。</strong> 一个 P6 工程师，业务维度"中"、管理维度"浅"，完全够用；如果他硬要去练管理，反而可能把技术深度耽误了（第 10 章说的"高配错位"）。</p>
+<p>还有一个常见的误判：<strong>把"忙"当成"深"。</strong> 每天处理二十个需求、开五个会、回两百条消息，很忙，但四维可能一个都没长——因为这些动作都在同一维的同一深度上重复。检验方法很粗暴：用四个空格填"我最近半年做过的一件，只有我能做的事"，哪一维填不出来，哪一维就没有真正长进。</p>
+<h2 id="11-3-矩阵怎么读-不同职级-要的是不同组合">11.3 矩阵怎么读：不同职级，要的是不同组合</h2>
+<svg viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="职级与能力维度的要求矩阵">
+  <rect x="0" y="0" width="800" height="330" fill="#fbf8f1"/>
+  <text x="28" y="28" font-family="Songti SC, serif" font-size="16.5" fill="#3a3a3a" font-weight="bold">同一个人，不同职级：颜色越深，要求越高</text>
+  <g font-family="PingFang SC, sans-serif" font-size="12">
+    <!-- header -->
+    <text x="120" y="62" text-anchor="middle" fill="#8a6d3b">技术</text>
+    <text x="270" y="62" text-anchor="middle" fill="#8a6d3b">产品</text>
+    <text x="420" y="62" text-anchor="middle" fill="#8a6d3b">业务</text>
+    <text x="570" y="62" text-anchor="middle" fill="#8a6d3b">管理</text>
+
+    <text x="40" y="94" fill="#3a3a3a">初级</text>
+    <rect x="75" y="76" width="90" height="26" fill="#c9c3ad"/><rect x="225" y="76" width="90" height="26" fill="#f0ead9"/><rect x="375" y="76" width="90" height="26" fill="#f0ead9"/><rect x="525" y="76" width="90" height="26" fill="#fffdf7" stroke="#e0d8c4"/>
+
+    <text x="40" y="130" fill="#3a3a3a">骨干</text>
+    <rect x="75" y="112" width="90" height="26" fill="#a89b7c"/><rect x="225" y="112" width="90" height="26" fill="#e8dfc8"/><rect x="375" y="112" width="90" height="26" fill="#e8dfc8"/><rect x="525" y="112" width="90" height="26" fill="#f0ead9"/>
+
+    <text x="40" y="166" fill="#3a3a3a">专家/架构</text>
+    <rect x="75" y="148" width="90" height="26" fill="#8a6d3b"/><rect x="225" y="148" width="90" height="26" fill="#e8dfc8"/><rect x="375" y="148" width="90" height="26" fill="#a89b7c"/><rect x="525" y="148" width="90" height="26" fill="#f0ead9"/>
+
+    <text x="40" y="202" fill="#3a3a3a">一线 leader</text>
+    <rect x="75" y="184" width="90" height="26" fill="#a89b7c"/><rect x="225" y="184" width="90" height="26" fill="#c9c3ad"/><rect x="375" y="184" width="90" height="26" fill="#a89b7c"/><rect x="525" y="184" width="90" height="26" fill="#8a6d3b"/>
+
+    <text x="40" y="238" fill="#3a3a3a">总监</text>
+    <rect x="75" y="220" width="90" height="26" fill="#c9c3ad"/><rect x="225" y="220" width="90" height="26" fill="#a89b7c"/><rect x="375" y="220" width="90" height="26" fill="#8a6d3b"/><rect x="525" y="220" width="90" height="26" fill="#6f5530"/>
+  </g>
+  <text x="28" y="284" font-family="PingFang SC, sans-serif" font-size="12" fill="#6b6355">晋升的本质是换维度，不是加刻度：从"技术很深"到"业务要懂、产品要能对话"。</text>
+  <text x="28" y="306" font-family="PingFang SC, sans-serif" font-size="12" fill="#6b6355">很多人卡在骨干到专家之间，就是因为一直在技术这一列上加刻度。</text>
+</svg>
+<p>这张图解释了一个非常常见的困惑：<strong>"我技术明明比 leader 强，为什么升的是他不是我？"</strong></p>
+<p>因为在更高的职级上，评价你的不是你一个人的产出，而是"这个位置需要的能力组合"。技术占 100%、其他为 0 的人，上限就是专家序列的某一级；要往上走，必须在业务或管理维度上补到"及格"。</p>
+<p>注意是"及格"，不是"最强"。<strong>升职考的是没有短板，专家岗考的是有一个长板。</strong> 这是两条不同的路，选择比努力重要。</p>
+<h2 id="11-4-长板-短板与角色的接口">11.4 长板、短板与角色的接口</h2>
+<p>由此可以推出一条实用策略：</p>
+<p><strong>先找到你的"1"，再谈后面的"0"。</strong></p>
+<ul><li>你的"1"，是你在团队里"别人比不了"的那一项：可能是性能问题的定位能力，可能是对交易业务的理解，可能是把一个混乱项目理顺的组织力。</li><li>有了"1"，其他维度的及格线可以靠"合作"补齐——你不必样样都强，但你必须知道谁能补你。</li></ul>
+<p>反过来，如果一个人四个维度都在 60 分，他会非常稳定，也非常容易被替换：<strong>因为每个维度都有 80 分的人。</strong></p>
+<p>短板有三种补法，代价完全不同，很多人一上来就选了最贵的那种：</p>
+<table><thead><tr><th>补法</th><th>做法</th><th>代价</th><th>适用条件</th></tr></thead><tbody><tr><td><strong>自己补</strong></td><td>花一到两年，把短板练到及格</td><td>时间最贵，且可能耽误长板</td><td>短板是岗位硬门槛（如 leader 的业务维度）</td></tr><tr><td><strong>合作补</strong></td><td>找一个长板互补的人，长期搭档</td><td>要学会分功、让利、说清边界</td><td>你所在的环境允许长期协作</td></tr><tr><td><strong>流程补</strong></td><td>用检查清单、评审机制、自动化卡住风险</td><td>只能防错，不能替你判断</td><td>短板是"容易漏"而不是"想不清"</td></tr></tbody></table>
+<p>选择顺序建议是：<strong>先用流程补（成本最低，当天生效），再用合作补（中期），最后才自己补（长期）。</strong> 反过来做的人，往往花两年补了一个自己并不需要的维度，长板也钝了。</p>
+<p>一个反例：很多技术很强的人去补"管理"，补了两年发现既没带好人，技术也落后了。真正的问题不是他缺管理能力，是他所在的岗位并不需要他真的带人——他需要的是"能跟管理者对话"这一层，而那属于业务与产品维度，靠合作补就够。</p>
+<p>再往前一步，把第 10 章的五重角色和这四维对起来，就得到一张"角色 → 维度组合"的对照：</p>
+<table><thead><tr><th>角色</th><th>技术</th><th>产品</th><th>业务</th><th>管理</th></tr></thead><tbody><tr><td>执行者</td><td>深</td><td>浅</td><td>浅</td><td>无</td></tr><tr><td>专家</td><td>极深</td><td>浅</td><td>中</td><td>无</td></tr><tr><td>设计者</td><td>深</td><td>中</td><td>中</td><td>浅</td></tr><tr><td>教练</td><td>中</td><td>中</td><td>中</td><td>深</td></tr><tr><td>经营者</td><td>浅</td><td>深</td><td>深</td><td>深</td></tr></tbody></table>
+<p>用法只有一句：<strong>换角色之前，先看那个角色要求哪几维，缺的那一维就是你下一年的主练方向。</strong> 这也是第 10 章"角色"与本章"能力"之间的接口——角色回答"该要什么"，能力回答"有没有"。两个问题分开问，才不会把"我很努力"错当成"我很合适"。</p>
+<h2 id="11-5-技术热情的真相">11.5 技术热情的真相</h2>
+<p>回到开头那个提问。</p>
+<p>我的回答是：<strong>恭喜恭喜。每天忙碌于业务和问题排查，这才是真正的技术第一线，其他的都是二三线。</strong></p>
+<p>不长期在一线的，不管技术看起来多高大上，都是纸老虎。</p>
+<p>我自己也在带人，每天排查问题——这是真刀真枪地去听炮火声，打磨自己的技术，特别是你所谓的"敏感度"。每天听到一个新技术名词、去了解一下，这既不是热情，也不叫技术敏感。<strong>只有不断地结合实际的技术、思想和方法，才是敏感度。</strong></p>
+<p>热情这东西，会冷却；但第一手的经验不会。军事理论再强，没去过前线，都会被真正的将军、甚至老兵们鄙视。一线的问题就是前线的枪炮声，一线的解决问题能力，就是战争里的血与火，是真正的精髓。每解决一个实际问题，就是把阵地往前推动了一公里，在城墙上竖起我方的旌旗。</p>
+<p>所以，你不需要"停下来钻研技术"来恢复热情。<strong>你需要的是把每天的炮火声，变成一张自己的战场地图</strong>：这一类问题属于哪一类根因，这类根因通常怎么防，下次能不能提前发现。做这件事的时间成本是零，因为它就发生在你本来就要做的工作里。</p>
+<p>三年之后，有地图的人和没地图的人，差距不在技术知识上，在<strong>判断速度</strong>上。而判断速度，才是"资深"这个词的真实含义。</p>
+<h2 id="11-6-四维怎么练-一年的最小动作">11.6 四维怎么练：一年的最小动作</h2>
+<p>矩阵讲清了"要什么"，还缺"怎么练"。这一节给一张可以直接照做的最小清单——每个维度三个动作，一年做完就算合格。</p>
+<table><thead><tr><th>维度</th><th>一年的最小动作</th><th>验证信号</th></tr></thead><tbody><tr><td><strong>技术</strong></td><td>① 完整定位并复盘一个生产问题（从告警到根因到防线）；② 独立做一次技术选型，写出被否掉的方案和理由；③ 把你最熟的一块写成一份别人能接手的文档</td><td>这类问题出现时，同事第一个找你</td></tr><tr><td><strong>产品</strong></td><td>① 跟三次业务或用户访谈，只问不解释；② 给自己负责的功能写一句"上线后看哪个数字"；③ 主动否掉一个需求，并给出更省的替代方案</td><td>你提的替代方案被采纳过至少一次</td></tr><tr><td><strong>业务</strong></td><td>① 画出所在业务的全流程，含上下游和钱怎么流；② 弄清这块业务的收入结构与成本结构；③ 跟一次合规检查或审计</td><td>能用业务语言跟客户聊半小时不卡壳</td></tr><tr><td><strong>管理</strong></td><td>① 带一个两三个人的小组完成一件有交付日期的小事；② 主持一次跨团队对齐会，会前发议题、会后发结论；③ 给一个人做一次结构化反馈（事实、影响、期待）</td><td>有人愿意跟着你干，且不是因为职级</td></tr></tbody></table>
+<p>三条纪律，比清单本身重要：</p>
+<p><strong>第一，一年只主练一维，其他维持。</strong> 四维同时练等于四维都不练。注意力和机会都有限，而且"练"需要位置配合——第 10 章说的"高配错位"就是练了没人买。挑当前岗位最需要、市场最缺的那一维。</p>
+<p><strong>第二，用项目练，不用课练。</strong> 课能给你框架，给不了手感。上面十二个动作没有一个是"上课"，全是"在真实的事上做一次"。做完要有产出（文档、方案、复盘），产出才留下能力。</p>
+<p><strong>第三，找一个人给你反馈。</strong> 自评一定有盲区（本章练习第 1 题就是这个意思）。这个人最好是比你高半级、且愿意说难听话的人。每半年请他吃一次饭，只问一句：我最近哪件事做得不对？</p>
+<h2 id="11-7-能力如何被验证">11.7 能力如何被验证</h2>
+<p>最后一个问题：我怎么知道自己真的变强了？</p>
+<p>三个可观测的验证点：</p>
+<ol><li><strong>作品</strong>：有没有一样东西，是你做的、别人在用、你能讲清它的取舍。作品不需要大，一个被三个团队使用的工具、一份被沿用的设计规范，都算。</li><li><strong>口碑</strong>：遇到某类问题时，同事第一个想到的是不是你。这是最真实的能力雷达图。</li><li><strong>迁移</strong>：换一个团队、换一个业务、换一家公司，你的能力还剩多少。剩下得越多，说明你积累的是能力，不是熟悉度。</li></ol>
+<p>第 12 章会讲，这三样东西，最终都会反映到你的价格上。</p>
+<h2 id="本章要点">本章要点</h2>
+<ol><li>技术分两层：技巧决定现在的效率，方案决定三年后的位置。</li><li>能力是四维矩阵：技术、产品、业务、管理；每一维的"深"长得不一样。</li><li>晋升的本质是换维度，不是加刻度；升职考"没有短板"，专家岗考"有一个长板"。</li><li>先找到你的"1"，其余维度靠合作补齐；四维都 60 分的人最容易被替换。</li><li>一线炮火声不是热情的敌人，是敏感度的来源；把每天的排查变成一张战场地图。</li><li>四维靠项目练，不靠课练：一年只主练一维，做完要有产出，并且找一个人给你反馈。</li><li>能力靠三样东西验证：作品、口碑、迁移。</li></ol>
+<h2 id="思考与练习">思考与练习</h2>
+<ol><li>给自己四维打分（1–5），然后找一个了解你的人也打一次。差异最大的那一维，就是你的认知盲区。</li><li>你的"1"是什么？用一句话说清："在 X 这件事上，团队里没人比我更……"</li><li>回忆你最近解决的一个线上问题：根因属于哪一类？这类问题你在过去半年遇到过几次？你有没有为它建过防线？</li></ol>
+<h1 id="第-12-章-价值的度量-个人价值-岗位价值-贡献价值">第 12 章　价值的度量：个人价值、岗位价值、贡献价值</h1>
+<blockquote><p>章前引：每年绩效面谈，我都会问同一个问题：你觉得你今年值多少钱？十个人里有八个答不上来。答上来的那两个人，通常也说不清为什么。</p></blockquote>
+<h2 id="12-1-三价值模型">12.1 三价值模型</h2>
+<p>前面十一章讲了四个坐标：社会、行业、职业、自我。这一章把它们收成一把尺子。</p>
+<p>一个人的价格，由三层构成：</p>
+<svg viewBox="0 0 860 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三价值模型">
+  <rect x="0" y="0" width="860" height="400" fill="#fbf8f1"/>
+  <text x="30" y="30" font-family="Songti SC, serif" font-size="17" fill="#3a3a3a" font-weight="bold">价格不是一层，是三层交集：任何一层为空，交集就为空</text>
+
+  <g font-family="PingFang SC, sans-serif">
+    <rect x="54" y="120" width="212" height="96" rx="8" fill="#e8dfc8" stroke="#8a6d3b"/>
+    <text x="160" y="148" font-size="14.5" fill="#3a3a3a" text-anchor="middle" font-weight="bold">个人价值</text>
+    <text x="160" y="170" font-size="11.5" fill="#6b6355" text-anchor="middle">你有什么</text>
+    <text x="160" y="190" font-size="11" fill="#8a6d3b" text-anchor="middle">技术、业务、判断、信誉</text>
+    <text x="160" y="206" font-size="11" fill="#8a6d3b" text-anchor="middle">能带走的部分才算</text>
+
+    <rect x="594" y="120" width="212" height="96" rx="8" fill="#e2dcc8" stroke="#8a6d3b"/>
+    <text x="700" y="148" font-size="14.5" fill="#3a3a3a" text-anchor="middle" font-weight="bold">岗位价值</text>
+    <text x="700" y="170" font-size="11.5" fill="#6b6355" text-anchor="middle">这个位置要什么</text>
+    <text x="700" y="190" font-size="11" fill="#8a6d3b" text-anchor="middle">职责、稀缺度、预算</text>
+    <text x="700" y="206" font-size="11" fill="#8a6d3b" text-anchor="middle">由组织与市场定</text>
+
+    <rect x="324" y="264" width="212" height="96" rx="8" fill="#dcd6c2" stroke="#8a6d3b"/>
+    <text x="430" y="292" font-size="14.5" fill="#3a3a3a" text-anchor="middle" font-weight="bold">贡献价值</text>
+    <text x="430" y="314" font-size="11.5" fill="#6b6355" text-anchor="middle">你实际交付了什么</text>
+    <text x="430" y="334" font-size="11" fill="#8a6d3b" text-anchor="middle">可计量、可归因</text>
+    <text x="430" y="350" font-size="11" fill="#8a6d3b" text-anchor="middle">且被别人看见</text>
+
+    <circle cx="430" cy="168" r="66" fill="#ded6ea" stroke="#8a6d3b" stroke-width="1.8"/>
+    <text x="430" y="162" font-size="14" fill="#3a3a3a" text-anchor="middle" font-weight="bold">你的价格</text>
+    <text x="430" y="182" font-size="11" fill="#8a6d3b" text-anchor="middle">= 三层交集</text>
+  </g>
+
+  <g stroke="#8a6d3b" stroke-width="1.4" fill="none">
+    <path d="M262,168 L364,168" marker-end="url(#ar2)"/>
+    <path d="M598,176 L498,176" marker-end="url(#ar2)"/>
+    <path d="M430,264 L430,236" marker-end="url(#ar2)"/>
+  </g>
+  <defs>
+    <marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#8a6d3b"/>
+    </marker>
+  </defs>
+
+  <text x="54" y="382" font-family="PingFang SC, sans-serif" font-size="12" fill="#6b6355">只有个人价值、岗位不要你：怀才不遇。只有岗位价值、你没那个本事：很快露底。</text>
+</svg>
+<p>三层各自回答一个问题：</p>
+<ul><li><strong>个人价值</strong>：你手里有什么，且换一家公司还剩多少。</li><li><strong>岗位价值</strong>：这个位置值多少钱，由组织的预算和市场的稀缺度定，不由你的努力定。</li><li><strong>贡献价值</strong>：你实际交付了什么，能不能被计量、被归因、被看见。</li></ul>
+<p><strong>议价能力 = 三个圈的交集。</strong> 三个圈都大、交集小，是最常见的悲剧：本事不小，位置不对；或者位置很好，你的贡献说不清。</p>
+<h2 id="12-2-为什么-我很努力-不构成价格">12.2 为什么"我很努力"不构成价格</h2>
+<p>这是全书最不受欢迎的一句话，但必须说：<strong>努力是投入，价格看替代。</strong></p>
+<p>市场给你定价时，问的不是"他多辛苦"，是三个词：<strong>能不能换、换起来贵不贵、换错了谁负责。</strong></p>
+<ul><li>能换：你的活别人也能干，价格就压到市场均价。</li><li>换起来贵不贵：接手你的人要学三个月，还是三年？这三个月就是你的溢价空间。</li><li>换错了谁负责：你敢签字，别人不敢，这就是不可替代的部分（第 3 章的"担责"）。</li></ul>
+<p>所以"我很努力"真正能换来的是<strong>下限</strong>：不努力的人先被淘汰，努力的人留在场上。上限要靠"可替换成本"去换。这就是第 1 章的"努力决定下限，选择决定上限"，在第 12 章落成了一句可操作的话：<strong>让自己变得难换。</strong></p>
+<h2 id="12-3-三个市场-三个价签">12.3 三个市场，三个价签</h2>
+<p>同一个能力，在三个市场里价格不同：</p>
+<table><thead><tr><th>市场</th><th>谁在定价</th><th>你能拿到的价格</th><th>议价方式</th></tr></thead><tbody><tr><td>公司内部</td><td>你的直属上级与薪酬带宽</td><td>带宽内，通常低于外部</td><td>绩效、晋升、内部调动</td></tr><tr><td>行业市场</td><td>同行的招聘预算</td><td>市场分位，随供需波动</td><td>面试、offer 竞争</td></tr><tr><td>跨行业市场</td><td>你的可迁移能力</td><td>落差最大，也最能验证真伪</td><td>证明"能力可迁移"</td></tr></tbody></table>
+<p>三个数字的关系决定了你的处境：</p>
+<ul><li>内部 ≈ 行业 ≈ 跨行业：罕见，说明你既被认可又有真本事。</li><li>内部 &lt; 行业：最常见的"倒挂"，说明你的价格被组织压住了，跳槽能涨。</li><li>内部 &gt; 行业：危险的舒适区，说明你被平台补贴着，出去会掉价。</li><li>跨行业最低：说明你积累的是"熟悉度"，不是能力。</li></ul>
+<p><strong>只在内部市场被定价的人，没有议价能力。</strong> 因为他不知道自己的价格，只能接受别人给的数字。每年面一次外部市场，不是为了跳，是为了知道自己在哪。</p>
+<h2 id="12-4-头部-30-10-的量化含义">12.4 头部 30% / 10% 的量化含义</h2>
+<p>第 7 章讲过"努力做到前 30%、加倍努力到 10%"。这句话常被当成鸡汤，其实它有可计算的版本：<strong>它不是排名，是可替换人数。</strong></p>
+<p>假设一个岗位对外招聘，收到 100 份合格简历：</p>
+<ul><li>前 30%，意味着有 70 个人可以替换你，你只能在"够用"这一档定价。</li><li>前 10%，意味着只有 9 个人能替换你，你开始有溢价。</li><li>前 1%，意味着招不到第二个人，价格由你开。</li></ul>
+<p>所以"进入头部"的实质是<strong>缩小可替换集合</strong>。三个可操作的路径：</p>
+<ol><li><strong>缩小范围</strong>：从"Java 工程师"缩到"清算系统的 Java 工程师"，竞争池小一个量级。</li><li><strong>加高门槛</strong>：加一个别人不愿意付代价的能力（生产环境定位、监管合规、跨系统集成）。</li><li><strong>换赛道</strong>：去一个还没形成竞争池的新领域，先占住位置（第 6 章）。</li></ol>
+<p>有一个更硬的观测指标：<strong>你走之后，这个岗位招了多久、花了多少钱补上。</strong> 一个月就补上而且没加价，说明你可替换；三个月补不上还要加价，说明你在头部。这个数字你可以在离职半年后打听一次，比任何自评都准。</p>
+<p>一个粗略的量级参照：<strong>作者在一线带人时做过估算（约 2021 年口径，非统计数字）——P3/4 层级的竞争者约 200 万，P5/6 约 50–80 万，P6+/7 约 8–10 万。</strong> 数字会随时间变，结构不会：每上一级，竞争池小一个数量级，议价能力随之变化。</p>
+<p>这个估算还有一层用法：<strong>它解释了为什么"在同一个层级里更努力"回报很低。</strong> 池子不换，你只是和几十万人一起把门槛往上抬一点；换一层，对手少了，原来的能力突然变得稀缺。所以"往上走"不是野心，是一条算术题。</p>
+<h2 id="12-5-涨薪的三条路径">12.5 涨薪的三条路径</h2>
+<p><strong>路径一：提升个人价值（把自己变难换）。</strong> 周期 6–18 个月。关键不是学更多，是接更难的活——第 9 章说的"不换位置换难度"。验证方式：去面一次试，看能不能拿到比现在高一档的 offer。</p>
+<p><strong>路径二：换到岗位价值更高的池子。</strong> 周期 3–6 个月。同样的你，从成本中心换到收入中心，从二线换到一线，从甲方换到平台方，价格立刻变。验证方式：新岗位的薪酬带宽上限是不是比现在高 30% 以上。注意第 6 章的告诫：不要为了 title 换位置。</p>
+<p><strong>路径三：提高贡献的可度量性。</strong> 持续动作，成本最低，收益最被低估。方法就一句：<strong>把你的工作换算成钱、时间或风险。</strong> 每季度写一页：</p>
+<table><thead><tr><th>口径</th><th>句式</th><th>例子</th></tr></thead><tbody><tr><td>钱</td><td>这件事省了/赚了多少</td><td>对账人工从 3 人日降到 0.5 人日，按人力成本折算年省约 XX 万</td></tr><tr><td>时间</td><td>这件事快了多少</td><td>上线周期从两周降到三天，一年多发 20 个版本</td></tr><tr><td>风险</td><td>这件事挡住了什么</td><td>新增对账复核，拦住了去年那类差错（曾造成 XX 万损失）</td></tr></tbody></table>
+<p>数字要能复算（口径、时间范围、计算方式写清楚），不能复算的数字不如不写。</p>
+<p>三条路径之外，还有三条<strong>最差路径</strong>，很多人走过：靠熬年限、靠比较（同工不同酬的愤怒）、靠威胁离职。它们的共同点是：把定价权交给别人，然后抱怨别人不公。</p>
+<p>真要开口提加薪，记住三个时点和三句话。</p>
+<p>时点：<strong>在你接手更大范围之后，不是之前。</strong> 先谈价再干活，通常谈不动；干完三个月内不提，就会被默认你接受现状。另外两个窗口是公司刚确认成绩（项目上线、故障率下降）和年度调薪启动前一个月——不是调完以后。</p>
+<p>三句话的结构是"事实、对比、请求"：</p>
+<ol><li><strong>事实</strong>：今年我负责的这块，对账人工从 3 人日降到 0.5 人日，一年省约 XX 万；线上故障平均恢复时间从 40 分钟降到 12 分钟。</li><li><strong>对比</strong>：同岗位同资历的市场中位大概在 P，我目前是 Q。</li><li><strong>请求</strong>：我希望调到 R；如果现在不行，请告诉我满足什么条件、什么时间可以调。</li></ol>
+<p>第三句是关键。<strong>一个给不出条件的"以后再说"，等于拒绝。</strong> 遇到这种情况，不必当场争，回去把外部市场面一遍——不是威胁，是核实。</p>
+<p>两件不要做：不要拿同事比较（对方只会防御，不会加钱）；不要用离职威胁（第一次可能有效，第二次一定失效，而且会被记住）。加薪的本质是<strong>用证据换价格</strong>，不是用情绪换同情。</p>
+<h2 id="12-6-自评量表-四坐标-五问">12.6 自评量表：四坐标 × 五问</h2>
+<p>这是全书唯一一张量表。每题 0/1/2 分（0=否，1=部分/不确定，2=是），满分 40。</p>
+<table><thead><tr><th>坐标</th><th>问题</th><th>分</th></tr></thead><tbody><tr><td>社会</td><td>1. 我能说清这个时代还需要我这类人的哪个具体能力</td><td></td></tr><tr><td>社会</td><td>2. 我的工作里有一部分必须由人签字，不能全交给工具</td><td></td></tr><tr><td>社会</td><td>3. 我所在的技术方向，三年内还有新增需求（有三条证据）</td><td></td></tr><tr><td>社会</td><td>4. 我能说出一种正在消失的岗位类型，并且我不在那里面</td><td></td></tr><tr><td>社会</td><td>5. 行业外的朋友能听懂我在解决什么问题</td><td></td></tr><tr><td>行业</td><td>6. 我能画出所在细分行业的产业链，并指出我在哪一节</td><td></td></tr><tr><td>行业</td><td>7. 我知道这个行业靠什么赚钱（收入结构）</td><td></td></tr><tr><td>行业</td><td>8. 我知道这个行业的监管与合规边界在哪</td><td></td></tr><tr><td>行业</td><td>9. 我能用招聘量、单价、毛利、监管四个指标判断行业阶段</td><td></td></tr><tr><td>行业</td><td>10. 我认识三个以上跨行业同行，知道他们的价码</td><td></td></tr><tr><td>职业</td><td>11. 我能在三十秒内说清我解决的是哪一类问题</td><td></td></tr><tr><td>职业</td><td>12. 过去十二个月，我做过一件难度明显提升的事</td><td></td></tr><tr><td>职业</td><td>13. 我的能力换一家公司还能剩七成以上</td><td></td></tr><tr><td>职业</td><td>14. 我有一个可展示的作品，或一类"别人会来找我"的口碑</td><td></td></tr><tr><td>职业</td><td>15. 我写下了三条择业硬约束，并用它做过判断</td><td></td></tr><tr><td>自我</td><td>16. 我能平静地说出自己不会什么，而不觉得被冒犯</td><td></td></tr><tr><td>自我</td><td>17. 团队里有一件事，别人比不了我</td><td></td></tr><tr><td>自我</td><td>18. 我的贡献能被换算成钱、时间或风险中的至少一项</td><td></td></tr><tr><td>自我</td><td>19. 我每周有固定时间，用于做"明年还有用"的产出</td><td></td></tr><tr><td>自我</td><td>20. 我有六个月家庭开支的现金流</td><td></td></tr></tbody></table>
+<p>读分方式：</p>
+<ul><li><strong>0–15 分</strong>：不是能力问题，是位置问题。先做第 9 章的单点依赖清单，再决定要不要动。</li><li><strong>16–25 分</strong>：有基础，缺结构。看哪一组最低，就从那一组的第三题开始（它们都是可验证的动作）。</li><li><strong>26–33 分</strong>：健康。下一步是把"贡献价值"变成可传播的证据（12.5 路径三）。</li><li><strong>34 分以上</strong>：只剩两件事——换更大的池子，或者开始攒"带得走的东西"（第 9 章的复利）。</li></ul>
+<p>建议每年做一次，把分数和当时的收入、职级一起记下来。三年之后你会看到一条属于自己的曲线，比任何测评都准。</p>
+<h2 id="12-7-收尾-把四个坐标合成一句话">12.7 收尾：把四个坐标合成一句话</h2>
+<p>回到导言那个公式：</p>
+<pre><code>你值多少 ≈ 时代（社会） × 赛道（行业） × 位置（职业） × 能力（自我）</code></pre>
+<p>这一册十二章，就是把它拆开又装回去的过程。装回去之后，有三个结论值得记住：</p>
+<p><strong>第一，乘法意味着不要指望单点突破。</strong> 技术再强，行业下行，乘积还是小。这也是为什么本书不从技术讲起。</p>
+<p><strong>第二，乘法意味着任何一个为零都要先补那个零。</strong> 不知道该往哪走的时候，找最低的那个坐标，不要在自己已经很强的地方继续加码。</p>
+<p><strong>第三，价格是别人给的，价值是自己攒的。</strong> 你能控制的只有"个人价值"和"贡献的可度量性"两层；社会与行业只能判断，不能改变。<strong>判断得早，比努力得晚值钱。</strong></p>
+<p>第一册到此结束。下一册进入工程：当你知道了自己在哪、值多少，下一个问题是——你每天在做的那件难事，为什么总是做不好。</p>
+<h2 id="本章要点">本章要点</h2>
+<ol><li>价格是三层交集：个人价值、岗位价值、贡献价值。任何一层为空，交集为空。</li><li>努力不构成价格，价格看替代：能不能换、换起来贵不贵、换错了谁负责。</li><li>三个市场三个价签；只在内部市场被定价的人，没有议价能力。</li><li>头部 30%/10% 不是排名，是可替换人数；硬指标是"你走之后岗位多久补上、加没加价"。</li><li>涨薪三条路：更难的事、更高的池子、可计量的贡献。最差的三条：熬年限、比同事、威胁离职。</li><li>每年做一次四坐标自评，和收入、职级一起记录，三年后你会看到自己的曲线。</li></ol>
+<h2 id="思考与练习">思考与练习</h2>
+<ol><li>做完 12.6 的量表，写下总分和最低的那一组。最低那一组的第一条动作是什么？</li><li>用"钱/时间/风险"三个口径，给你今年最重要的一件事各写一句话。哪一句最难写？为什么？</li><li>猜一下：如果你明天离职，这个岗位多久能补上、会不会加价？把你的猜测写下来，半年后去验证。</li></ol>
+<h1 id="附录-一页纸速查与书单">附录　一页纸速查与书单</h1>
+<h2 id="附录-a-十二句话">附录 A　十二句话</h2>
+<p>每一章留一句。记不住整章的时候，记这一句。</p>
+<ol><li><strong>手艺人</strong>：手艺决定你能不能体面地活着，选择与杠杆决定你能走多远。</li><li><strong>程序的价值</strong>：软件的价值 = 有用 × 有人用；技术含量不是判据。</li><li><strong>重构中的坐标</strong>：被商品化的是"实现"，不是"定义、权衡、担责、协同"。</li><li><strong>软件不是行业</strong>：IT 寄生在具体行业里；行业是冰山，10% 看得见，30% 要靠人换。</li><li><strong>成本部门</strong>：话语权不是要来的，是换来的；支撑 → 促进 → 引领，三级不能跳。</li><li><strong>产业链上的位置</strong>：技术决定你能不能进这个结构，结构决定它愿意分你多少。</li><li><strong>职业观</strong>：职业观是一套标准——为什么来、什么时候走、什么条件下留。</li><li><strong>生涯变动</strong>：变动不是问题，用变动逃避困难才是问题；先分清你在换环境还是换问题。</li><li><strong>时间的账本</strong>：焦虑不是年龄带来的，是能力增速低于价格增速。</li><li><strong>角色的多样</strong>：角色是一组期望，不是一顶帽子；错位是所有委屈的源头。</li><li><strong>能力的矩阵</strong>：晋升是换维度，不是加刻度；先找到你的"1"，再谈后面的"0"。</li><li><strong>价值的度量</strong>：价格是三层交集；你能控制的只有"变得难换"和"让贡献可计量"。</li></ol>
+<h2 id="附录-b-书单">附录 B　书单</h2>
+<p>十五本，分四类，另附一份管理子单（8 本）。每本一句"读它解决什么问题"。这不是权威书单，是我自己反复翻、并且愿意推荐给同事的那一批。</p>
+<h3 id="认知-4-本">认知（4 本）</h3>
+<table><thead><tr><th>书</th><th>读它解决什么问题</th></tr></thead><tbody><tr><td>《穷查理宝典》</td><td>多元思维模型：为什么聪明人也会系统性地犯错</td></tr><tr><td>《思考，快与慢》</td><td>直觉与理性各自什么时候可靠——判断力的底层说明书</td></tr><tr><td>《反脆弱》</td><td>怎么配置才不怕波动；第 9 章的三条配置出自这里</td></tr><tr><td>《技术的本质》</td><td>技术是怎么演化、怎么组合、为什么"最强的常常输"</td></tr></tbody></table>
+<h3 id="表达-3-本">表达（3 本）</h3>
+<table><thead><tr><th>书</th><th>读它解决什么问题</th></tr></thead><tbody><tr><td>《金字塔原理》</td><td>结论先行、分层论证——汇报与写方案的基本功</td></tr><tr><td>《非暴力沟通》</td><td>把"你总是"换成"我看到"，减少一半无谓冲突</td></tr><tr><td>《风格感觉》</td><td>中文写作里最常见的含糊与废话，怎么删掉</td></tr></tbody></table>
+<h3 id="工程-5-本">工程（5 本）</h3>
+<table><thead><tr><th>书</th><th>读它解决什么问题</th></tr></thead><tbody><tr><td>《人月神话》</td><td>为什么加人不能加快；软件工程的永恒问题</td></tr><tr><td>《设计数据密集型应用》</td><td>分布式系统的取舍地图；做技术选型前必读</td></tr><tr><td>《重构》</td><td>代码为什么会烂，以及怎么在不改变行为的前提下修</td></tr><tr><td>《代码大全》</td><td>变量命名到模块划分；适合工作三到五年时精读一遍</td></tr><tr><td>《凤凰项目》</td><td>运维与研发的冲突从哪来；IT 价值流的小说版入门</td></tr></tbody></table>
+<h3 id="商业-3-本">商业（3 本）</h3>
+<table><thead><tr><th>书</th><th>读它解决什么问题</th></tr></thead><tbody><tr><td>《创新者的窘境》</td><td>为什么好公司会被新技术杀死；判断行业变局的角度</td></tr><tr><td>《商业模式新生代》</td><td>一张画布看懂一家公司怎么赚钱</td></tr><tr><td>《定位》</td><td>别人凭什么记住你——用在产品上，也用在个人身上</td></tr></tbody></table>
+<h3 id="管理子单-8-本">管理子单（8 本）</h3>
+<p>上面十五本偏认知与工程。带团队之后，最常被人问起的是"有没有讲管理的书"。这八本是我给同事开过最多的，其中《非暴力沟通》与《金字塔原理》已在表达类，这里不重复。</p>
+<table><thead><tr><th>书</th><th>读它解决什么问题</th></tr></thead><tbody><tr><td>《卓有成效的管理者》</td><td>不是只有管人才叫管理者；有效性是可以练出来的，不是天生的</td></tr><tr><td>《别让猴子跳回背上》</td><td>为什么你忙到死、下属却闲着——责任有没有真的交出去</td></tr><tr><td>《管理的常识》</td><td>管理不是用成就驱动，是用问题驱动；推不动人，多半是没弄清他为什么推不动</td></tr><tr><td>《暗时间》</td><td>碎片时间怎么用才不是"看起来很忙"；思考怎么沉淀下来</td></tr><tr><td>《领导梯队》</td><td>从自己干到带别人干，每一次换岗到底要换什么</td></tr><tr><td>《麦肯锡方法》</td><td>结构化地工作：怎么把一个问题拆到可以动手</td></tr><tr><td>《高效能人士的七个习惯》</td><td>七个习惯不新，难的是明天用哪一个；挑一个先做满三个月</td></tr><tr><td>《博恩·崔西的时间管理课》</td><td>废掉一个人最好的方式，是让他忙到没时间成长</td></tr></tbody></table>
+<p>这份子单和上面十五本的选法一样：<strong>不按"经典程度"排，按"读完能改掉哪个动作"排。</strong> 比如《别让猴子跳回背上》只解决一件事——把本该下属背的责任还回去；《领导梯队》只解决一件事——你升上去之后，别再用原来的方式干活。</p>
+<p>一句提醒：书单的价值不在读完，在<strong>读完一本之后改掉一个动作</strong>。一年改掉三个动作，比读完三十本有用。</p>
+<h2 id="附录-c-职场新人自检-16-条">附录 C　职场新人自检 16 条</h2>
+<p>下面是一份流传较广的自检清单（马力，2018 年）。原清单有 32 条，这里按本书的框架取 16 条并全部重写，另加一句追问。<strong>它不是打分表，是让你停下来核对一次</strong>：中了几箭不重要，重要的是这些现象背后的规律。</p>
+<h3 id="一-行动-先做-再准备">一、行动：先做，再准备</h3>
+<p><strong>C1　"等我准备好了再做"</strong>新机会来的时候，第一反应是"我还没学过"。但能力通常是在承担责任之后长出来的，顺序反过来就永远轮不到你。</p>
+<blockquote><p>追问：最近一次错过，是"没准备好"，还是"不想担责"？</p></blockquote>
+<p><strong>C2　热情不能代替准备</strong>"我很感兴趣、很有热情"之后，如果 follow-up 是"那我给你机会，你去学"，对方通常没有下文。能自学的部分先自学完，机会才接得住。</p>
+<blockquote><p>追问：过去三个月，为这件"感兴趣"的事，你实际做完了什么？</p></blockquote>
+<p><strong>C3　被动等待布置</strong>工作不像课程，没有大纲和作业。等任务的人不会出错，但也不会冒头。主动的人不是不怕麻烦别人，是"把事做成"的优先级高于"显得懂事"。</p>
+<blockquote><p>追问：这周有没有一件事，是你没被要求但应该做的？</p></blockquote>
+<p><strong>C4　认死理，不做权衡</strong>C1 和 C2 看上去矛盾，其实是两个场景：不等"全部准备好"才动手，不等于不准备。把两条原则当口号对撞，然后二选一，是典型的二元思维。真实场景里，每条原则都有它的适用条件。</p>
+<blockquote><p>追问：你上次说"这两条道理互相矛盾"时，是真的矛盾，还是你把条件省掉了？</p></blockquote>
+<h3 id="二-定位-把注意力放在经营自己上">二、定位：把注意力放在经营自己上</h3>
+<p><strong>C5　衡量十年总收入</strong>刚入行时 offer 差几千块，影响的只是第一年；是否把自己做成了一个"能增值产品"，影响的是十年。这里的总收入不只是钱，还包括能力、资历和可迁移的判断力。</p>
+<blockquote><p>追问：你现在这份工作，三年后能带走的是什么？</p></blockquote>
+<p><strong>C6　人脉是结果，不是起因</strong>"认识很多人"不等于"资源多"。做事、讨论、一起解决问题，最后自然会有一批同行；反过来先加微信再找事做，关系通常立不住。判断标准很简单：你能给对方什么。</p>
+<blockquote><p>追问：你最近联系的十个人里，有几个是因为一件具体的事？</p></blockquote>
+<p><strong>C7　放大自己的价值</strong>新人的成绩里，有个人努力，也有组织给的机会。把平台的能力记在自己账上，下一步就会高估自己的议价能力。不卑不亢比过度自信更稳。</p>
+<blockquote><p>追问：如果拿掉公司这个平台，你还剩下什么？</p></blockquote>
+<p><strong>C8　接受能力边界</strong>"只要足够努力就能做好"只对了一半。做得好 = 努力 × 边界内。有些人做了十年才发现自己不适合独立带公司，而适合做辅助角色，这不是失败，是定位。边界之外的事，要么先补能力，要么交给别人。</p>
+<blockquote><p>追问：你最近硬扛的一件事，是"暂时不会"，还是"长期不擅长"？</p></blockquote>
+<h3 id="三-判断-别把参照系设得太近">三、判断：别把参照系设得太近</h3>
+<p><strong>C9　不会问好问题</strong>"我转行很迷茫，请给点建议"无法回答，因为缺场景、缺约束、缺已经做过的尝试。好问题自带三样东西：背景、已经试过的、具体卡在哪一步。</p>
+<blockquote><p>追问：你上一次求助时，对方问了几个问题才明白你问什么？</p></blockquote>
+<p><strong>C10　锚定在周围人身上</strong>在宿舍、团队里比，只能知道自己在这个小圈子的位置。把参照系换成行业里做得最好的人，看看他们在做什么，目标自然就抬上去了——即使达不到，也是往上走。</p>
+<blockquote><p>追问：你最近一次"感觉还不错"，是和谁比出来的？</p></blockquote>
+<p><strong>C11　急着贴标签</strong>看到一份清单，第一反应是"鸡汤"，然后关掉——这是用否定换安全感。真实世界里很少有非此即彼的答案，多数道理只在特定条件下成立。</p>
+<blockquote><p>追问：你反对的那句话，如果加上一个条件，还反对吗？</p></blockquote>
+<p><strong>C12　"连他都可以"</strong>学校用分数排名，职场用很多把尺子。成绩不如你的人后来做得更好，并不奇怪——换赛场了。按自己的节奏走，别在比较里把自己耗掉。</p>
+<blockquote><p>追问：你在意的那个比较，用的是哪一把尺子？</p></blockquote>
+<h3 id="四-关系-赢了争论-丢了目标">四、关系：赢了争论，丢了目标</h3>
+<p><strong>C13　争赢却把人丢了</strong>你赢了所有争吵，对方扭头走了，事情也没按你的预想推进。人是非理性的，感觉会影响判断。目标是"事情做成"，不是"我是对的"——这两件事经常不同路。</p>
+<blockquote><p>追问：上一次争论结束后，对方更配合了，还是更远了？</p></blockquote>
+<p><strong>C14　要认同，但别被认同牵着走</strong>做了事就想立刻被看见，是人之常情。但很多事的回报需要时间。过度依赖周围的反应，会打乱自己的节奏：别人一夸就加速，一冷就改方向。</p>
+<blockquote><p>追问：如果没有人知道，这件事你还做吗？</p></blockquote>
+<p><strong>C15　该留证据的地方要留</strong>职场比校园复杂。涉及责任、交付、边界的事，邮件和流程要走完。这不是防人，是让协作有依据——真出分歧时，保护的是所有参与方。</p>
+<blockquote><p>追问：你经手的关键决定，事后能还原吗？</p></blockquote>
+<p><strong>C16　心态崩是常态，不是意外</strong>第一次不顺、第一次被否定、第一次适应不了，都会让人怀疑自己。你不是特例，大家都这样，也都会过去。真正拉开差距的不是不崩，是崩了之后还能回到节奏里。</p>
+<blockquote><p>追问：你上一次状态最差的时候，用了多久恢复？</p></blockquote>
+<p><strong>两条使用说明</strong>：第一，别把这份清单用在别人身上——它是自检表，不是评价表；第二，C1/C2 与 C4 是一组，必须合起来看，拆开用就会互相打架。完整的 32 条见原始清单（马力，《职场新人的典型问题》，2018）。</p>
+</article>
+</div>
+</body>
+</html>
