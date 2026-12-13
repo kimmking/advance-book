@@ -8,10 +8,13 @@
 
 import os
 import re
+import sys
 
 import pymupdf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build import AUTHOR, VERSION   # 作者与版本只在 build.py 里定义一次
 OUTPUT = os.path.join(ROOT, "output")
 MANUSCRIPT = os.path.join(ROOT, "manuscript")
 
@@ -189,7 +192,7 @@ if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(
   <h1>程序员的进阶书</h1>
   <div class="sub">五册本　·　认知 → 工程 → 组织 → 决策 → 成长</div>
   <div class="meta">5 册 · %d 章 · %.2f 万字 · %d 张手绘 SVG · %d 张表 · 合订本 %s 页</div>
-  <div class="byline">kimmking　著</div>
+  <div class="byline">%s　著　·　%s</div>
 </header>
 <p class="lead">写给已经会写代码，但还没想明白自己在哪里、在做什么、和谁一起做、该怎么做决定的中国程序员。
 全书不教语法，只处理四类问题：你值多少、软件为什么难做、人怎么带、方案怎么选。</p>
@@ -205,7 +208,7 @@ if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(
 
 <footer>本站由 <code>tools/build.py</code> 从 Markdown 生成静态页面，PDF 经 Chrome 打印并回填目录页码。<br>
 单册 PDF 各自从第 1 页起算，合订本为连续页码；每份 PDF 首页为封面页，不计入页码。<br>
-© 2026 kimmking　·　<a href="covers.html">封面设计</a>　·　<a href="https://kimmking.cn">kimmking.cn</a></footer>
+© 2026 %s　·　%s　·　<a href="covers.html">封面设计</a>　·　<a href="https://kimmking.cn">kimmking.cn</a></footer>
 </div>
 <script>(function(){
   var b=document.querySelector('.theme-toggle'), root=document.documentElement;
@@ -218,7 +221,10 @@ if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(
 })();</script>
 </body></html>
 """ % (tw / 10000.0, CSS, tc, tw / 10000.0, svg, table,
-       format(total_pages, ",") if total_pages else "—", "".join(vols),
+       format(total_pages, ",") if total_pages else "—",
+       AUTHOR, VERSION,                      # 封面署名
+       "".join(vols),
+       AUTHOR, VERSION,                      # 页脚
        format(total_pages, ",") if total_pages else "—")
 
     out = os.path.join(OUTPUT, "site.html")

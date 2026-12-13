@@ -18,6 +18,9 @@ import sys
 
 import pymupdf
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build import AUTHOR, VERSION   # 作者 / 版本只在 build.py 定义一次
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PDF_DIR = os.path.join(ROOT, "output", "pdf")
 BODY_DIR = os.path.join(PDF_DIR, ".body")
@@ -58,8 +61,9 @@ def main():
             page.show_pdf_page(page.rect, cd, 0)  # 封面 1240×1754 等比缩到 A4
         with pymupdf.open(body) as bd:
             out.insert_pdf(bd)
-        out.set_metadata({"title": base, "author": "秦老师（kimmking）",
-                          "subject": "程序员的进阶书 · 五册本", "keywords": MARK})
+        out.set_metadata({"title": base, "author": AUTHOR,
+                          "subject": "程序员的进阶书 · 五册本 · %s" % VERSION,
+                          "keywords": MARK, "creator": "tools/merge_cover.py"})
         tmp = final + ".tmp"
         out.save(tmp, garbage=3, deflate=True)
         out.close()

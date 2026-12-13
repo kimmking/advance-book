@@ -507,6 +507,7 @@ NAV_JS = """<script>
 
 
 AUTHOR = "kimmking"
+VERSION = "20261213-v1"      # 版本号：写进封面、页脚与 PDF 元数据
 
 COVER_PAGE_CSS = """
 @page{size:A4; margin:0}
@@ -535,7 +536,7 @@ def cover_block(kicker, title, sub, meta, vols=""):
     v = '<ol class="vols">%s</ol>' % vols if vols else ""
     return ('<div class="kicker">%s</div>\n  <h1>%s</h1>\n  <div class="sub">%s</div>\n'
             '  <div class="meta">%s</div>\n  <div class="rule"></div>\n'
-            '  <div class="byline">%s　著</div>%s' % (kicker, title, sub, meta, AUTHOR, v))
+            '  <div class="byline">%s　著　·　%s</div>%s' % (kicker, title, sub, meta, AUTHOR, VERSION, v))
 
 
 def cover_page_html(vid, kicker, title, sub, meta, vols=""):
@@ -547,9 +548,9 @@ def cover_page_html(vid, kicker, title, sub, meta, vols=""):
 <style>%(css)s</style></head>
 <body><div class="sheet">
   %(block)s
-  <div class="foot">程序员的进阶书　·　%(author)s　·　2026</div>
+  <div class="foot">程序员的进阶书　·　%(author)s　·　%(version)s　·　2026</div>
 </div></body></html>
-""" % {"css": COVER_PAGE_CSS, "author": AUTHOR, "title": title,
+""" % {"css": COVER_PAGE_CSS, "author": AUTHOR, "version": VERSION, "title": title,
        "block": cover_block(kicker, title, sub, meta, vols_html)}
 
 
@@ -661,7 +662,7 @@ def build_volume(vid):
 <article>
 %(body)s
 <div class="footer">
-  <p>程序员的进阶书 · %(series)s %(short)s　·　作者 kimmking　·　2026</p>
+  <p>程序员的进阶书 · %(series)s %(short)s　·　作者 kimmking　·　%(version)s</p>
   <p>源码：manuscript/%(vid)s/ · 构建：tools/build.py · 本文件为自动生成的阅读稿，请勿直接编辑。</p>
   <p>A4 印刷稿：<a href="pdf/%(vid)s-%(short)s.pdf">%(vid)s-%(short)s.pdf</a>　·　<a href="index.html">回到全书目录</a></p>
 </div>
@@ -674,6 +675,7 @@ def build_volume(vid):
         "css": CSS, "series": series, "short": short, "sub": sub, "title": title, "vid": vid,
         "no": "0%d" % (sorted(VOLUMES).index(vid) + 1),
         "chapters": chapters, "words": format(words, ","),
+        "version": VERSION,
         "cover": cover_block("%s　/　VOL.0%d" % (series, sorted(VOLUMES).index(vid) + 1),
                              short, sub, "%d 章 · %s 字 · 程序员的进阶书 五册本" % (chapters, format(words, ","))),
         "theme": THEME_INIT,
@@ -772,7 +774,7 @@ def build_combined():
 <article>
 %(body)s
 <div class="footer">
-  <p>全五册合订本 · 作者 kimmking · 2026　·　构建：tools/build.py · 本文件为自动生成的阅读稿，请勿直接编辑。</p>
+  <p>全五册合订本 · 作者 kimmking · %(version)s　·　构建：tools/build.py · 本文件为自动生成的阅读稿，请勿直接编辑。</p>
   <p>A4 印刷稿：<a href="pdf/全书合订本.pdf">全书合订本.pdf</a>　·　<a href="index.html">回到全书目录</a></p>
 </div>
 </article>
@@ -780,7 +782,7 @@ def build_combined():
 %(js)s
 </body>
 </html>
-""" % {"css": CSS, "nav": nav, "body": "\n".join(parts), "theme": THEME_INIT,
+""" % {"css": CSS, "nav": nav, "body": "\n".join(parts), "theme": THEME_INIT, "version": VERSION,
        "cover": cover_block("全五册　/　COMPLETE EDITION", "程序员的进阶书",
                             "五册合订本 · 认知 → 工程 → 组织 → 决策 → 成长",
                             "%d 章 · %s 字 · 连续页码" % (chapters, format(words, ",")),
