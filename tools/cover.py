@@ -40,7 +40,7 @@ BOOKS = {
                lines=["设计不是图纸，是一组被记录下来的技术抉择，以及它的代价。",
                       "没有最优，只有代价；代价要写下来，才不会消失在解释里。"],
                mark="balance"),
-    "v5": dict(no="05", tag="VOL.05", bigno="05", vol="第五册", name="其他讨论", accent="#7BD389", accent2="#3E8C4C",
+    "v5": dict(no="05", tag="VOL.05", bigno="05", vol="第五册", name="成长迷思", accent="#7BD389", accent2="#3E8C4C",
                sub="学习、影响力与长期主义",
                q="怎么学、怎么被看见、怎么走得远",
                lines=["三类问题与两种复杂性作为总纲。",

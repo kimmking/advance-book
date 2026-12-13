@@ -4,7 +4,7 @@
  * 通过 CDP 的 Page.printToPDF 打印，才能带页眉页脚（册名 + 页码 X / N）。
  *
  * 用法：node tools/export_pdf.js
- * 产物：output/pdf/v1-行业定位.pdf … v5-其他讨论.pdf
+ * 产物：output/pdf/v1-行业定位.pdf … v5-成长迷思.pdf
  */
 const { spawn } = require("child_process");
 const fs = require("fs");
@@ -25,7 +25,7 @@ const VOLS = [
   ["v2-工程难题", "第二册 · 工程难题"],
   ["v3-团队困境", "第三册 · 团队困境"],
   ["v4-设计悖论", "第四册 · 设计悖论"],
-  ["v5-其他讨论", "第五册 · 其他讨论"],
+  ["v5-成长迷思", "第五册 · 成长迷思"],
   ["全书合订本", "全五册合订本"],
 ];
 

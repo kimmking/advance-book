@@ -17,7 +17,7 @@ Markdown 是唯一内容源，HTML 由脚本生成，PDF 由 HTML 打印导出�
 | 二 | 工程难题：软件为什么难做，怎样才算做好 | 12 | 定稿 | 60,078 | `manuscript/v2/` |
 | 三 | 团队困境：从写代码到带团队 | 12 | 定稿 | 62,886 | `manuscript/v3/` |
 | 四 | 设计悖论：架构决策与系统演进 | 10 | 定稿 | 50,028 | `manuscript/v4/` |
-| 五 | 其他讨论：学习、影响力与长期主义 | 10 | 定稿 | 42,061 | `manuscript/v5/` |
+| 五 | 成长迷思：学习、影响力与长期主义 | 10 | 定稿 | 42,061 | `manuscript/v5/` |
 
 全书规划 56 章、约 27.5 万字，已成稿 26.82 万字（97.5%）；63 张内联手绘 SVG、96 张表。进度、逐章字数与校对记录见 `docs/07-章节统计.md`。
 
@@ -25,11 +25,11 @@ Markdown 是唯一内容源，HTML 由脚本生成，PDF 由 HTML 打印导出�
 
 | 格式 | 位置 | 说明 |
 |---|---|---|
-| 单册 PDF | [一](output/pdf/v1-行业定位.pdf) · [二](output/pdf/v2-工程难题.pdf) · [三](output/pdf/v3-团队困境.pdf) · [四](output/pdf/v4-设计悖论.pdf) · [五](output/pdf/v5-其他讨论.pdf) | A4，93 / 102 / 116 / 89 / 79 页（封面 1 + 正文 92 / 101 / 115 / 88 / 78）；文字封面页（含作者）+ 章级目录（带页码）+ 正文；页眉册名、页脚居中页码；每册带章级书签 |
+| 单册 PDF | [一](output/pdf/v1-行业定位.pdf) · [二](output/pdf/v2-工程难题.pdf) · [三](output/pdf/v3-团队困境.pdf) · [四](output/pdf/v4-设计悖论.pdf) · [五](output/pdf/v5-成长迷思.pdf) | A4，93 / 102 / 116 / 89 / 79 页（封面 1 + 正文 92 / 101 / 115 / 88 / 78）；文字封面页（含作者）+ 章级目录（带页码）+ 正文；页眉册名、页脚居中页码；每册带章级书签 |
 | **合订本 PDF** | [output/pdf/全书合订本.pdf](output/pdf/全书合订本.pdf) | 477 页（封面 1 + 正文 476），正文连续页码；总目录 + 五张册扉页；书签三级（书 → 册 → 章，62 章） |
 | 封面 | [design/covers/](design/covers/) · [封面墙](output/covers.html) | 两套：`design/covers/` 是深色主题图（1240×1754，供网页/海报用，不进 PDF）；`output/covers/text-*.html` 是 A4 文字封面，单独打印成 PDF 第 1 页 |
 | 站点首页 | [output/site.html](output/site.html) | 部署到 `/advance-book/` 的 `index.html`：数字条、封面墙、五册入口 |
-| 单册 HTML | [一](output/v1-行业定位.html) · [二](output/v2-工程难题.html) · [三](output/v3-团队困境.html) · [四](output/v4-设计悖论.html) · [五](output/v5-其他讨论.html) | 屏幕阅读版：左侧固定目录（当前章高亮、小节随章展开）+ 文字型封面 + **明暗双主题切换**（跟随系统 / 本地记忆）；浏览器 `Cmd+P` 亦可打印 |
+| 单册 HTML | [一](output/v1-行业定位.html) · [二](output/v2-工程难题.html) · [三](output/v3-团队困境.html) · [四](output/v4-设计悖论.html) · [五](output/v5-成长迷思.html) | 屏幕阅读版：左侧固定目录（当前章高亮、小节随章展开）+ 文字型封面 + **明暗双主题切换**（跟随系统 / 本地记忆）；浏览器 `Cmd+P` 亦可打印 |
 | **合订本 HTML** | [output/全书合订本.html](output/全书合订本.html) | 屏幕阅读版合订本 |
 | 构建索引 | [output/index.html](output/index.html) | 五册入口 + 封面墙 + 印刷稿入口（内部用，不上线） |
 | 海报 | [design/book-poster.png](design/book-poster.png) · [HTML 源文件](design/book-poster.html) | 16:9，3200×1800；深色高对比 + 科技感；左栏脉络与金句，右栏五册结构 |
@@ -43,7 +43,7 @@ docs/
   v2-工程难题-详细设计.md        12 章逐章设计、原待确认三项的处理结果
   v3-团队困境-详细设计.md        12 章逐章设计、四项待确认的处理结果
   v4-设计悖论-详细设计.md        10 章逐章设计、写作取舍记录
-  v5-其他讨论-详细设计.md        10 章逐章设计、全书收口的三条约束
+  v5-成长迷思-详细设计.md        10 章逐章设计、全书收口的三条约束
   06-素材映射表.md              原始素材 → 章节的完整映射、重复内容处理、缺料清单
   07-章节统计.md                全书进度、逐章字数/图/表、一致性自查、缺口与待办、
                                 通读与排版导出记录（第 13 节）
@@ -69,7 +69,7 @@ design/
   covers/           六张封面 HTML 源文件（v1..v5、all）
   book-poster.html  16:9 海报源文件
 output/
-  v1-行业定位.html … v5-其他讨论.html   自动生成，勿手改
+  v1-行业定位.html … v5-成长迷思.html   自动生成，勿手改
   全书合订本.html
   site.html                     站点首页（部署时改名 index.html）
   index.html                    构建索引（内部用）

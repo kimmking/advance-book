@@ -18,7 +18,7 @@ import check_refs as CR
 PDF_DIR = os.path.join(CR.ROOT, "output", "pdf", ".body")   # 正文（无封面）
 MAP_DIR = os.path.join(CR.ROOT, "output", "pdf")             # 映射写给 build.py 读，仍放 pdf/ 下
 VOL_FILE = {"v1": "v1-行业定位", "v2": "v2-工程难题", "v3": "v3-团队困境",
-            "v4": "v4-设计悖论", "v5": "v5-其他讨论"}
+            "v4": "v4-设计悖论", "v5": "v5-成长迷思"}
 
 
 def page_texts(pdf):

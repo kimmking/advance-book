@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PDF_DIR = os.path.join(ROOT, "output", "pdf")
 MARK = "cover-merged-1"
 BASES = ["v1-行业定位", "v2-工程难题", "v3-团队困境", "v4-设计悖论",
-         "v5-其他讨论", "全书合订本"]
+         "v5-成长迷思", "全书合订本"]
 
 
 def build_toc(items, off, total):
