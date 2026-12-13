@@ -4,7 +4,9 @@
 
 Markdown 是唯一内容源，HTML 由脚本生成，PDF 由 HTML 打印导出。
 
-**全书入口**：[全书 HTML（屏幕版，五册合一）](output/全书合订本.html) · [全书 PDF（A4，487 页，连续页码）](output/pdf/全书合订本.pdf)
+**在线**：<https://kimmking.cn/advance-book/>（五册阅读稿 + PDF 下载 + 封面墙）
+
+**全书入口**：[全书 HTML（屏幕版，五册合一）](output/全书合订本.html) · [全书 PDF（A4，488 页含封面，正文 487 页连续页码）](output/pdf/全书合订本.pdf)
 
 ## 当前状态
 
@@ -22,11 +24,13 @@ Markdown 是唯一内容源，HTML 由脚本生成，PDF 由 HTML 打印导出�
 
 | 格式 | 位置 | 说明 |
 |---|---|---|
-| 单册 PDF | [一](output/pdf/v1-行业定位.pdf) · [二](output/pdf/v2-工程难题.pdf) · [三](output/pdf/v3-团队困境.pdf) · [四](output/pdf/v4-设计悖论.pdf) · [五](output/pdf/v5-其他讨论.pdf) | A4，96 / 103 / 119 / 91 / 80 页；封面 + 章级目录（带页码）+ 正文；页眉册名、页脚居中页码 |
-| **合订本 PDF** | [output/pdf/全书合订本.pdf](output/pdf/全书合订本.pdf) | 487 页，连续页码；总目录两页 + 五张册扉页 |
+| 单册 PDF | [一](output/pdf/v1-行业定位.pdf) · [二](output/pdf/v2-工程难题.pdf) · [三](output/pdf/v3-团队困境.pdf) · [四](output/pdf/v4-设计悖论.pdf) · [五](output/pdf/v5-其他讨论.pdf) | A4，97 / 104 / 120 / 92 / 81 页（封面 1 + 正文 96 / 103 / 119 / 91 / 80）；矢量封面页 + 章级目录（带页码）+ 正文；页眉册名、页脚居中页码 |
+| **合订本 PDF** | [output/pdf/全书合订本.pdf](output/pdf/全书合订本.pdf) | 488 页（封面 1 + 正文 487），正文连续页码；总目录两页 + 五张册扉页 |
+| 封面 | [design/covers/](design/covers/) · [封面墙](output/covers.html) | 五册各一张 + 合订本一张，A4 比例 1240×1754，矢量；同时作为各册 PDF 第 1 页 |
+| 站点首页 | [output/site.html](output/site.html) | 部署到 `/advance-book/` 的 `index.html`：数字条、封面墙、五册入口 |
 | 单册 HTML | [一](output/v1-行业定位.html) · [二](output/v2-工程难题.html) · [三](output/v3-团队困境.html) · [四](output/v4-设计悖论.html) · [五](output/v5-其他讨论.html) | 屏幕阅读版，目录保留到小节；浏览器 `Cmd+P` 亦可打印 |
 | **合订本 HTML** | [output/全书合订本.html](output/全书合订本.html) | 屏幕阅读版合订本 |
-| 索引 | [output/index.html](output/index.html) | 五册入口 + 印刷稿入口 |
+| 构建索引 | [output/index.html](output/index.html) | 五册入口 + 封面墙 + 印刷稿入口（内部用，不上线） |
 | 海报 | [design/book-poster.png](design/book-poster.png) · [HTML 源文件](design/book-poster.html) | 16:9，3200×1800；深色高对比 + 科技感；左栏脉络与金句，右栏五册结构 |
 
 ## 目录
@@ -52,26 +56,74 @@ tools/
   build.py          md → 单页 HTML（仅标准库，无外部依赖）；带印刷样式与目录页码回填
   export_pdf.js     HTML → A4 PDF（Chrome CDP 的 Page.printToPDF，带页眉页脚）
   toc_pages.py      从 PDF 反查每章起始页，生成目录页码映射（两遍导出用）
+  cover.py          六张封面（HTML）：五册 + 合订本，A4 比例 1240×1754；--render 出网图
+  merge_cover.py    封面 PDF 合到正文首页，产出 output/pdf/ 下的最终稿
+  site.py           站点首页 output/site.html（数字全部现场复算）
+  shot.js           任意 HTML → 精确尺寸 PNG（CDP，指定视口与 clip）
   check_refs.py     287 处"第 N 章"引用逐条定位到目标章，列出待人工判断的条目
   audit_book.py     结构体检：章号/骨架/小节编号/图表计数/跨册重复句/册名写法
   qa_pdf.py         PDF 版面体检：越界、图被切、标题孤行、目录页码是否指向章标题
+design/
+  covers/           六张封面 HTML 源文件（v1..v5、all）
+  book-poster.html  16:9 海报源文件
 output/
   v1-行业定位.html … v5-其他讨论.html   自动生成，勿手改
   全书合订本.html
-  index.html                    构建索引
-  pdf/                          打印稿（含 qa-report.md：逐份版面体检结果）
+  site.html                     站点首页（部署时改名 index.html）
+  index.html                    构建索引（内部用）
+  covers.html                   封面墙
+  covers/                       封面网图（*.jpg，1240 与 620 两档）+ 单页原稿
+  pdf/                          最终印刷稿 + qa-report.md
+  pdf/.body/                    正文（无封面），toc_pages / qa_pdf 读这里
+  pdf/.covers/                  封面单页 PDF
+dist/advance-book/              部署包（与 output 对应，rsync 到服务器）
 ```
 
 ## 构建与导出
 
 ```bash
-python3 tools/build.py                 # 五册 + 索引 + 合订本（HTML）
-python3 tools/build.py v3              # 只构建第三册
-node tools/export_pdf.js               # 导出 6 份 A4 PDF 到 output/pdf/
+python3 tools/cover.py --render        # 六张封面 HTML + 网图（output/covers/）
+python3 tools/build.py                 # 五册 + 索引 + 合订本（HTML，自动带上封面图版）
+node tools/export_pdf.js               # 正文 → output/pdf/.body/，封面 → output/pdf/.covers/
 python3 tools/toc_pages.py             # 反查章起始页 → 回填目录页码
 ```
 
 **导出 PDF 要跑两遍**（`build → export → toc_pages → build → export`）：第一遍拿到真实页码，回填目录后再出第二遍。页码收敛后第二遍的映射与第一遍一致，可反复执行。
+
+**最后两步**：
+
+```bash
+python3 tools/merge_cover.py --force   # 封面页合到正文首页 → output/pdf/*.pdf
+python3 tools/site.py                  # 站点首页 output/site.html
+```
+
+正文与封面分开放（`.body/` / `.covers/`）是有意的：`toc_pages.py` 从正文反查页码，得到的数字与页脚「· N ·」一致；封面页不计入页码，读者按页脚翻页就能对上目录。`qa_pdf.py` 同样只体检正文。
+
+## 封面与站点
+
+**封面**：同一套栅格——顶部双色带与册号、中部一枚几何图示、下部书名与定位句、底部系列信息与五册进度点。主色沿 `青 → 蓝 → 紫 → 金 → 绿` 推进，合订本回到青金双色。
+
+| 册 | 主色 | 图示 | 含义 |
+|---|---|---|---|
+| 一 | `#3AD6C4` 青 | 四向坐标 | 社会 / 行业 / 职业 / 自我四轴交于一点 |
+| 二 | `#5B9BF3` 蓝 | 分层剖面 | 标准—产出—需求三层叠加 |
+| 三 | `#A78BFA` 紫 | 梯队三角 | 总监 / 组长 / 一线三层 |
+| 四 | `#E6B75F` 金 | 取舍支点 | 两条对角线交叉处即代价所在 |
+| 五 | `#7BD389` 绿 | 复利曲线 | 前五年几乎不动，后五年陡起 |
+| 全 | 青 + 金 | 五级台阶 | 位置 → 工程 → 组织 → 决策 → 成长 |
+
+**站点**：`https://kimmking.cn/advance-book/`，物理目录 `/root/public/advance-book/`，nginx 在 `kimmking.cn` 的 server 块内加了一条 `location /advance-book/ { root /root/public; }`（与 `/report/`、`/ai/` 同一模式）。发布：
+
+```bash
+rm -rf dist/advance-book && mkdir -p dist/advance-book/{pdf,covers}
+cp output/site.html dist/advance-book/index.html
+cp output/covers.html dist/advance-book/
+cp output/v*.html "output/全书合订本.html" dist/advance-book/
+cp output/pdf/*.pdf dist/advance-book/pdf/
+cp output/covers/*.jpg output/covers/*.html dist/advance-book/covers/
+rsync -az dist/advance-book/ kkex:/root/public/advance-book/
+ssh kkex 'chown -R root:root /root/public/advance-book && chmod -R a+rX /root/public/advance-book'
+```
 
 ## 排版规则
 
@@ -105,10 +157,13 @@ python3 tools/toc_pages.py             # 反查章起始页 → 回填目录页�
 - [x] 素材映射表覆盖五册与第二轮扫描（`docs/06` 第 1、2、6 节）
 - [x] 案例处理与一致性校对（2026-12-13）：机构名统一泛化口径，私有路径与内部项目名不出现；字数与图表数已复算
 - [x] **全书统一通读**（2026-12-13）：287 处章引用逐条落到目标章核对；改 6 处指向错误的引用、5 处册名写法、3 处同一模型/同一分级的叫法不一致；补 2 处"同一案例两册各讲一半"的互指。清单见 `docs/07` 第 13.2 节
+- [x] **封面**（2026-12-13）：五册 + 合订本六张 A4 封面，矢量页作各册 PDF 首页；站点另有封面墙 `output/covers.html`
+- [x] **部署**（2026-12-13）：<https://kimmking.cn/advance-book/> 已上线，五册 HTML 与 PDF 全部可访问
 - [x] **导出 PDF 并检查排版**（2026-12-13）：六份 PDF 逐页量包围盒，0 处越界 / 图被切 / 标题孤行；目录独立成页且页码指向章标题；跨页长表表头重出、行不破。结果见 `output/pdf/qa-report.md`
 
 ## 已知取舍
 
-- 合订本页脚页码是连续的（1–487）；单册 PDF 各自从 1 起——五册本按册独立编页，合订本只是便于整本通读的打包件。
+- 合订本页脚页码是连续的（1–487，不含封面页）；单册 PDF 各自从 1 起——五册本按册独立编页，合订本只是便于整本通读的打包件。
+- 封面页不印页码，也不进目录；因此 PDF 阅读器的页序号比页脚页码大 1，这是有意为之。
 - 印刷版目录只到章。要查小节，用 HTML 版或合订本的 `总目录`（同样只到章）。
 - 第一册附录 6 张表、第四册第 6 章代价清单等长表跨页时，表头会重出，但会在页尾留白——这是"行不拆"的代价，不调。

@@ -114,9 +114,22 @@ nav.toc .vol:first-child{margin-top:0}
   .book-head h1{font-size:26px}
 }
 </style>
+<style>
+/* 屏幕版封面图版：点击可看 1240×1754 单页原稿；印刷稿由 PDF 首矢量页承担，这里隐藏 */
+.backlink{display:inline-block;margin:0 0 22px;font-size:13px;letter-spacing:.12em;
+  color:#8a6d3b;text-decoration:none;border-bottom:1px solid transparent}
+.backlink:hover{border-bottom-color:#8a6d3b}
+.bookcover{margin:0 0 54px;display:flex;justify-content:center}
+.bookcover img{width:min(430px,70vw);display:block;border-radius:2px;
+  box-shadow:0 22px 54px rgba(20,32,46,.28),0 0 0 1px rgba(20,40,60,.10);transition:transform .25s,box-shadow .25s}
+.bookcover a:hover img{transform:translateY(-4px);box-shadow:0 30px 66px rgba(20,32,46,.34),0 0 0 1px rgba(30,120,150,.45)}
+@media print{.bookcover,.backlink{display:none}}
+</style>
 </head>
 <body>
 <div class="page">
+<a class="backlink" href="index.html">← 全书目录</a>
+<figure class="bookcover"><a href="covers/v1.html" title="查看封面原稿"><img src="covers/v1.jpg" alt="v1 封面"></a></figure>
 <header class="book-head">
   <div class="series">程序员的进阶书 · 第一册</div>
   <h1>行业定位：认清社会、行业、职业与自我</h1>

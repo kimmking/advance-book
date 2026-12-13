@@ -2,3 +2,6 @@
 __pycache__/
 *.pyc
 .workbuddy/
+dist/
+output/pdf/.body/
+output/pdf/.covers/
