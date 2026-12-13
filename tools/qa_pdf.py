@@ -16,6 +16,7 @@ import pymupdf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PDF_DIR = os.path.join(ROOT, "output", "pdf", ".body")
+MAP_DIR = os.path.join(ROOT, "output", "pdf")   # 目录页码映射在 pdf/ 下，不在 .body/
 
 # A4 + 20mm/16mm/22mm 边距，换算成 pt（1mm = 2.8346pt）
 M_LEFT = M_RIGHT = 16 * 2.8346
@@ -48,7 +49,7 @@ def main():
         doc = pymupdf.open(pdf)
         m = re.match(r"(v\d)", base)
         vid = m.group(1) if m else "all"
-        mp_path = os.path.join(PDF_DIR, ".tocmap-%s.json" % vid)
+        mp_path = os.path.join(MAP_DIR, ".tocmap-%s.json" % vid)
         pagemap = json.load(open(mp_path, encoding="utf-8")) if os.path.exists(mp_path) else {}
 
         issues = []

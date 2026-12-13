@@ -80,12 +80,15 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);
   -webkit-font-smoothing:antialiased;
   background-image:radial-gradient(900px 420px at 82% -8%,rgba(29,111,102,.07),transparent 60%)}
 .wrap{max-width:1080px;margin:0 auto;padding:76px 32px 88px}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.32em;color:var(--accent)}
-h1{font-family:var(--serif);font-size:62px;line-height:1.16;letter-spacing:.05em;
-  margin:22px 0 0;font-weight:700}
-h1 small{display:block;margin-top:14px;font-family:var(--sans);font-size:19px;font-weight:400;
-  letter-spacing:.02em;color:var(--soft)}
-.lead{margin-top:26px;max-width:720px;font-size:16.5px;line-height:2.0;color:var(--soft)}
+.cover{padding:34px 0 46px;text-align:center;border-bottom:2px solid var(--rule)}
+.cover .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.34em;color:var(--accent)}
+.cover h1{font-family:var(--serif);font-size:clamp(40px,6vw,72px);line-height:1.14;
+  letter-spacing:.03em;margin:26px 0 0;font-weight:700}
+.cover .sub{margin-top:22px;font-size:17px;color:var(--soft);letter-spacing:.05em}
+.cover .meta{margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+  color:var(--mute)}
+.lead{margin:44px auto 0;max-width:720px;font-size:16.5px;line-height:2.0;color:var(--soft);
+  text-align:center}
 .stats{display:flex;flex-wrap:wrap;gap:0 44px;margin-top:38px;padding:22px 0;
   border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .stats div{min-width:96px}
@@ -162,10 +165,6 @@ def main():
     svg, table = counts()
     total_pages = pages("全书合订本")
 
-    wall = "".join('<a href="covers/%s.html" title="%s 封面"><img src="covers/%s-s.jpg" alt="%s 封面"></a>'
-                   % (v, n, v, n) for v, n, *_ in [(x[0], x[2]) for x in VOLS])
-    wall += ('<a href="covers/all.html" title="合订本封面"><img src="covers/all-s.jpg" alt="合订本封面"></a>')
-
     page = """<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -173,21 +172,14 @@ def main():
 <meta name="description" content="56 章、%.2f 万字，写给已经会写代码、但还没想明白自己在哪里、在做什么、和谁一起做、该怎么做决定的中国程序员。">
 <style>%s</style></head>
 <body><div class="wrap">
-<div class="kicker">PROGRAMMER'S ADVANCEMENT　·　2026</div>
-<h1>程序员的进阶书<small>五册本：认知 → 工程 → 组织 → 决策 → 成长</small></h1>
+<header class="cover">
+  <div class="kicker">PROGRAMMER'S ADVANCEMENT　·　2026</div>
+  <h1>程序员的进阶书</h1>
+  <div class="sub">五册本　·　认知 → 工程 → 组织 → 决策 → 成长</div>
+  <div class="meta">5 册 · %d 章 · %.2f 万字 · %d 张手绘 SVG · %d 张表 · 合订本 %s 页</div>
+</header>
 <p class="lead">写给已经会写代码，但还没想明白自己在哪里、在做什么、和谁一起做、该怎么做决定的中国程序员。
 全书不教语法，只处理四类问题：你值多少、软件为什么难做、人怎么带、方案怎么选。</p>
-<div class="stats">
-  <div><b>5</b><span>册</span></div>
-  <div><b>%d</b><span>章</span></div>
-  <div><b>%.2f 万</b><span>字</span></div>
-  <div><b>%d</b><span>手绘 SVG</span></div>
-  <div><b>%d</b><span>张表</span></div>
-  <div><b>%s</b><span>合订本页数</span></div>
-</div>
-
-<h2>封面<em>SIX COVERS</em></h2>
-<div class="wall">%s</div>
 
 <h2>五册<em>FIVE VOLUMES</em></h2>
 <div class="vols">%s</div>
@@ -200,10 +192,10 @@ def main():
 
 <footer>本站由 <code>tools/build.py</code> 从 Markdown 生成静态页面，PDF 经 Chrome 打印并回填目录页码。<br>
 单册 PDF 各自从第 1 页起算，合订本为连续页码；每份 PDF 首页为封面页，不计入页码。<br>
-© 2026 秦老师（kimmking）　·　<a href="https://kimmking.cn">kimmking.cn</a></footer>
+© 2026 秦老师（kimmking）　·　<a href="covers.html">封面设计</a>　·　<a href="https://kimmking.cn">kimmking.cn</a></footer>
 </div></body></html>
 """ % (tw / 10000.0, CSS, tc, tw / 10000.0, svg, table,
-       format(total_pages, ",") if total_pages else "—", wall, "".join(vols),
+       format(total_pages, ",") if total_pages else "—", "".join(vols),
        format(total_pages, ",") if total_pages else "—")
 
     out = os.path.join(OUTPUT, "site.html")

@@ -6,7 +6,7 @@ Markdown 是唯一内容源，HTML 由脚本生成，PDF 由 HTML 打印导出�
 
 **在线**：<https://kimmking.cn/advance-book/>（五册阅读稿 + PDF 下载 + 封面墙）
 
-**全书入口**：[全书 HTML（屏幕版，五册合一）](output/全书合订本.html) · [全书 PDF（A4，488 页含封面，正文 487 页连续页码）](output/pdf/全书合订本.pdf)
+**全书入口**：[全书 HTML（屏幕版，五册合一）](output/全书合订本.html) · [全书 PDF（A4，478 页含封面，正文 477 页连续页码）](output/pdf/全书合订本.pdf)
 
 ## 当前状态
 
@@ -24,11 +24,11 @@ Markdown 是唯一内容源，HTML 由脚本生成，PDF 由 HTML 打印导出�
 
 | 格式 | 位置 | 说明 |
 |---|---|---|
-| 单册 PDF | [一](output/pdf/v1-行业定位.pdf) · [二](output/pdf/v2-工程难题.pdf) · [三](output/pdf/v3-团队困境.pdf) · [四](output/pdf/v4-设计悖论.pdf) · [五](output/pdf/v5-其他讨论.pdf) | A4，97 / 104 / 120 / 92 / 81 页（封面 1 + 正文 96 / 103 / 119 / 91 / 80）；矢量封面页 + 章级目录（带页码）+ 正文；页眉册名、页脚居中页码 |
-| **合订本 PDF** | [output/pdf/全书合订本.pdf](output/pdf/全书合订本.pdf) | 488 页（封面 1 + 正文 487），正文连续页码；总目录两页 + 五张册扉页 |
+| 单册 PDF | [一](output/pdf/v1-行业定位.pdf) · [二](output/pdf/v2-工程难题.pdf) · [三](output/pdf/v3-团队困境.pdf) · [四](output/pdf/v4-设计悖论.pdf) · [五](output/pdf/v5-其他讨论.pdf) | A4，94 / 103 / 117 / 90 / 80 页（封面 1 + 正文 93 / 102 / 116 / 89 / 79）；矢量封面页 + 文字扉页 + 章级目录（带页码）+ 正文；页眉册名、页脚居中页码 |
+| **合订本 PDF** | [output/pdf/全书合订本.pdf](output/pdf/全书合订本.pdf) | 478 页（封面 1 + 正文 477），正文连续页码；总目录 + 五张册扉页 |
 | 封面 | [design/covers/](design/covers/) · [封面墙](output/covers.html) | 五册各一张 + 合订本一张，A4 比例 1240×1754，矢量；同时作为各册 PDF 第 1 页 |
 | 站点首页 | [output/site.html](output/site.html) | 部署到 `/advance-book/` 的 `index.html`：数字条、封面墙、五册入口 |
-| 单册 HTML | [一](output/v1-行业定位.html) · [二](output/v2-工程难题.html) · [三](output/v3-团队困境.html) · [四](output/v4-设计悖论.html) · [五](output/v5-其他讨论.html) | 屏幕阅读版，目录保留到小节；浏览器 `Cmd+P` 亦可打印 |
+| 单册 HTML | [一](output/v1-行业定位.html) · [二](output/v2-工程难题.html) · [三](output/v3-团队困境.html) · [四](output/v4-设计悖论.html) · [五](output/v5-其他讨论.html) | 屏幕阅读版：左侧固定目录（当前章高亮、小节随章展开）+ 文字型封面；浏览器 `Cmd+P` 亦可打印 |
 | **合订本 HTML** | [output/全书合订本.html](output/全书合订本.html) | 屏幕阅读版合订本 |
 | 构建索引 | [output/index.html](output/index.html) | 五册入口 + 封面墙 + 印刷稿入口（内部用，不上线） |
 | 海报 | [design/book-poster.png](design/book-poster.png) · [HTML 源文件](design/book-poster.html) | 16:9，3200×1800；深色高对比 + 科技感；左栏脉络与金句，右栏五册结构 |
@@ -133,7 +133,9 @@ ssh kkex 'chown -R root:root /root/public/advance-book && chmod -R a+rX /root/pu
 - 封面、目录各自独立成页；每章起新页；`h2/h3` 不与下文分离；正文 `orphans/widows ≥ 2`。
 - 图：内联 SVG 整块不拆页，限高 196mm。
 - 表：10 行以内整表不拆页（`table.keep`）；超过 10 行允许跨页，但行不拆（`tr`），表头跨页重出（`thead`）。
-- 目录：印刷版只列到章（带点线与页码），屏幕版保留二级小节。
+- 目录：屏幕版是左侧 sticky 目录（当前章高亮、其下小节展开），印刷版单列到章、带点线与页码；小节在印刷时强制隐藏（`aside.toc .ch.on .subs` 特异性高于 `.subs`，要给两处都写 `display:none`）。
+- 版式骨架：`cover → aside.toc → article` 三个并列块。屏幕用 grid 把目录放到左栏（跨两行）、封面与正文放右栏；打印时 `display:block` 让它们按 DOM 顺序自然成页——顺序写对，打印就不用 `order`/`display:contents` 这类会干扰分页的技巧。
+- 打印字号**显式写死 12pt**：早先靠窄屏媒体查询意外命中把 `body` 顶成 16px（=12pt），一旦把媒体查询改成 `@media screen` 就会回落到 10.8pt、全书少 3–4 页。
 
 ## 写作约定（摘要）
 
@@ -159,11 +161,12 @@ ssh kkex 'chown -R root:root /root/public/advance-book && chmod -R a+rX /root/pu
 - [x] **全书统一通读**（2026-12-13）：287 处章引用逐条落到目标章核对；改 6 处指向错误的引用、5 处册名写法、3 处同一模型/同一分级的叫法不一致；补 2 处"同一案例两册各讲一半"的互指。清单见 `docs/07` 第 13.2 节
 - [x] **封面**（2026-12-13）：五册 + 合订本六张 A4 封面，矢量页作各册 PDF 首页；站点另有封面墙 `output/covers.html`
 - [x] **部署**（2026-12-13）：<https://kimmking.cn/advance-book/> 已上线，五册 HTML 与 PDF 全部可访问
+- [x] **版式改版**（2026-12-13）：HTML 改为「左目录 + 文字型封面」，去掉了页首封面图；打印侧目录/封面顺序与页码映射重算后 0 问题
 - [x] **导出 PDF 并检查排版**（2026-12-13）：六份 PDF 逐页量包围盒，0 处越界 / 图被切 / 标题孤行；目录独立成页且页码指向章标题；跨页长表表头重出、行不破。结果见 `output/pdf/qa-report.md`
 
 ## 已知取舍
 
-- 合订本页脚页码是连续的（1–487，不含封面页）；单册 PDF 各自从 1 起——五册本按册独立编页，合订本只是便于整本通读的打包件。
+- 合订本页脚页码是连续的（1–477，不含封面页）；单册 PDF 各自从 1 起——五册本按册独立编页，合订本只是便于整本通读的打包件。
 - 封面页不印页码，也不进目录；因此 PDF 阅读器的页序号比页脚页码大 1，这是有意为之。
 - 印刷版目录只到章。要查小节，用 HTML 版或合订本的 `总目录`（同样只到章）。
 - 第一册附录 6 张表、第四册第 6 章代价清单等长表跨页时，表头会重出，但会在页尾留白——这是"行不拆"的代价，不调。

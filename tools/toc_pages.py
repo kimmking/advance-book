@@ -3,7 +3,7 @@
 """第一遍导出后，从 PDF 里反查每章起始页，写成目录页码映射；
 配合 build.py 重出一遍，印刷版目录即可带真实页码。
 
-用法：python3 tools/toc_pages.py     # 读 output/pdf/*.pdf，写 .tocmap-<册>.json
+用法：python3 tools/toc_pages.py     # 读 output/pdf/.body/*.pdf，写 output/pdf/.tocmap-<册>.json
 """
 
 import json
@@ -15,7 +15,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_refs as CR
 
-PDF_DIR = os.path.join(CR.ROOT, "output", "pdf", ".body")
+PDF_DIR = os.path.join(CR.ROOT, "output", "pdf", ".body")   # 正文（无封面）
+MAP_DIR = os.path.join(CR.ROOT, "output", "pdf")             # 映射写给 build.py 读，仍放 pdf/ 下
 VOL_FILE = {"v1": "v1-行业定位", "v2": "v2-工程难题", "v3": "v3-团队困境",
             "v4": "v4-设计悖论", "v5": "v5-其他讨论"}
 
@@ -65,7 +66,7 @@ def combined():
                 cursor = found
             else:
                 miss.append((vid, num))
-    out = os.path.join(PDF_DIR, ".tocmap-all.json")
+    out = os.path.join(MAP_DIR, ".tocmap-all.json")
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(mapping, fh, ensure_ascii=False, indent=1)
     print("全书合订本：%d 章定位成功%s" % (len(mapping), "" if not miss else "，缺 %s" % miss))
@@ -98,7 +99,7 @@ def main():
                 cursor = found
             else:
                 miss.append((num, title))
-        out = os.path.join(PDF_DIR, ".tocmap-%s.json" % vid)
+        out = os.path.join(MAP_DIR, ".tocmap-%s.json" % vid)
         with open(out, "w", encoding="utf-8") as fh:
             json.dump(mapping, fh, ensure_ascii=False, indent=1)
         print("%s：%d 章定位成功%s → %s" % (

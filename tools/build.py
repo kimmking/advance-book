@@ -32,36 +32,88 @@ VOLUMES = {
 
 CSS = """
 :root{
-  --paper:#fbf8f1; --ink:#2f2b26; --ink-soft:#57503f; --rule:#ddd4bd;
-  --accent:#8a6d3b; --code-bg:#f2ecdd;
+  --paper:#fbf8f1; --side:#f7f2e5; --ink:#2f2b26; --ink-soft:#57503f; --ink-faint:#8b8069;
+  --rule:#ddd4bd; --accent:#8a6d3b; --code-bg:#f2ecdd;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
-  margin:0; background:#efe9db; color:var(--ink);
-  font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
-  font-size:17px; line-height:1.9;
+  margin:0; background:#e9e2d2; color:var(--ink);
+  font-family:var(--serif); font-size:17px; line-height:1.9;
 }
-.page{
-  max-width:820px; margin:0 auto; background:var(--paper);
-  padding:72px 76px 96px; box-shadow:0 1px 24px rgba(80,66,40,.14);
+#bar{position:fixed; left:0; top:0; height:3px; width:0; background:var(--accent); z-index:60;
+  transition:width .1s linear}
+
+/* ===== 框架：左目录 + 右正文（DOM 顺序 cover → toc → article，打印时靠块流自然成页）===== */
+.shell{
+  display:grid; grid-template-columns:296px minmax(0,1fr);
+  max-width:1440px; margin:0 auto; background:var(--paper);
+  box-shadow:0 1px 28px rgba(80,66,40,.15); min-height:100vh;
 }
-.book-head{border-bottom:2px solid var(--rule); padding-bottom:26px; margin-bottom:40px}
-.book-head .series{font-family:"PingFang SC","Hiragino Sans GB",sans-serif; font-size:13px;
-  letter-spacing:.22em; color:var(--accent); text-transform:uppercase}
-.book-head h1{font-size:34px; line-height:1.35; margin:14px 0 8px; font-weight:700}
-.book-head .sub{font-family:"PingFang SC",sans-serif; font-size:14px; color:var(--ink-soft)}
-nav.toc{font-family:"PingFang SC",sans-serif; font-size:14px; background:#f6f1e3;
-  border:1px solid var(--rule); padding:22px 26px; margin:0 0 54px}
-nav.toc h2{font-size:14px; letter-spacing:.16em; margin:0 0 12px; color:var(--accent); font-weight:600}
-nav.toc ol{margin:0; padding-left:0; list-style:none}
-nav.toc li{margin:4px 0; line-height:1.55}
-nav.toc a{color:var(--ink); text-decoration:none; border-bottom:1px dotted transparent}
-nav.toc a:hover{color:var(--accent); border-bottom-color:#c4b795}
-nav.toc .lv1{margin-top:9px; font-weight:600}
-nav.toc .lv2{padding-left:20px; font-size:13px; color:var(--ink-soft); font-weight:400}
-nav.toc .dots,nav.toc .pg{display:none}
-nav.toc .lv2 a{color:var(--ink-soft)}
+.cover{grid-column:2; grid-row:1; width:100%; max-width:810px; margin:0 auto;
+  padding:82px 64px 0}
+aside.toc{grid-column:1; grid-row:1 / span 2; align-self:start;
+  position:sticky; top:0; height:100vh; overflow-y:auto; padding:30px 16px 46px 22px;
+  border-right:1px solid var(--rule); background:var(--side);
+  font-family:var(--sans); font-size:13px; line-height:1.62; z-index:20}
+aside.toc::-webkit-scrollbar{width:6px}
+aside.toc::-webkit-scrollbar-thumb{background:#d9cfb7; border-radius:3px}
+article{grid-column:2; grid-row:2; width:100%; max-width:810px; margin:0 auto;
+  padding:0 64px 96px; min-width:0}
+
+/* 侧头 */
+.side-head{padding-bottom:16px; border-bottom:1px solid var(--rule)}
+.backlink{display:inline-block; margin-bottom:14px; font-size:11.5px; letter-spacing:.1em;
+  color:var(--ink-faint); text-decoration:none}
+.backlink:hover{color:var(--accent)}
+aside.toc .bk{font-family:var(--serif); font-size:16.5px; font-weight:700; line-height:1.45;
+  letter-spacing:.04em}
+aside.toc .bk small{display:block; margin-top:7px; font-family:var(--sans); font-size:10.5px;
+  font-weight:400; letter-spacing:.14em; color:var(--ink-faint)}
+
+/* 目录条目 */
+aside.toc ol.chaps{list-style:none; margin:14px 0 0; padding:0}
+aside.toc .vol{margin:16px 0 5px; font-size:11px; font-weight:600; letter-spacing:.16em;
+  color:var(--accent)}
+aside.toc .vol:first-child{margin-top:2px}
+aside.toc .ch>a{display:block; padding:6px 2px 6px 11px; margin-left:-11px; line-height:1.55;
+  font-size:12.5px;
+  border-left:2px solid transparent; color:var(--ink); text-decoration:none}
+aside.toc .ch>a:hover{color:var(--accent)}
+aside.toc .ch.on>a{color:var(--accent); border-left-color:var(--accent); font-weight:600;
+  background:rgba(138,109,59,.055)}
+aside.toc .subs{display:none; list-style:none; margin:0 0 8px; padding:0}
+aside.toc .ch.on .subs{display:block}
+aside.toc .subs a{display:block; padding:3px 0 3px 13px; font-size:11.5px; line-height:1.5;
+  color:var(--ink-faint); text-decoration:none}
+aside.toc .subs a:hover,aside.toc .subs a.on{color:var(--accent)}
+aside.toc .dots,aside.toc .pg{display:none}
+.toc-toggle{display:none; border:1px solid var(--rule); background:#fffdf8; color:var(--accent);
+  font-family:var(--sans); font-size:12px; letter-spacing:.08em; padding:6px 12px; border-radius:2px;
+  cursor:pointer}
+.side-foot{margin-top:22px; padding-top:16px; border-top:1px solid var(--rule);
+  font-size:11.5px; line-height:1.7; color:var(--ink-faint)}
+.side-foot a{display:block; margin-top:7px; color:var(--accent); text-decoration:none}
+.side-foot a:hover{text-decoration:underline}
+
+/* ===== 文字型封面（参考页做法：不摆封面图）===== */
+.cover .kicker{font-family:var(--mono); font-size:11.5px; letter-spacing:.34em;
+  color:var(--accent); margin-bottom:26px}
+.cover h1{font-size:clamp(36px,4.2vw,54px); line-height:1.15; font-weight:700;
+  letter-spacing:.02em; margin:0}
+.cover .sub{margin-top:20px; font-size:16.5px; color:var(--ink-soft); letter-spacing:.04em}
+.cover .meta{margin-top:13px; font-family:var(--sans); font-size:12px; letter-spacing:.13em;
+  color:var(--ink-faint)}
+.cover .rule{margin-top:34px; height:2px; background:var(--rule)}
+.cover-vols{list-style:none; margin:26px 0 0; padding:0; font-family:var(--sans);
+  font-size:14px; color:var(--ink-soft)}
+.cover-vols li{margin:7px 0}
+.cover-vols b{font-weight:600; color:var(--accent); margin-right:12px; letter-spacing:.08em}
+
+/* ===== 正文 ===== */
 article h1{font-size:28px; line-height:1.4; margin:64px 0 8px; padding-top:30px;
   border-top:1px solid var(--rule); font-weight:700}
 article h1:first-child{margin-top:0; border-top:none; padding-top:0}
@@ -85,7 +137,7 @@ table{border-collapse:collapse; width:100%; margin:24px 0; font-size:15px;
 th,td{border:1px solid var(--rule); padding:9px 12px; text-align:left; vertical-align:top}
 th{background:#f2ecdd; font-weight:600; color:#3a3227}
 tbody tr:nth-child(even){background:#fdfbf5}
-code{font-family:"SF Mono",Menlo,Consolas,monospace; font-size:.88em;
+code{font-family:var(--mono); font-size:.88em;
   background:var(--code-bg); padding:1px 5px; border-radius:3px}
 pre{background:#f4efe1; border:1px solid var(--rule); padding:16px 18px; overflow:auto;
   margin:20px 0; line-height:1.65}
@@ -94,50 +146,75 @@ hr{border:none; border-top:1px solid var(--rule); margin:40px 0}
 svg{display:block; max-width:100%; height:auto; margin:26px auto}
 figure{margin:26px 0}
 a{color:#7a5c2e}
-.section-note{font-family:"PingFang SC",sans-serif; font-size:13px; color:var(--ink-soft)}
+.section-note{font-family:var(--sans); font-size:13px; color:var(--ink-soft)}
 .vol-title{text-align:center; margin:96px 0 40px; padding:60px 0; border-top:1px solid var(--rule);
   border-bottom:1px solid var(--rule)}
-.vol-title .series{font-family:"PingFang SC",sans-serif; font-size:13px; letter-spacing:.3em; color:var(--accent)}
+.vol-title .series{font-family:var(--sans); font-size:13px; letter-spacing:.3em; color:var(--accent)}
 .vol-title h1{font-size:26px; margin:16px 0 0; border:none; padding:0}
-nav.toc .vol{margin:16px 0 6px; font-weight:700; color:var(--accent); font-size:14px; letter-spacing:.06em}
-nav.toc .vol:first-child{margin-top:0}
-.cover-vols{margin:26px 0 0; font-family:"PingFang SC",sans-serif; font-size:14px; color:var(--ink-soft)}
-.cover-vols li{margin:6px 0}
+.footer{margin-top:70px; padding-top:22px; border-top:1px solid var(--rule);
+  font-family:var(--sans); font-size:12.5px; line-height:2; color:var(--ink-faint)}
+.footer a{color:var(--accent); text-decoration:none}
+
 @media print{
   @page{size:A4; margin:20mm 16mm 22mm}
-  body{background:#fff; font-size:10.8pt; line-height:1.78}
-  .page{box-shadow:none; margin:0; padding:0; max-width:none; background:transparent}
-  .book-head{page-break-after:always; break-after:page; border-bottom:none; margin-bottom:0}
-  .book-head h1{font-size:30pt; margin-top:26mm}
-  .book-head .buildnote{display:none}      /* 印刷稿封面不出现构建说明 */
-  .vol-title{page-break-before:always; break-before:page; page-break-after:auto; margin:0; padding-top:70mm;
-    border:none}
-  .vol-title h1{page-break-before:auto; break-before:auto}   /* 扉页标题不再另起一页 */
-  nav.toc{page-break-after:always; break-after:page; background:none; border:none; padding:0; margin:0}
-  nav.toc .lv2{display:none}          /* 印刷版目录只到章，避免目录占三页 */
-  nav.toc .lv1{margin:7px 0; font-size:12pt; display:flex; align-items:baseline}
-  nav.toc.all .lv1{margin:3px 0; font-size:10.2pt}          /* 合订本总目录：66 条压到两页 */
-  nav.toc.all .vol{margin:11px 0 4px; font-size:10.8pt}
-  nav.toc .lv1 a{flex:0 0 auto}
-  nav.toc .dots{display:block; flex:1 1 auto; border-bottom:1px dotted #c4b795;
+  body{background:#fff; font-size:12pt; line-height:1.78}   /* 显式定死：曾因窄屏媒体查询意外生效而变成 16px/12pt，别再靠巧合 */
+  #bar{display:none}
+  .shell{display:block; box-shadow:none; max-width:none; background:transparent; min-height:0}
+  .cover,.article{padding:0; max-width:none}
+  article{padding:0}
+  /* 封面独占一页，目录紧随其后独占一页 —— 靠 DOM 顺序（cover → toc → article）自然成页 */
+  .cover{page-break-after:always; break-after:page}
+  .cover h1{font-size:30pt; margin-top:26mm}
+  .cover .rule{background:none; height:0}
+  aside.toc{position:static; height:auto; overflow:visible; border-right:0; background:none;
+    padding:0 0 6mm; page-break-after:always; break-after:page; font-size:10pt}
+  aside.toc .side-head{border-bottom:1px solid var(--rule); margin-bottom:5mm; padding-bottom:4mm}
+  aside.toc .backlink,aside.toc .side-foot{display:none}
+  /* 高亮章的 .subs 特异性更高，印刷必须显式压掉，否则目录里会漏出条目的下级小节 */
+  aside.toc .subs,aside.toc .ch.on .subs{display:none}
+  aside.toc .bk{font-size:15pt}
+  aside.toc .ch{display:flex; align-items:baseline; margin:7px 0}
+  aside.toc .ch>a{flex:0 0 auto; margin:0; padding:0; border:0; background:none;
+    font-size:12pt; font-weight:400; color:#2f2b26}
+  aside.toc .ch.on>a{font-weight:400; color:#2f2b26; background:none; border:0}
+  aside.toc .dots{display:block; flex:1 1 auto; border-bottom:1px dotted #c4b795;
     margin:0 8px; transform:translateY(-3px)}
-  nav.toc .pg{display:inline-block; flex:0 0 auto; color:#57503f; font-variant-numeric:tabular-nums}
+  aside.toc .pg{display:inline-block; flex:0 0 auto; color:#57503f;
+    font-variant-numeric:tabular-nums}
+  aside.toc.all .ch{margin:3px 0; font-size:10.2pt}
+  aside.toc.all .ch>a{font-size:10.2pt}
+  aside.toc .vol{margin:11px 0 4px; font-size:10.8pt}
+  .footer{display:none}
+  .vol-title{page-break-before:always; break-before:page; page-break-after:auto; margin:0;
+    padding-top:70mm; border:none}
+  .vol-title h1{page-break-before:auto; break-before:auto}
   article h1{page-break-before:always; break-before:page; break-after:avoid}
   article h1:first-child{page-break-before:auto; break-before:auto}
   h2,h3,h4{page-break-after:avoid; break-after:avoid}
   p,li{orphans:2; widows:2}
   table{font-size:9.2pt; page-break-inside:auto; break-inside:auto}
-  table.keep{page-break-inside:avoid; break-inside:avoid}   /* 10 行以内整表不拆页 */
-  thead{display:table-header-group}    /* 表格跨页时表头重出 */
-  tr{page-break-inside:avoid; break-inside:avoid}   /* 行不破 */
+  table.keep{page-break-inside:avoid; break-inside:avoid}
+  thead{display:table-header-group}
+  tr{page-break-inside:avoid; break-inside:avoid}
   svg,figure,blockquote,pre{page-break-inside:avoid; break-inside:avoid}
   svg{max-height:196mm}
   a{color:inherit; text-decoration:none}
 }
-@media (max-width:700px){
-  .page{padding:34px 20px 60px}
-  body{font-size:16px}
-  .book-head h1{font-size:26px}
+
+@media screen and (max-width:1040px){   /* 必须限定 screen：Chrome 打印时视口≈A4 宽 794px，否则会命中窄屏规则把目录关掉 */
+  .toc-toggle{display:inline-block}
+  .shell{grid-template-columns:1fr; grid-template-rows:auto}
+  .cover{grid-column:1; grid-row:1; padding:44px 22px 0}
+  aside.toc{grid-column:1; grid-row:2; position:static; height:auto; overflow:visible;
+    border-right:0; border-bottom:1px solid var(--rule); padding:18px 22px 20px}
+  aside.toc ol.chaps{display:none}          /* 窄屏折叠，按钮展开，避免目录把正文顶到很下面 */
+  aside.toc.open ol.chaps{display:block}
+  aside.toc .side-head{display:flex; align-items:center; justify-content:space-between; gap:14px;
+    border-bottom:none; padding-bottom:0}
+  aside.toc .side-head .backlink{margin-bottom:0}
+  aside.toc .bk,aside.toc .side-foot{display:none}   /* 窄屏封面已有书名，避免重复 */
+  article{grid-column:1; grid-row:3; padding:0 22px 64px}
+  .cover h1{font-size:32px}
 }
 """
 
@@ -347,6 +424,96 @@ def render_volume(vid):
     return articles, toc, files
 
 
+NAV_JS = """<script>
+(function(){
+  var bar=document.getElementById('bar'),
+      chs=[].slice.call(document.querySelectorAll('aside.toc .ch')),
+      subs=[].slice.call(document.querySelectorAll('aside.toc .subs a')),
+      links=chs.concat(subs);
+  function top(el){var y=0; while(el){y+=el.offsetTop; el=el.offsetParent;} return y;}
+  function run(){
+    var h=(window.scrollY||document.documentElement.scrollTop)+150, cur=null, cs=null;
+    chs.forEach(function(li){
+      var a=li.querySelector('a'), t=document.getElementById(a.getAttribute('href').slice(1));
+      if(t && top(t)<=h) cur=li;
+    });
+    subs.forEach(function(a){
+      var t=document.getElementById(a.getAttribute('href').slice(1));
+      if(t && top(t)<=h) cs=a;
+    });
+    if(!cur && chs.length) cur = chs[0];
+    chs.forEach(function(li){li.classList.toggle('on', li===cur);});
+    subs.forEach(function(a){a.classList.toggle('on', a===cs);});
+    var max=(document.documentElement.scrollHeight-window.innerHeight)||1;
+    bar.style.width=Math.max(0,Math.min(100,(window.scrollY||0)/max*100))+'%';
+  }
+  var tg=document.querySelector('.toc-toggle');
+  if(tg){ tg.addEventListener('click',function(e){
+    e.preventDefault();
+    var box=document.querySelector('aside.toc');
+    box.classList.toggle('open');
+    tg.textContent = box.classList.contains('open') ? '收起目录' : '目录';
+  });}
+  window.addEventListener('scroll',run,{passive:true});
+  window.addEventListener('resize',run);
+  run();
+})();
+</script>"""
+
+
+def vol_stats(vid):
+    """字数按 docs/07 口径（剔 svg 块与空白字符）。"""
+    d = os.path.join(MANUSCRIPT, vid)
+    words = chapters = 0
+    for f in sorted(os.listdir(d)):
+        if not f.endswith(".md"):
+            continue
+        t = open(os.path.join(d, f), encoding="utf-8").read()
+        words += len(re.sub(r"\s", "", re.sub(r"<svg[\s\S]*?</svg>", "", t)))
+        h = re.search(r"^#\s+(.+)$", t, re.M)
+        if h and re.match(r"第\s*\d+\s*章", h.group(1)):
+            chapters += 1
+    return chapters, words
+
+
+def build_sidebar(vid, toc, pagemap, title, series):
+    """左侧目录：章为一级（带页码，仅印刷可见），小节折叠在章下面。"""
+    skip = {"本章要点", "思考与练习"}
+    chapters, words = vol_stats(vid)
+    items = []
+    cur = None          # 当前章的 li 片段
+    subs = []
+    for level, text, anchor in toc:
+        if level > 2:
+            continue
+        plain = re.sub(r"<[^>]+>", "", text).strip()
+        if level == 2 and plain in skip:
+            continue
+        if level == 1:
+            if cur is not None:
+                items.append(cur % "".join(subs))
+            pg = ('<span class="dots"></span><span class="pg">%d</span>' % pagemap[anchor]
+                  if anchor in pagemap else "")
+            cur = ('<li class="ch"><a href="#%s">%s</a>%s<ol class="subs">%%s</ol></li>'
+                   % (anchor, text, pg))
+            subs = []
+        else:
+            subs.append('<li><a href="#%s">%s</a></li>' % (anchor, text))
+    if cur is not None:
+        items.append(cur % "".join(subs))
+
+    return """<aside class="toc">
+<div class="side-head">
+  <a class="backlink" href="index.html">← 全书目录</a>
+  <button class="toc-toggle" type="button">目录</button>
+  <div class="bk">%s<small>%s · %d 章 · %s 字</small></div>
+</div>
+<ol class="chaps">%s</ol>
+<div class="side-foot">屏幕阅读稿 · 目录随滚动高亮<a href="pdf/%s-%s.pdf">下载 A4 印刷稿</a></div>
+</aside>""" % (title.split("：")[0], series, chapters, format(words, ","),
+              "".join(items), vid, title.split("：")[0])
+
+
 def cover_plate(vid):
     """单册页顶部的封面图版；尚未出图时返回空串。"""
     img = os.path.join(OUTPUT, "covers", "%s.jpg" % vid)
@@ -364,59 +531,45 @@ def build_volume(vid):
     articles, toc, files = rendered
     title, series = VOLUMES.get(vid, (vid, vid))
     pagemap = load_pagemap(vid)
-    nav = ["<nav class=\"toc\"><h2>目录</h2><ol>"]
-    skip = {"本章要点", "思考与练习"}
-    for level, text, anchor in toc:
-        if level > 2:
-            continue
-        plain = re.sub(r"<[^>]+>", "", text).strip()
-        if level == 2 and plain in skip:
-            continue
-        cls = "lv2" if level == 2 else "lv1"
-        if level == 1 and anchor in pagemap:
-            nav.append('<li class="%s"><a href="#%s">%s</a><span class="dots"></span>'
-                       '<span class="pg">%d</span></li>' % (cls, anchor, text, pagemap[anchor]))
-        else:
-            nav.append('<li class="%s"><a href="#%s">%s</a></li>' % (cls, anchor, text))
-    nav.append("</ol></nav>")
 
+    short, sub = (title.split("：") + [""])[:2]
+    chapters, words = vol_stats(vid)
+    nav = build_sidebar(vid, toc, pagemap, title, series)
     page = """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>程序员的进阶书 · %(series)s %(title)s</title>
+<title>程序员的进阶书 · %(series)s %(short)s</title>
 <style>%(css)s</style>
-<style>
-/* 屏幕版封面图版：点击可看 1240×1754 单页原稿；印刷稿由 PDF 首矢量页承担，这里隐藏 */
-.backlink{display:inline-block;margin:0 0 22px;font-size:13px;letter-spacing:.12em;
-  color:#8a6d3b;text-decoration:none;border-bottom:1px solid transparent}
-.backlink:hover{border-bottom-color:#8a6d3b}
-.bookcover{margin:0 0 54px;display:flex;justify-content:center}
-.bookcover img{width:min(430px,70vw);display:block;border-radius:2px;
-  box-shadow:0 22px 54px rgba(20,32,46,.28),0 0 0 1px rgba(20,40,60,.10);transition:transform .25s,box-shadow .25s}
-.bookcover a:hover img{transform:translateY(-4px);box-shadow:0 30px 66px rgba(20,32,46,.34),0 0 0 1px rgba(30,120,150,.45)}
-@media print{.bookcover,.backlink{display:none}}
-</style>
 </head>
 <body>
-<div class="page">
-<a class="backlink" href="index.html">← 全书目录</a>
-%(cover)s<header class="book-head">
-  <div class="series">程序员的进阶书 · %(series)s</div>
-  <h1>%(title)s</h1>
-  <div class="sub buildnote">源码：manuscript/%(vid)s/ · 构建：tools/build.py · 本文件为自动生成的阅读稿</div>
+<div id="bar"></div>
+<div class="shell">
+<header class="cover">
+  <div class="kicker">%(series)s　/　VOL.%(no)s</div>
+  <h1>%(short)s</h1>
+  <div class="sub">%(sub)s</div>
+  <div class="meta">%(chapters)d 章 · %(words)s 字 · 程序员的进阶书 五册本</div>
+  <div class="rule"></div>
 </header>
 %(nav)s
 <article>
 %(body)s
+<div class="footer">
+  <p>源码：manuscript/%(vid)s/ · 构建：tools/build.py · 本文件为自动生成的阅读稿，请勿直接编辑。</p>
+  <p>A4 印刷稿：<a href="pdf/%(vid)s-%(short)s.pdf">%(vid)s-%(short)s.pdf</a>　·　<a href="index.html">回到全书目录</a></p>
+</div>
 </article>
 </div>
+%(js)s
 </body>
 </html>
 """ % {
-        "css": CSS, "series": series, "title": title, "vid": vid,
-        "nav": "\n".join(nav), "body": "\n".join(articles), "cover": cover_plate(vid),
+        "css": CSS, "series": series, "short": short, "sub": sub, "title": title, "vid": vid,
+        "no": "0%d" % (sorted(VOLUMES).index(vid) + 1),
+        "chapters": chapters, "words": format(words, ","),
+        "nav": nav, "body": "\n".join(articles), "js": NAV_JS,
     }
     os.makedirs(OUTPUT, exist_ok=True)
     out = os.path.join(OUTPUT, "%s-%s.html" % (vid, title.split("：")[0]))
@@ -429,8 +582,8 @@ def build_volume(vid):
 def build_combined():
     """五册合订本：连续页码的总目录 + 各册扉页 + 全部正文。"""
     pagemap = load_pagemap("all")
-    nav = ['<nav class="toc all"><h2>总目录</h2><ol>']
-    parts, toc_count = [], 0
+    chapters = words = 0
+    items, parts = [], []
     for vid in sorted(VOLUMES):
         rendered = render_volume(vid)
         if not rendered:
@@ -440,20 +593,30 @@ def build_combined():
         parts.append('<section class="vol-title"><div class="series">%s</div><h1>%s</h1></section>'
                      % (series, title))
         parts.extend(articles)
-        nav.append('<li class="vol">%s　%s</li>' % (series, title))
+        c, w = vol_stats(vid)
+        chapters += c
+        words += w
+        items.append('<li class="vol">%s　%s</li>' % (series, title.split("：")[0]))
         for level, text, anchor in toc:
             if level != 1:
                 continue
             key = "%s#%s" % (vid, anchor)
-            if key in pagemap:
-                nav.append('<li class="lv1"><a href="#%s">%s</a><span class="dots"></span>'
-                           '<span class="pg">%d</span></li>' % (anchor, text, pagemap[key]))
-            else:
-                nav.append('<li class="lv1"><a href="#%s">%s</a></li>' % (anchor, text))
-            toc_count += 1
-    nav.append("</ol></nav>")
+            pg = ('<span class="dots"></span><span class="pg">%d</span>' % pagemap[key]
+                  if key in pagemap else "")
+            items.append('<li class="ch"><a href="#%s">%s</a>%s</li>' % (anchor, text, pg))
 
-    cover_vols = "".join("<li>%s　%s</li>" % (VOLUMES[v][1], VOLUMES[v][0]) for v in sorted(VOLUMES))
+    cover_vols = "".join('<li><b>%s</b>%s</li>' % (VOLUMES[v][1], VOLUMES[v][0])
+                         for v in sorted(VOLUMES))
+    nav = """<aside class="toc all">
+<div class="side-head">
+  <a class="backlink" href="index.html">← 全书目录</a>
+  <button class="toc-toggle" type="button">目录</button>
+  <div class="bk">程序员的进阶书<small>全五册 · %d 章 · %s 字</small></div>
+</div>
+<ol class="chaps">%s</ol>
+<div class="side-foot">合订本 · 连续页码<a href="pdf/全书合订本.pdf">下载 A4 印刷稿</a></div>
+</aside>""" % (chapters, format(words, ","), "".join(items))
+
     page = """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -461,36 +624,37 @@ def build_combined():
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>程序员的进阶书 · 全五册合订本</title>
 <style>%(css)s</style>
-<style>
-/* 屏幕版封面图版：点击可看 1240×1754 单页原稿；印刷稿由 PDF 首矢量页承担，这里隐藏 */
-.bookcover{margin:0 0 54px;display:flex;justify-content:center}
-.bookcover img{width:min(430px,70vw);display:block;border-radius:2px;
-  box-shadow:0 22px 54px rgba(20,32,46,.28),0 0 0 1px rgba(20,40,60,.10);transition:transform .25s,box-shadow .25s}
-.bookcover a:hover img{transform:translateY(-4px);box-shadow:0 30px 66px rgba(20,32,46,.34),0 0 0 1px rgba(30,120,150,.45)}
-@media print{.bookcover{display:none}}
-</style>
 </head>
 <body>
-<div class="page">
-<header class="book-head">
-  <div class="series">程序员的进阶书</div>
+<div id="bar"></div>
+<div class="shell">
+<header class="cover">
+  <div class="kicker">全五册　/　COMPLETE EDITION</div>
   <h1>程序员的进阶书</h1>
   <div class="sub">五册合订本 · 认知 → 工程 → 组织 → 决策 → 成长</div>
+  <div class="meta">%(chapters)d 章 · %(words)s 字 · 连续页码</div>
+  <div class="rule"></div>
   <ol class="cover-vols">%(vols)s</ol>
 </header>
 %(nav)s
 <article>
 %(body)s
+<div class="footer">
+  <p>全五册合订本 · 构建：tools/build.py · 本文件为自动生成的阅读稿，请勿直接编辑。</p>
+  <p>A4 印刷稿：<a href="pdf/全书合订本.pdf">全书合订本.pdf</a>　·　<a href="index.html">回到全书目录</a></p>
+</div>
 </article>
 </div>
+%(js)s
 </body>
 </html>
-""" % {"css": CSS, "vols": cover_vols, "nav": "\n".join(nav), "body": "\n".join(parts)}
+""" % {"css": CSS, "vols": cover_vols, "nav": nav, "body": "\n".join(parts),
+       "chapters": chapters, "words": format(words, ","), "js": NAV_JS}
     os.makedirs(OUTPUT, exist_ok=True)
     out = os.path.join(OUTPUT, "全书合订本.html")
     with open(out, "w", encoding="utf-8") as fh:
         fh.write(page)
-    print("已生成 %s（5 册，%d 个章级条目）" % (os.path.relpath(out, ROOT), toc_count))
+    print("已生成 %s（5 册，%d 个章级条目）" % (os.path.relpath(out, ROOT), chapters))
     return out
 
 
