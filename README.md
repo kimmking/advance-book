@@ -4,6 +4,8 @@
 
 Markdown 是唯一内容源，HTML 由脚本生成，PDF 由 HTML 打印导出。
 
+**全书入口**：[全书 HTML（屏幕版，五册合一）](output/全书合订本.html) · [全书 PDF（A4，487 页，连续页码）](output/pdf/全书合订本.pdf)
+
 ## 当前状态
 
 | 册 | 书名 | 章数 | 状态 | 字数 | 稿件 |
@@ -20,11 +22,11 @@ Markdown 是唯一内容源，HTML 由脚本生成，PDF 由 HTML 打印导出�
 
 | 格式 | 位置 | 说明 |
 |---|---|---|
-| 单册 PDF | `output/pdf/v1-行业定位.pdf` … `v5-其他讨论.pdf` | A4，96 / 103 / 119 / 91 / 80 页；封面 + 章级目录（带页码）+ 正文；页眉册名、页脚居中页码 |
-| 合订本 PDF | `output/pdf/全书合订本.pdf` | 487 页，连续页码；总目录两页 + 五张册扉页 |
-| 单册 HTML | `output/v1-行业定位.html` … | 屏幕阅读版，目录保留到小节；浏览器 `Cmd+P` 亦可打印 |
-| 合订本 HTML | `output/全书合订本.html` | 屏幕阅读版合订本 |
-| 索引 | `output/index.html` | 五册入口 |
+| 单册 PDF | [一](output/pdf/v1-行业定位.pdf) · [二](output/pdf/v2-工程难题.pdf) · [三](output/pdf/v3-团队困境.pdf) · [四](output/pdf/v4-设计悖论.pdf) · [五](output/pdf/v5-其他讨论.pdf) | A4，96 / 103 / 119 / 91 / 80 页；封面 + 章级目录（带页码）+ 正文；页眉册名、页脚居中页码 |
+| **合订本 PDF** | [output/pdf/全书合订本.pdf](output/pdf/全书合订本.pdf) | 487 页，连续页码；总目录两页 + 五张册扉页 |
+| 单册 HTML | [一](output/v1-行业定位.html) · [二](output/v2-工程难题.html) · [三](output/v3-团队困境.html) · [四](output/v4-设计悖论.html) · [五](output/v5-其他讨论.html) | 屏幕阅读版，目录保留到小节；浏览器 `Cmd+P` 亦可打印 |
+| **合订本 HTML** | [output/全书合订本.html](output/全书合订本.html) | 屏幕阅读版合订本 |
+| 索引 | [output/index.html](output/index.html) | 五册入口 + 印刷稿入口 |
 
 ## 目录
 
