@@ -83,6 +83,7 @@ nav.toc .vol:first-child{margin-top:0}
   .page{box-shadow:none; margin:0; padding:0; max-width:none; background:transparent}
   .book-head{page-break-after:always; break-after:page; border-bottom:none; margin-bottom:0}
   .book-head h1{font-size:30pt; margin-top:26mm}
+  .book-head .buildnote{display:none}      /* 印刷稿封面不出现构建说明 */
   .vol-title{page-break-before:always; break-before:page; page-break-after:auto; margin:0; padding-top:70mm;
     border:none}
   .vol-title h1{page-break-before:auto; break-before:auto}   /* 扉页标题不再另起一页 */
@@ -119,7 +120,7 @@ nav.toc .vol:first-child{margin-top:0}
 <header class="book-head">
   <div class="series">程序员的进阶书 · 第四册</div>
   <h1>设计悖论：架构决策与系统演进</h1>
-  <div class="sub">源码：manuscript/v4/ · 构建：tools/build.py · 本文件为自动生成的阅读稿</div>
+  <div class="sub buildnote">源码：manuscript/v4/ · 构建：tools/build.py · 本文件为自动生成的阅读稿</div>
 </header>
 <nav class="toc"><h2>目录</h2><ol>
 <li class="lv1"><a href="#导言-设计不是图纸-是决策的痕迹">导言　设计不是图纸，是决策的痕迹</a><span class="dots"></span><span class="pg">3</span></li>
