@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>kimmking · 秦金卫</title>
-<meta name="description" content="秦金卫（kimmking）的个人主页：个人介绍、AI Agent 系列、程序员的进阶书、kkbooks 通识绘本，以及 GitHub 与知乎链接。">
+<title>kimmking</title>
+<meta name="description" content="kimmking 的个人主页：个人介绍、AI Agent 系列、程序员的进阶书、kkbooks 通识绘本、出版著作，以及 GitHub、知乎与邮箱联系方式。">
 <meta name="author" content="kimmking">
 <style>
   :root{
@@ -28,8 +28,8 @@
     --line:rgba(30,80,150,.16); --line-h:rgba(8,145,178,.52);
     --grid:rgba(40,90,160,.07);
     --cyan:#0891b2; --blue:#2563eb; --purple:#7c3aed; --gold:#b07a17;
-    --ink-grad:linear-gradient(100deg,#0d1b30 0%,#0e7490 52%,#2563eb 100%);
-    --brand-grad:linear-gradient(120deg,#0891b2,#2563eb 52%,#7c3aed);
+    --ink-grad:linear-gradient(100deg,#0d1b30,#0e7490 55%,#2563eb);
+    --brand-grad:linear-gradient(120deg,#0891b2,#2563eb 55%,#7c3aed);
     --shadow:0 14px 38px rgba(30,60,110,.10);
     --shadow-h:0 20px 50px rgba(30,60,110,.16),0 0 0 1px rgba(8,145,178,.22),0 0 30px rgba(37,99,235,.10);
   }
@@ -38,9 +38,10 @@
   body{
     background:var(--bg);color:var(--ink);font-family:var(--sans);
     -webkit-font-smoothing:antialiased;line-height:1.75;min-height:100vh;
-    position:relative;overflow-x:hidden;transition:background .3s,color .3s;
+    position:relative;overflow-x:hidden;
   }
-  .bg-glow{position:fixed;inset:0;z-index:-3;pointer-events:none;
+  .bg-glow{
+    position:fixed;inset:0;z-index:-3;pointer-events:none;
     background:
       radial-gradient(720px 480px at 78% -8%,rgba(62,224,240,.12),transparent 62%),
       radial-gradient(680px 520px at 8% 22%,rgba(91,157,255,.10),transparent 60%),
@@ -78,10 +79,11 @@
   .terminal{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--cyan);margin-bottom:20px}
   .terminal .p{margin-right:10px;opacity:.85}
   .terminal .path{color:var(--mute);margin-left:12px}
-  h1{display:inline-block;font-size:clamp(48px,9vw,88px);line-height:1.06;font-weight:800;letter-spacing:-.01em;
+  h1{display:inline-block;font-family:var(--mono);font-size:clamp(46px,8.4vw,82px);line-height:1.06;
+    font-weight:700;letter-spacing:.01em;
     background:var(--ink-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  h1 .en{display:block;font-family:var(--mono);font-size:clamp(16px,2.8vw,24px);font-weight:500;
-    letter-spacing:.22em;color:var(--mute);-webkit-text-fill-color:var(--mute);margin-top:16px}
+  h1 .en{display:block;font-family:var(--mono);font-size:clamp(13px,2.2vw,19px);font-weight:500;
+    letter-spacing:.14em;color:var(--mute);-webkit-text-fill-color:var(--mute);margin-top:18px}
   .caret{display:inline-block;width:10px;height:1em;background:var(--cyan);vertical-align:-.14em;
     margin-left:6px;animation:blink 1.1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
@@ -130,6 +132,8 @@
   .c-ai .ic svg{color:var(--cyan)}
   .c-book .ic svg{color:var(--gold)}
   .c-kk .ic svg{color:var(--purple)}
+  .c-pub .ic svg{color:var(--gold)}
+  .c-perf .ic svg{color:var(--blue)}
   .card h3{font-size:19px;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .card h3 small{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--mute);font-weight:500;
     border:1px solid var(--line);border-radius:5px;padding:2px 7px}
@@ -142,7 +146,7 @@
   .card:hover .go{color:var(--cyan);transform:translateX(4px)}
 
   /* social */
-  .social{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .social{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
   .sc{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line);
     border-radius:14px;padding:20px 24px;text-decoration:none;color:inherit;backdrop-filter:blur(10px);
     box-shadow:var(--shadow);transition:.22s}
@@ -186,8 +190,8 @@
   </nav>
 
   <header class="hero">
-    <div class="terminal"><span class="p">❯</span> whoami <span class="path">// profile · shenzhen</span></div>
-    <h1>秦金卫<span class="en">kimmking<span class="caret"></span></span></h1>
+    <div class="terminal"><span class="p">❯</span> whoami <span class="path">// profile · beijing/singapore</span></div>
+    <h1>kimmking<span class="caret"></span><span class="en">// architecture · open source · author</span></h1>
     <div class="roles">
       <span><b>Apache</b> Dubbo / ShardingSphere PMC</span>
       <span>前阿里架构师 · 技术总监</span>
@@ -208,7 +212,7 @@
 
   <section class="about">
     <div class="sec-head"><span class="num">01 /</span><h2>关于我</h2><em>ABOUT</em><span class="rule"></span></div>
-    <p>关注互联网、电商、金融、支付、区块链等领域，熟悉<b>海量并发低延迟交易系统</b>的设计与实现；十余年研发管理与架构经验，擅长 <b>SOA / 微服务</b> 等分布式系统架构，活跃于 Dubbo / Fastjson / ActiveMQ 等开源社区。《微服务架构实战》《JVM 核心技术 32 讲》合著作者。</p>
+    <p>关注互联网、电商、金融、支付、区块链等领域，熟悉<b>海量并发低延迟交易系统</b>的设计与实现；十余年研发管理与架构经验，擅长 <b>SOA / 微服务</b> 等分布式系统架构，活跃于 Dubbo / Fastjson / ActiveMQ 等开源社区。《微服务架构实战》《JVM 核心技术 32 讲》《性能之道》合著作者。</p>
     <a class="more" href="/blog/about/">阅读完整介绍 <span>→</span></a>
   </section>
 
@@ -256,6 +260,34 @@
         </div>
         <span class="go">→</span>
       </a>
+
+      <a class="card c-pub" href="https://msainaction.github.io/" target="_blank" rel="noopener">
+        <div class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 1 6.5 18H19v3H6.5A1.5 1.5 0 0 1 5 19.5z"/><path d="M9 7.5h6"/>
+          </svg>
+        </div>
+        <div>
+          <h3>微服务架构实战 <small>出版物</small></h3>
+          <p class="lead">《基于 Dubbo、Spring Cloud 和 Service Mesh》——与程超等合著，讲透微服务从拆分到治理的完整落地路径。</p>
+          <p class="detail"><span class="tag">内容 · 特点</span>覆盖服务注册发现、RPC 与负载均衡、熔断限流、配置中心、API 网关、分布式事务与 Service Mesh 实践；以「一线案例 + 工程落地」为特点，把技术选型与治理经验落到真实系统，适合架构师与核心研发参考。</p>
+        </div>
+        <span class="go">↗</span>
+      </a>
+
+      <a class="card c-perf" href="https://www.cmpbook.com/products/detail?id=332652" target="_blank" rel="noopener">
+        <div class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/><path d="m6 8 4-3 4 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h3>性能之道 <small>出版物</small></h3>
+          <p class="lead">《分布式系统全栈性能优化》——与于君泽、曹洪伟等五位一线专家合著，机械工业出版社出版。</p>
+          <p class="detail"><span class="tag">内容 · 特点</span>全书 17 章分认知、实践、案例、扩展四篇：先立方法论与评测体系，再剖析网络、通信、客户端、单服务与数据库，配缓存、消息队列及小度音箱、网上商城、营销红包、交易系统四大案例；以「点线面体四维 + 真实案例」为特点，知其然也知其所以然。</p>
+        </div>
+        <span class="go">↗</span>
+      </a>
     </div>
   </section>
 
@@ -270,6 +302,11 @@
       <a class="sc" href="https://www.zhihu.com/people/kimmking" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 4h3.2l-1.5 3.4c.9.4 1.5 1.2 1.5 2.3 0 1.5-1.1 2.5-2.6 2.5-.5 0-1-.1-1.4-.4l.6-1.3c.25.1.5.15.72.15.55 0 .92-.32.92-.85 0-.5-.3-.82-.85-.82h-1.5L17.5 4zM13.6 5.2c1.6 1.5 2.7 3.3 3.2 5.3h1.7v1.5h-1.9c-.3 2.4-1.4 4.6-3.4 6.5l-1-1.2c1.6-1.5 2.6-3.3 2.9-5.3H8.4V10h7.7c-.4-1.5-1.2-2.9-2.4-4.1l-1-1.2 1.9-.5zM9.6 3.3l1.9.6-1.3 3.5-1.85-.62L9.6 3.3zM4 8.6h7.3v1.5H9.1v8.4H7.4v-8.4H4V8.6zm1.9-4.9h5.9v1.5H5.9V3.7zm-.1 13.2h6.6c-.4 1.1-1.2 2-2.3 2.7l-1.4-1c.75-.5 1.25-1.1 1.55-1.85H5.8v-1.5z"/></svg>
         <div><div class="t">知乎</div><div class="d">zhihu.com/people/kimmking</div></div>
+        <span class="go">↗</span>
+      </a>
+      <a class="sc" href="mailto:kimmking@apache.org">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <div><div class="t">Email</div><div class="d">kimmking@apache.org</div></div>
         <span class="go">↗</span>
       </a>
     </div>
