@@ -4,18 +4,34 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>程序员的进阶书 · 第二册 工程难题</title>
+<meta name="author" content="kimmking">
 <style>
 :root{
   --paper:#fbf8f1; --side:#f7f2e5; --ink:#2f2b26; --ink-soft:#57503f; --ink-faint:#8b8069;
   --rule:#ddd4bd; --accent:#8a6d3b; --code-bg:#f2ecdd;
+  --page-bg:#e9e2d2; --surface:#f2ecdd; --stripe:#fdfbf5; --quote-bg:#f7f2e4; --pre-bg:#f4efe1;
+  --h2:#3a3227; --h3:#4a3f2e; --strong:#241f19; --link:#7a5c2e; --em-line:#cfc2a3;
+  --accent-soft:rgba(138,109,59,.055);
+  --shell-shadow:0 1px 28px rgba(80,66,40,.15);
   --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
   --sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
   --mono:"SF Mono",Menlo,Consolas,monospace;
 }
+/* 深色：纸色转墨，强调色提亮。图版自带浅底（内联 SVG 里有 #fbf8f1 底矩形），
+   深色下保持浅色卡片 + 一道细描边，不跟着反色 —— 图是手绘的，反色会毁掉可读性 */
+html[data-theme="dark"]{
+  --paper:#15161a; --side:#1a1c21; --ink:#e7e3d9; --ink-soft:#b4aea1; --ink-faint:#8b8578;
+  --rule:#33363d; --accent:#c9a05a; --code-bg:#23252b;
+  --page-bg:#0d0e11; --surface:#20222a; --stripe:#191b20; --quote-bg:#1d1f25; --pre-bg:#1c1e24;
+  --h2:#ded9cd; --h3:#cdc7ba; --strong:#f4f1e9; --link:#d3ab68; --em-line:#5d5647;
+  --accent-soft:rgba(201,160,90,.10);
+  --shell-shadow:0 1px 34px rgba(0,0,0,.55);
+}
+html[data-theme="dark"] svg{box-shadow:0 0 0 1px rgba(255,255,255,.07); border-radius:3px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
-  margin:0; background:#e9e2d2; color:var(--ink);
+  margin:0; background:var(--page-bg); color:var(--ink);
   font-family:var(--serif); font-size:17px; line-height:1.9;
 }
 #bar{position:fixed; left:0; top:0; height:3px; width:0; background:var(--accent); z-index:60;
@@ -25,22 +41,30 @@ body{
 .shell{
   display:grid; grid-template-columns:296px minmax(0,1fr);
   max-width:1440px; margin:0 auto; background:var(--paper);
-  box-shadow:0 1px 28px rgba(80,66,40,.15); min-height:100vh;
+  box-shadow:var(--shell-shadow); min-height:100vh;
 }
 .cover{grid-column:2; grid-row:1; width:100%; max-width:810px; margin:0 auto;
-  padding:82px 64px 0}
+  padding:82px 64px 38px; border-bottom:1px solid var(--rule)}
 aside.toc{grid-column:1; grid-row:1 / span 2; align-self:start;
   position:sticky; top:0; height:100vh; overflow-y:auto; padding:30px 16px 46px 22px;
   border-right:1px solid var(--rule); background:var(--side);
   font-family:var(--sans); font-size:13px; line-height:1.62; z-index:20}
 aside.toc::-webkit-scrollbar{width:6px}
-aside.toc::-webkit-scrollbar-thumb{background:#d9cfb7; border-radius:3px}
+aside.toc::-webkit-scrollbar-thumb{background:var(--rule); border-radius:3px}
 article{grid-column:2; grid-row:2; width:100%; max-width:810px; margin:0 auto;
   padding:0 64px 96px; min-width:0}
 
 /* 侧头 */
 .side-head{padding-bottom:16px; border-bottom:1px solid var(--rule)}
-.backlink{display:inline-block; margin-bottom:14px; font-size:11.5px; letter-spacing:.1em;
+.side-top{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px}
+.side-tools{display:flex; align-items:center; gap:8px}
+.theme-toggle{width:26px; height:26px; line-height:1; padding:0; cursor:pointer;
+  border:1px solid var(--rule); border-radius:50%; background:var(--stripe);
+  color:var(--accent); font-size:13px; display:inline-flex; align-items:center;
+  justify-content:center; transition:.18s}
+.theme-toggle:hover{border-color:var(--accent); background:var(--accent-soft)}
+@media print{.theme-toggle{display:none}}
+.backlink{display:inline-block; font-size:11.5px; letter-spacing:.1em;
   color:var(--ink-faint); text-decoration:none}
 .backlink:hover{color:var(--accent)}
 aside.toc .bk{font-family:var(--serif); font-size:16.5px; font-weight:700; line-height:1.45;
@@ -58,14 +82,14 @@ aside.toc .ch>a{display:block; padding:6px 2px 6px 11px; margin-left:-11px; line
   border-left:2px solid transparent; color:var(--ink); text-decoration:none}
 aside.toc .ch>a:hover{color:var(--accent)}
 aside.toc .ch.on>a{color:var(--accent); border-left-color:var(--accent); font-weight:600;
-  background:rgba(138,109,59,.055)}
+  background:var(--accent-soft)}
 aside.toc .subs{display:none; list-style:none; margin:0 0 8px; padding:0}
 aside.toc .ch.on .subs{display:block}
 aside.toc .subs a{display:block; padding:3px 0 3px 13px; font-size:11.5px; line-height:1.5;
   color:var(--ink-faint); text-decoration:none}
 aside.toc .subs a:hover,aside.toc .subs a.on{color:var(--accent)}
 aside.toc .dots,aside.toc .pg{display:none}
-.toc-toggle{display:none; border:1px solid var(--rule); background:#fffdf8; color:var(--accent);
+.toc-toggle{display:none; border:1px solid var(--rule); background:var(--stripe); color:var(--accent);
   font-family:var(--sans); font-size:12px; letter-spacing:.08em; padding:6px 12px; border-radius:2px;
   cursor:pointer}
 .side-foot{margin-top:22px; padding-top:16px; border-top:1px solid var(--rule);
@@ -81,7 +105,9 @@ aside.toc .dots,aside.toc .pg{display:none}
 .cover .sub{margin-top:20px; font-size:16.5px; color:var(--ink-soft); letter-spacing:.04em}
 .cover .meta{margin-top:13px; font-family:var(--sans); font-size:12px; letter-spacing:.13em;
   color:var(--ink-faint)}
-.cover .rule{margin-top:34px; height:2px; background:var(--rule)}
+.cover .rule{margin-top:30px; width:64px; height:2px; background:var(--accent); opacity:.55}
+.cover .byline{margin-top:22px; font-family:var(--sans); font-size:12.5px;
+  letter-spacing:.22em; color:var(--ink-soft)}
 .cover-vols{list-style:none; margin:26px 0 0; padding:0; font-family:var(--sans);
   font-size:14px; color:var(--ink-soft)}
 .cover-vols li{margin:7px 0}
@@ -91,16 +117,16 @@ aside.toc .dots,aside.toc .pg{display:none}
 article h1{font-size:28px; line-height:1.4; margin:64px 0 8px; padding-top:30px;
   border-top:1px solid var(--rule); font-weight:700}
 article h1:first-child{margin-top:0; border-top:none; padding-top:0}
-article h2{font-size:21px; line-height:1.5; margin:44px 0 12px; font-weight:700; color:#3a3227}
-article h3{font-size:17.5px; margin:30px 0 10px; font-weight:700; color:#4a3f2e}
+article h2{font-size:21px; line-height:1.5; margin:44px 0 12px; font-weight:700; color:var(--h2)}
+article h3{font-size:17.5px; margin:30px 0 10px; font-weight:700; color:var(--h3)}
 article h2::before{content:""; display:inline-block; width:6px; height:6px; background:var(--accent);
   vertical-align:middle; margin-right:10px; transform:translateY(-2px)}
 p{margin:0 0 18px; text-align:justify}
-strong{font-weight:700; color:#241f19}
-em{font-style:normal; border-bottom:1px solid #cfc2a3}
+strong{font-weight:700; color:var(--strong)}
+em{font-style:normal; border-bottom:1px solid var(--em-line)}
 blockquote{
   margin:22px 0; padding:14px 22px; border-left:3px solid var(--accent);
-  background:#f7f2e4; color:var(--ink-soft); font-size:16px;
+  background:var(--quote-bg); color:var(--ink-soft); font-size:16px;
 }
 blockquote p:last-child{margin-bottom:0}
 ul,ol{margin:0 0 18px; padding-left:26px}
@@ -109,17 +135,17 @@ li>p{margin:0}
 table{border-collapse:collapse; width:100%; margin:24px 0; font-size:15px;
   font-family:"PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.7}
 th,td{border:1px solid var(--rule); padding:9px 12px; text-align:left; vertical-align:top}
-th{background:#f2ecdd; font-weight:600; color:#3a3227}
-tbody tr:nth-child(even){background:#fdfbf5}
+th{background:var(--surface); font-weight:600; color:var(--h2)}
+tbody tr:nth-child(even){background:var(--stripe)}
 code{font-family:var(--mono); font-size:.88em;
   background:var(--code-bg); padding:1px 5px; border-radius:3px}
-pre{background:#f4efe1; border:1px solid var(--rule); padding:16px 18px; overflow:auto;
+pre{background:var(--pre-bg); border:1px solid var(--rule); padding:16px 18px; overflow:auto;
   margin:20px 0; line-height:1.65}
 pre code{background:none; padding:0; font-size:13px}
 hr{border:none; border-top:1px solid var(--rule); margin:40px 0}
 svg{display:block; max-width:100%; height:auto; margin:26px auto}
 figure{margin:26px 0}
-a{color:#7a5c2e}
+a{color:var(--link)}
 .section-note{font-family:var(--sans); font-size:13px; color:var(--ink-soft)}
 .vol-title{text-align:center; margin:96px 0 40px; padding:60px 0; border-top:1px solid var(--rule);
   border-bottom:1px solid var(--rule)}
@@ -136,10 +162,9 @@ a{color:#7a5c2e}
   .shell{display:block; box-shadow:none; max-width:none; background:transparent; min-height:0}
   .cover,.article{padding:0; max-width:none}
   article{padding:0}
-  /* 封面独占一页，目录紧随其后独占一页 —— 靠 DOM 顺序（cover → toc → article）自然成页 */
-  .cover{page-break-after:always; break-after:page}
-  .cover h1{font-size:30pt; margin-top:26mm}
-  .cover .rule{background:none; height:0}
+  /* 封面页由 output/covers/text-*.html 单独打印后合并为第 1 页（不带页眉页脚），
+     所以正文里的网页封面在印刷时必须隐藏，否则会多出一页重复封面 */
+  .cover{display:none; border:none}
   aside.toc{position:static; height:auto; overflow:visible; border-right:0; background:none;
     padding:0 0 6mm; page-break-after:always; break-after:page; font-size:10pt}
   aside.toc .side-head{border-bottom:1px solid var(--rule); margin-bottom:5mm; padding-bottom:4mm}
@@ -183,14 +208,21 @@ a{color:#7a5c2e}
     border-right:0; border-bottom:1px solid var(--rule); padding:18px 22px 20px}
   aside.toc ol.chaps{display:none}          /* 窄屏折叠，按钮展开，避免目录把正文顶到很下面 */
   aside.toc.open ol.chaps{display:block}
-  aside.toc .side-head{display:flex; align-items:center; justify-content:space-between; gap:14px;
-    border-bottom:none; padding-bottom:0}
-  aside.toc .side-head .backlink{margin-bottom:0}
+  aside.toc .side-head{border-bottom:none; padding-bottom:0}
+  aside.toc .side-top{margin-bottom:0}
   aside.toc .bk,aside.toc .side-foot{display:none}   /* 窄屏封面已有书名，避免重复 */
   article{grid-column:1; grid-row:3; padding:0 22px 64px}
   .cover h1{font-size:32px}
 }
 </style>
+<script>
+/* 主题：本地记忆 > 系统偏好；必须在 <body> 渲染前跑，避免闪一下浅色 */
+(function(){try{
+  var t=localStorage.getItem('ab-theme');
+  if(!t) t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+  if(t==='dark') document.documentElement.setAttribute('data-theme','dark');
+}catch(e){}})();
+</script>
 </head>
 <body>
 <div id="bar"></div>
@@ -201,14 +233,20 @@ a{color:#7a5c2e}
   <div class="sub">软件为什么难做，怎样才算做好</div>
   <div class="meta">12 章 · 60,078 字 · 程序员的进阶书 五册本</div>
   <div class="rule"></div>
+  <div class="byline">kimmking　著</div>
 </header>
 <aside class="toc">
 <div class="side-head">
-  <a class="backlink" href="index.html">← 全书目录</a>
-  <button class="toc-toggle" type="button">目录</button>
-  <div class="bk">工程难题<small>第二册 · 12 章 · 60,078 字</small></div>
+  <div class="side-top">
+    <a class="backlink" href="index.html">← 全书目录</a>
+    <span class="side-tools">
+      <button class="toc-toggle" type="button">目录</button>
+      <button class="theme-toggle" type="button" aria-label="切换深色 / 浅色">◐</button>
+    </span>
+  </div>
+  <div class="bk">工程难题<small>第二册 · 12 章 · 60,078 字 · kimmking 著</small></div>
 </div>
-<ol class="chaps"><li class="ch"><a href="#导言-做不出来-位置再好也没用">导言　做不出来，位置再好也没用</a><span class="dots"></span><span class="pg">3</span><ol class="subs"><li><a href="#一个真实的比例">一个真实的比例</a></li><li><a href="#答案分两半">答案分两半</a></li><li><a href="#十二个问题-一条线">十二个问题，一条线</a></li><li><a href="#怎么读这本书">怎么读这本书</a></li><li><a href="#三个阅读误区">三个阅读误区</a></li></ol></li><li class="ch"><a href="#第-1-章-工期的幻觉-为什么软件不能像盖楼一样估">第 1 章　工期的幻觉：为什么软件不能像盖楼一样估</a><span class="dots"></span><span class="pg">7</span><ol class="subs"><li><a href="#1-1-一个-500-万的项目">1.1 一个 500 万的项目</a></li><li><a href="#1-2-建筑为什么能估">1.2 建筑为什么能估</a></li><li><a href="#1-3-软件为什么三条都不成立">1.3 软件为什么三条都不成立</a></li><li><a href="#1-4-类比失效的三种后果">1.4 类比失效的三种后果</a></li><li><a href="#1-5-变更成本-两条方向相反的曲线">1.5 变更成本：两条方向相反的曲线</a></li><li><a href="#1-6-那我们能估什么">1.6 那我们能估什么</a></li><li><a href="#1-7-估算为什么总被政治化">1.7 估算为什么总被政治化</a></li></ol></li><li class="ch"><a href="#第-2-章-标准的缺失-同一个词-各有各的理解">第 2 章　标准的缺失：同一个词，各有各的理解</a><span class="dots"></span><span class="pg">14</span><ol class="subs"><li><a href="#2-1-设计完了-的两种意思">2.1 "设计完了"的两种意思</a></li><li><a href="#2-2-一个词-五种理解">2.2 一个词，五种理解</a></li><li><a href="#2-3-为什么没有标准">2.3 为什么没有标准</a></li><li><a href="#2-4-三次标准化尝试-三种结局">2.4 三次标准化尝试，三种结局</a></li><li><a href="#2-5-组织内能做的-最小标准">2.5 组织内能做的：最小标准</a></li><li><a href="#2-6-标准的边界-管协作-不管创造">2.6 标准的边界：管协作，不管创造</a></li><li><a href="#2-7-术语分裂的两个现场">2.7 术语分裂的两个现场</a></li><li><a href="#2-8-一页术语卡怎么写">2.8 一页术语卡怎么写</a></li></ol></li><li class="ch"><a href="#第-3-章-产出的差异-同样的时间-产出差一个数量级">第 3 章　产出的差异：同样的时间，产出差一个数量级</a><span class="dots"></span><span class="pg">21</span><ol class="subs"><li><a href="#3-1-10-倍工程师是统计事实">3.1 10 倍工程师是统计事实</a></li><li><a href="#3-2-一个银行项目的账">3.2 一个银行项目的账</a></li><li><a href="#3-3-加人为什么更慢">3.3 加人为什么更慢</a></li><li><a href="#3-4-人才缺口是结构性的">3.4 人才缺口是结构性的</a></li><li><a href="#3-5-没有学徒制">3.5 没有学徒制</a></li><li><a href="#3-6-怎么判断阈值-一次预研就够">3.6 怎么判断阈值：一次预研就够</a></li><li><a href="#3-7-结论-阈值与结构">3.7 结论：阈值与结构</a></li><li><a href="#3-8-两条实操-招聘与带人">3.8 两条实操：招聘与带人</a></li></ol></li><li class="ch"><a href="#第-4-章-成熟的度量-先量团队-再选方法">第 4 章　成熟的度量：先量团队，再选方法</a><span class="dots"></span><span class="pg">29</span><ol class="subs"><li><a href="#4-1-一个想搬-bat-经验的-leader">4.1 一个想搬 BAT 经验的 leader</a></li><li><a href="#4-2-cmmi-到底在说什么">4.2 CMMI 到底在说什么</a></li><li><a href="#4-3-数学的使用程度">4.3 数学的使用程度</a></li><li><a href="#4-4-四个可观测指标">4.4 四个可观测指标</a></li><li><a href="#4-5-不同成熟度-该做不同的事">4.5 不同成熟度，该做不同的事</a></li><li><a href="#4-6-棘手问题被当成单纯问题">4.6 棘手问题被当成单纯问题</a></li><li><a href="#4-7-cmmi-落地为什么会变形">4.7 CMMI 落地为什么会变形</a></li><li><a href="#4-8-成熟度自评十问">4.8 成熟度自评十问</a></li></ol></li><li class="ch"><a href="#第-5-章-需求的随意-一周工期-最后一天还在改">第 5 章　需求的随意：一周工期，最后一天还在改</a><span class="dots"></span><span class="pg">37</span><ol class="subs"><li><a href="#5-1-万事俱备-只差一个程序员">5.1 "万事俱备，只差一个程序员"</a></li><li><a href="#5-2-一周工期-最后一天还在改">5.2 一周工期，最后一天还在改</a></li><li><a href="#5-3-根因-需求没有价格">5.3 根因：需求没有价格</a></li><li><a href="#5-4-需求的三个层次">5.4 需求的三个层次</a></li><li><a href="#5-5-求同存异-把-做不做-变成-先做哪个">5.5 求同存异：把"做不做"变成"先做哪个"</a></li><li><a href="#5-6-变更窗口-用机制代替意志">5.6 变更窗口：用机制代替意志</a></li><li><a href="#5-7-拒绝的艺术">5.7 拒绝的艺术</a></li><li><a href="#5-8-需求池的三个队列">5.8 需求池的三个队列</a></li><li><a href="#5-9-变更评估-四个问题">5.9 变更评估：四个问题</a></li><li><a href="#5-10-需求文档的最小规格">5.10 需求文档的最小规格</a></li></ol></li><li class="ch"><a href="#第-6-章-绩效的冲突-你考核什么-就得到什么">第 6 章　绩效的冲突：你考核什么，就得到什么</a><span class="dots"></span><span class="pg">46</span><ol class="subs"><li><a href="#6-1-眼镜蛇效应">6.1 眼镜蛇效应</a></li><li><a href="#6-2-五个常见的坏指标">6.2 五个常见的坏指标</a></li><li><a href="#6-3-局部最优与全局次优">6.3 局部最优与全局次优</a></li><li><a href="#6-4-好指标的三个特征">6.4 好指标的三个特征</a></li><li><a href="#6-5-短期与长期的配比">6.5 短期与长期的配比</a></li><li><a href="#6-6-一个可用的设计流程">6.6 一个可用的设计流程</a></li><li><a href="#6-7-一次指标改造-从-bug-数到逃逸率">6.7 一次指标改造：从 bug 数到逃逸率</a></li><li><a href="#6-8-指标数量上限">6.8 指标数量上限</a></li><li><a href="#6-9-一个坏指标的长尾-加班时长">6.9 一个坏指标的长尾：加班时长</a></li></ol></li><li class="ch"><a href="#第-7-章-质量的控制-从-低级错误-到-不再重犯">第 7 章　质量的控制：从"低级错误"到"不再重犯"</a><span class="dots"></span><span class="pg">53</span><ol class="subs"><li><a href="#7-1-一个低级错误能有多贵">7.1 一个低级错误能有多贵</a></li><li><a href="#7-2-不会-还是不能">7.2 不会，还是不能</a></li><li><a href="#7-3-三道闸门">7.3 三道闸门</a></li><li><a href="#7-4-复盘-把一次性经验变成永久规则">7.4 复盘：把一次性经验变成永久规则</a></li><li><a href="#7-5-质量红线清单">7.5 质量红线清单</a></li><li><a href="#7-6-评审的四个反模式">7.6 评审的四个反模式</a></li><li><a href="#7-7-自动化的投入顺序">7.7 自动化的投入顺序</a></li><li><a href="#7-8-质量成本的三个口径">7.8 质量成本的三个口径</a></li></ol></li><li class="ch"><a href="#第-8-章-系统的老化-技术债是怎么滚起来的">第 8 章　系统的老化：技术债是怎么滚起来的</a><span class="dots"></span><span class="pg">61</span><ol class="subs"><li><a href="#8-1-一个系统的一生">8.1 一个系统的一生</a></li><li><a href="#8-2-五个症状">8.2 五个症状</a></li><li><a href="#8-3-30-流动率的算术">8.3 30% 流动率的算术</a></li><li><a href="#8-4-时间表-两三年-还是五年">8.4 时间表：两三年，还是五年</a></li><li><a href="#8-5-三条衰减曲线">8.5 三条衰减曲线</a></li><li><a href="#8-6-早期信号-提前-12-个月">8.6 早期信号：提前 12 个月</a></li><li><a href="#8-7-为什么没人犯错-系统也会烂">8.7 为什么没人犯错，系统也会烂</a></li><li><a href="#8-8-技术债登记表">8.8 技术债登记表</a></li><li><a href="#8-9-两个加速器-需求波动与组织变动">8.9 两个加速器：需求波动与组织变动</a></li></ol></li><li class="ch"><a href="#第-9-章-计划与节奏-用机制换确定性">第 9 章　计划与节奏：用机制换确定性</a><span class="dots"></span><span class="pg">69</span><ol class="subs"><li><a href="#9-1-从承诺日期到承诺节奏">9.1 从承诺日期到承诺节奏</a></li><li><a href="#9-2-里程碑要切成可验证的中间态">9.2 里程碑要切成可验证的中间态</a></li><li><a href="#9-3-三个窗口">9.3 三个窗口</a></li><li><a href="#9-4-缓冲怎么留">9.4 缓冲怎么留</a></li><li><a href="#9-5-估算校准-把偏差变成资产">9.5 估算校准：把偏差变成资产</a></li><li><a href="#9-6-pdca-的正确用法">9.6 PDCA 的正确用法</a></li><li><a href="#9-7-节奏的真正目的-保护连续时间">9.7 节奏的真正目的：保护连续时间</a></li><li><a href="#9-8-跨团队节奏怎么对齐">9.8 跨团队节奏怎么对齐</a></li></ol></li><li class="ch"><a href="#第-10-章-性能与调优-延迟与吞吐之间的取舍-比调参更重要">第 10 章　性能与调优：延迟与吞吐之间的取舍，比调参更重要</a><span class="dots"></span><span class="pg">77</span><ol class="subs"><li><a href="#10-1-两个团队说的不是一回事">10.1 两个团队说的不是一回事</a></li><li><a href="#10-2-延迟与吞吐-一条反向的曲线">10.2 延迟与吞吐：一条反向的曲线</a></li><li><a href="#10-3-四个层次">10.3 四个层次</a></li><li><a href="#10-4-过早优化-与不优化">10.4 过早优化，与不优化</a></li><li><a href="#10-5-压测的正确姿势">10.5 压测的正确姿势</a></li><li><a href="#10-6-一个真实的低延迟方案-数据与逻辑同置">10.6 一个真实的低延迟方案：数据与逻辑同置</a></li><li><a href="#10-7-把性能写进设计评审">10.7 把性能写进设计评审</a></li><li><a href="#10-8-容量规划与缓存">10.8 容量规划与缓存</a></li><li><a href="#10-9-性能治理的组织前提">10.9 性能治理的组织前提</a></li></ol></li><li class="ch"><a href="#第-11-章-稳定性与可观测-把事故当病来防">第 11 章　稳定性与可观测：把事故当病来防</a><span class="dots"></span><span class="pg">86</span><ol class="subs"><li><a href="#11-1-先算一下几个-9">11.1 先算一下几个 9</a></li><li><a href="#11-2-事故的谱系">11.2 事故的谱系</a></li><li><a href="#11-3-防疫四件事">11.3 防疫四件事</a></li><li><a href="#11-4-日志-不丢与压缩">11.4 日志：不丢与压缩</a></li><li><a href="#11-5-监控四件套">11.5 监控四件套</a></li><li><a href="#11-6-从入口往下刨">11.6 从入口往下刨</a></li><li><a href="#11-7-值班分级">11.7 值班分级</a></li><li><a href="#11-8-slo-与错误预算">11.8 SLO 与错误预算</a></li><li><a href="#11-9-变更管理-三件套">11.9 变更管理：三件套</a></li></ol></li><li class="ch"><a href="#第-12-章-重构与演进-在旧飞机旁边造新飞机">第 12 章　重构与演进：在旧飞机旁边造新飞机</a><span class="dots"></span><span class="pg">94</span><ol class="subs"><li><a href="#12-1-领导为什么不同意">12.1 领导为什么不同意</a></li><li><a href="#12-2-两条路径">12.2 两条路径</a></li><li><a href="#12-3-数据清单">12.3 数据清单</a></li><li><a href="#12-4-一个完整案例-40-万行到-10-万行">12.4 一个完整案例：40 万行到 10 万行</a></li><li><a href="#12-5-灰度与迁移">12.5 灰度与迁移</a></li><li><a href="#12-6-重构真正的产出-人">12.6 重构真正的产出：人</a></li><li><a href="#12-7-顺序-先治理-再重构">12.7 顺序：先治理，再重构</a></li><li><a href="#12-8-重构失败的三个原因">12.8 重构失败的三个原因</a></li><li><a href="#12-9-重构后的第一年">12.9 重构后的第一年</a></li></ol></li></ol>
+<ol class="chaps"><li class="ch"><a href="#导言-做不出来-位置再好也没用">导言　做不出来，位置再好也没用</a><span class="dots"></span><span class="pg">2</span><ol class="subs"><li><a href="#一个真实的比例">一个真实的比例</a></li><li><a href="#答案分两半">答案分两半</a></li><li><a href="#十二个问题-一条线">十二个问题，一条线</a></li><li><a href="#怎么读这本书">怎么读这本书</a></li><li><a href="#三个阅读误区">三个阅读误区</a></li></ol></li><li class="ch"><a href="#第-1-章-工期的幻觉-为什么软件不能像盖楼一样估">第 1 章　工期的幻觉：为什么软件不能像盖楼一样估</a><span class="dots"></span><span class="pg">6</span><ol class="subs"><li><a href="#1-1-一个-500-万的项目">1.1 一个 500 万的项目</a></li><li><a href="#1-2-建筑为什么能估">1.2 建筑为什么能估</a></li><li><a href="#1-3-软件为什么三条都不成立">1.3 软件为什么三条都不成立</a></li><li><a href="#1-4-类比失效的三种后果">1.4 类比失效的三种后果</a></li><li><a href="#1-5-变更成本-两条方向相反的曲线">1.5 变更成本：两条方向相反的曲线</a></li><li><a href="#1-6-那我们能估什么">1.6 那我们能估什么</a></li><li><a href="#1-7-估算为什么总被政治化">1.7 估算为什么总被政治化</a></li></ol></li><li class="ch"><a href="#第-2-章-标准的缺失-同一个词-各有各的理解">第 2 章　标准的缺失：同一个词，各有各的理解</a><span class="dots"></span><span class="pg">13</span><ol class="subs"><li><a href="#2-1-设计完了-的两种意思">2.1 "设计完了"的两种意思</a></li><li><a href="#2-2-一个词-五种理解">2.2 一个词，五种理解</a></li><li><a href="#2-3-为什么没有标准">2.3 为什么没有标准</a></li><li><a href="#2-4-三次标准化尝试-三种结局">2.4 三次标准化尝试，三种结局</a></li><li><a href="#2-5-组织内能做的-最小标准">2.5 组织内能做的：最小标准</a></li><li><a href="#2-6-标准的边界-管协作-不管创造">2.6 标准的边界：管协作，不管创造</a></li><li><a href="#2-7-术语分裂的两个现场">2.7 术语分裂的两个现场</a></li><li><a href="#2-8-一页术语卡怎么写">2.8 一页术语卡怎么写</a></li></ol></li><li class="ch"><a href="#第-3-章-产出的差异-同样的时间-产出差一个数量级">第 3 章　产出的差异：同样的时间，产出差一个数量级</a><span class="dots"></span><span class="pg">20</span><ol class="subs"><li><a href="#3-1-10-倍工程师是统计事实">3.1 10 倍工程师是统计事实</a></li><li><a href="#3-2-一个银行项目的账">3.2 一个银行项目的账</a></li><li><a href="#3-3-加人为什么更慢">3.3 加人为什么更慢</a></li><li><a href="#3-4-人才缺口是结构性的">3.4 人才缺口是结构性的</a></li><li><a href="#3-5-没有学徒制">3.5 没有学徒制</a></li><li><a href="#3-6-怎么判断阈值-一次预研就够">3.6 怎么判断阈值：一次预研就够</a></li><li><a href="#3-7-结论-阈值与结构">3.7 结论：阈值与结构</a></li><li><a href="#3-8-两条实操-招聘与带人">3.8 两条实操：招聘与带人</a></li></ol></li><li class="ch"><a href="#第-4-章-成熟的度量-先量团队-再选方法">第 4 章　成熟的度量：先量团队，再选方法</a><span class="dots"></span><span class="pg">28</span><ol class="subs"><li><a href="#4-1-一个想搬-bat-经验的-leader">4.1 一个想搬 BAT 经验的 leader</a></li><li><a href="#4-2-cmmi-到底在说什么">4.2 CMMI 到底在说什么</a></li><li><a href="#4-3-数学的使用程度">4.3 数学的使用程度</a></li><li><a href="#4-4-四个可观测指标">4.4 四个可观测指标</a></li><li><a href="#4-5-不同成熟度-该做不同的事">4.5 不同成熟度，该做不同的事</a></li><li><a href="#4-6-棘手问题被当成单纯问题">4.6 棘手问题被当成单纯问题</a></li><li><a href="#4-7-cmmi-落地为什么会变形">4.7 CMMI 落地为什么会变形</a></li><li><a href="#4-8-成熟度自评十问">4.8 成熟度自评十问</a></li></ol></li><li class="ch"><a href="#第-5-章-需求的随意-一周工期-最后一天还在改">第 5 章　需求的随意：一周工期，最后一天还在改</a><span class="dots"></span><span class="pg">36</span><ol class="subs"><li><a href="#5-1-万事俱备-只差一个程序员">5.1 "万事俱备，只差一个程序员"</a></li><li><a href="#5-2-一周工期-最后一天还在改">5.2 一周工期，最后一天还在改</a></li><li><a href="#5-3-根因-需求没有价格">5.3 根因：需求没有价格</a></li><li><a href="#5-4-需求的三个层次">5.4 需求的三个层次</a></li><li><a href="#5-5-求同存异-把-做不做-变成-先做哪个">5.5 求同存异：把"做不做"变成"先做哪个"</a></li><li><a href="#5-6-变更窗口-用机制代替意志">5.6 变更窗口：用机制代替意志</a></li><li><a href="#5-7-拒绝的艺术">5.7 拒绝的艺术</a></li><li><a href="#5-8-需求池的三个队列">5.8 需求池的三个队列</a></li><li><a href="#5-9-变更评估-四个问题">5.9 变更评估：四个问题</a></li><li><a href="#5-10-需求文档的最小规格">5.10 需求文档的最小规格</a></li></ol></li><li class="ch"><a href="#第-6-章-绩效的冲突-你考核什么-就得到什么">第 6 章　绩效的冲突：你考核什么，就得到什么</a><span class="dots"></span><span class="pg">45</span><ol class="subs"><li><a href="#6-1-眼镜蛇效应">6.1 眼镜蛇效应</a></li><li><a href="#6-2-五个常见的坏指标">6.2 五个常见的坏指标</a></li><li><a href="#6-3-局部最优与全局次优">6.3 局部最优与全局次优</a></li><li><a href="#6-4-好指标的三个特征">6.4 好指标的三个特征</a></li><li><a href="#6-5-短期与长期的配比">6.5 短期与长期的配比</a></li><li><a href="#6-6-一个可用的设计流程">6.6 一个可用的设计流程</a></li><li><a href="#6-7-一次指标改造-从-bug-数到逃逸率">6.7 一次指标改造：从 bug 数到逃逸率</a></li><li><a href="#6-8-指标数量上限">6.8 指标数量上限</a></li><li><a href="#6-9-一个坏指标的长尾-加班时长">6.9 一个坏指标的长尾：加班时长</a></li></ol></li><li class="ch"><a href="#第-7-章-质量的控制-从-低级错误-到-不再重犯">第 7 章　质量的控制：从"低级错误"到"不再重犯"</a><span class="dots"></span><span class="pg">52</span><ol class="subs"><li><a href="#7-1-一个低级错误能有多贵">7.1 一个低级错误能有多贵</a></li><li><a href="#7-2-不会-还是不能">7.2 不会，还是不能</a></li><li><a href="#7-3-三道闸门">7.3 三道闸门</a></li><li><a href="#7-4-复盘-把一次性经验变成永久规则">7.4 复盘：把一次性经验变成永久规则</a></li><li><a href="#7-5-质量红线清单">7.5 质量红线清单</a></li><li><a href="#7-6-评审的四个反模式">7.6 评审的四个反模式</a></li><li><a href="#7-7-自动化的投入顺序">7.7 自动化的投入顺序</a></li><li><a href="#7-8-质量成本的三个口径">7.8 质量成本的三个口径</a></li></ol></li><li class="ch"><a href="#第-8-章-系统的老化-技术债是怎么滚起来的">第 8 章　系统的老化：技术债是怎么滚起来的</a><span class="dots"></span><span class="pg">60</span><ol class="subs"><li><a href="#8-1-一个系统的一生">8.1 一个系统的一生</a></li><li><a href="#8-2-五个症状">8.2 五个症状</a></li><li><a href="#8-3-30-流动率的算术">8.3 30% 流动率的算术</a></li><li><a href="#8-4-时间表-两三年-还是五年">8.4 时间表：两三年，还是五年</a></li><li><a href="#8-5-三条衰减曲线">8.5 三条衰减曲线</a></li><li><a href="#8-6-早期信号-提前-12-个月">8.6 早期信号：提前 12 个月</a></li><li><a href="#8-7-为什么没人犯错-系统也会烂">8.7 为什么没人犯错，系统也会烂</a></li><li><a href="#8-8-技术债登记表">8.8 技术债登记表</a></li><li><a href="#8-9-两个加速器-需求波动与组织变动">8.9 两个加速器：需求波动与组织变动</a></li></ol></li><li class="ch"><a href="#第-9-章-计划与节奏-用机制换确定性">第 9 章　计划与节奏：用机制换确定性</a><span class="dots"></span><span class="pg">68</span><ol class="subs"><li><a href="#9-1-从承诺日期到承诺节奏">9.1 从承诺日期到承诺节奏</a></li><li><a href="#9-2-里程碑要切成可验证的中间态">9.2 里程碑要切成可验证的中间态</a></li><li><a href="#9-3-三个窗口">9.3 三个窗口</a></li><li><a href="#9-4-缓冲怎么留">9.4 缓冲怎么留</a></li><li><a href="#9-5-估算校准-把偏差变成资产">9.5 估算校准：把偏差变成资产</a></li><li><a href="#9-6-pdca-的正确用法">9.6 PDCA 的正确用法</a></li><li><a href="#9-7-节奏的真正目的-保护连续时间">9.7 节奏的真正目的：保护连续时间</a></li><li><a href="#9-8-跨团队节奏怎么对齐">9.8 跨团队节奏怎么对齐</a></li></ol></li><li class="ch"><a href="#第-10-章-性能与调优-延迟与吞吐之间的取舍-比调参更重要">第 10 章　性能与调优：延迟与吞吐之间的取舍，比调参更重要</a><span class="dots"></span><span class="pg">76</span><ol class="subs"><li><a href="#10-1-两个团队说的不是一回事">10.1 两个团队说的不是一回事</a></li><li><a href="#10-2-延迟与吞吐-一条反向的曲线">10.2 延迟与吞吐：一条反向的曲线</a></li><li><a href="#10-3-四个层次">10.3 四个层次</a></li><li><a href="#10-4-过早优化-与不优化">10.4 过早优化，与不优化</a></li><li><a href="#10-5-压测的正确姿势">10.5 压测的正确姿势</a></li><li><a href="#10-6-一个真实的低延迟方案-数据与逻辑同置">10.6 一个真实的低延迟方案：数据与逻辑同置</a></li><li><a href="#10-7-把性能写进设计评审">10.7 把性能写进设计评审</a></li><li><a href="#10-8-容量规划与缓存">10.8 容量规划与缓存</a></li><li><a href="#10-9-性能治理的组织前提">10.9 性能治理的组织前提</a></li></ol></li><li class="ch"><a href="#第-11-章-稳定性与可观测-把事故当病来防">第 11 章　稳定性与可观测：把事故当病来防</a><span class="dots"></span><span class="pg">85</span><ol class="subs"><li><a href="#11-1-先算一下几个-9">11.1 先算一下几个 9</a></li><li><a href="#11-2-事故的谱系">11.2 事故的谱系</a></li><li><a href="#11-3-防疫四件事">11.3 防疫四件事</a></li><li><a href="#11-4-日志-不丢与压缩">11.4 日志：不丢与压缩</a></li><li><a href="#11-5-监控四件套">11.5 监控四件套</a></li><li><a href="#11-6-从入口往下刨">11.6 从入口往下刨</a></li><li><a href="#11-7-值班分级">11.7 值班分级</a></li><li><a href="#11-8-slo-与错误预算">11.8 SLO 与错误预算</a></li><li><a href="#11-9-变更管理-三件套">11.9 变更管理：三件套</a></li></ol></li><li class="ch"><a href="#第-12-章-重构与演进-在旧飞机旁边造新飞机">第 12 章　重构与演进：在旧飞机旁边造新飞机</a><span class="dots"></span><span class="pg">93</span><ol class="subs"><li><a href="#12-1-领导为什么不同意">12.1 领导为什么不同意</a></li><li><a href="#12-2-两条路径">12.2 两条路径</a></li><li><a href="#12-3-数据清单">12.3 数据清单</a></li><li><a href="#12-4-一个完整案例-40-万行到-10-万行">12.4 一个完整案例：40 万行到 10 万行</a></li><li><a href="#12-5-灰度与迁移">12.5 灰度与迁移</a></li><li><a href="#12-6-重构真正的产出-人">12.6 重构真正的产出：人</a></li><li><a href="#12-7-顺序-先治理-再重构">12.7 顺序：先治理，再重构</a></li><li><a href="#12-8-重构失败的三个原因">12.8 重构失败的三个原因</a></li><li><a href="#12-9-重构后的第一年">12.9 重构后的第一年</a></li></ol></li></ol>
 <div class="side-foot">屏幕阅读稿 · 目录随滚动高亮<a href="pdf/v2-工程难题.pdf">下载 A4 印刷稿</a></div>
 </aside>
 <article>
@@ -1736,6 +1774,7 @@ a{color:#7a5c2e}
 <h2 id="思考与练习">思考与练习</h2>
 <ol><li>用六项清单给你的系统算一遍，把"上手时间"和"维护人力占比"折算成人月，这就是你的立项报告第一页。</li><li>如果你想走增量演进路线，第一个可以抽出来的模块是哪个？它满足"边界清晰、依赖少、可双跑"三个条件吗？</li><li>你团队上一轮有没有留出清理容量？如果没有，先做这件事，再谈重构。</li></ol>
 <div class="footer">
+  <p>程序员的进阶书 · 第二册 工程难题　·　作者 kimmking　·　2026</p>
   <p>源码：manuscript/v2/ · 构建：tools/build.py · 本文件为自动生成的阅读稿，请勿直接编辑。</p>
   <p>A4 印刷稿：<a href="pdf/v2-工程难题.pdf">v2-工程难题.pdf</a>　·　<a href="index.html">回到全书目录</a></p>
 </div>
@@ -1764,6 +1803,18 @@ a{color:#7a5c2e}
     var max=(document.documentElement.scrollHeight-window.innerHeight)||1;
     bar.style.width=Math.max(0,Math.min(100,(window.scrollY||0)/max*100))+'%';
   }
+  var th=document.querySelector('.theme-toggle');
+  function paintTheme(){
+    var dark=document.documentElement.getAttribute('data-theme')==='dark';
+    if(th){ th.textContent=dark?'☀':'☾'; th.title=dark?'切到浅色':'切到深色'; }
+  }
+  if(th){ th.addEventListener('click',function(){
+    var root=document.documentElement, dark=root.getAttribute('data-theme')==='dark';
+    if(dark){ root.removeAttribute('data-theme'); } else { root.setAttribute('data-theme','dark'); }
+    try{ localStorage.setItem('ab-theme', dark?'light':'dark'); }catch(e){}
+    paintTheme();
+  });}
+  paintTheme();
   var tg=document.querySelector('.toc-toggle');
   if(tg){ tg.addEventListener('click',function(e){
     e.preventDefault();

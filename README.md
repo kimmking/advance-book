@@ -6,7 +6,7 @@ Markdown 是唯一内容源，HTML 由脚本生成，PDF 由 HTML 打印导出�
 
 **在线**：<https://kimmking.cn/advance-book/>（五册阅读稿 + PDF 下载 + 封面墙）
 
-**全书入口**：[全书 HTML（屏幕版，五册合一）](output/全书合订本.html) · [全书 PDF（A4，478 页含封面，正文 477 页连续页码）](output/pdf/全书合订本.pdf)
+**全书入口**：[全书 HTML（屏幕版，五册合一）](output/全书合订本.html) · [全书 PDF（A4，477 页含封面，正文 476 页连续页码，三级书签）](output/pdf/全书合订本.pdf)
 
 ## 当前状态
 
@@ -24,11 +24,11 @@ Markdown 是唯一内容源，HTML 由脚本生成，PDF 由 HTML 打印导出�
 
 | 格式 | 位置 | 说明 |
 |---|---|---|
-| 单册 PDF | [一](output/pdf/v1-行业定位.pdf) · [二](output/pdf/v2-工程难题.pdf) · [三](output/pdf/v3-团队困境.pdf) · [四](output/pdf/v4-设计悖论.pdf) · [五](output/pdf/v5-其他讨论.pdf) | A4，94 / 103 / 117 / 90 / 80 页（封面 1 + 正文 93 / 102 / 116 / 89 / 79）；矢量封面页 + 文字扉页 + 章级目录（带页码）+ 正文；页眉册名、页脚居中页码 |
-| **合订本 PDF** | [output/pdf/全书合订本.pdf](output/pdf/全书合订本.pdf) | 478 页（封面 1 + 正文 477），正文连续页码；总目录 + 五张册扉页 |
-| 封面 | [design/covers/](design/covers/) · [封面墙](output/covers.html) | 五册各一张 + 合订本一张，A4 比例 1240×1754，矢量；同时作为各册 PDF 第 1 页 |
+| 单册 PDF | [一](output/pdf/v1-行业定位.pdf) · [二](output/pdf/v2-工程难题.pdf) · [三](output/pdf/v3-团队困境.pdf) · [四](output/pdf/v4-设计悖论.pdf) · [五](output/pdf/v5-其他讨论.pdf) | A4，93 / 102 / 116 / 89 / 79 页（封面 1 + 正文 92 / 101 / 115 / 88 / 78）；文字封面页（含作者）+ 章级目录（带页码）+ 正文；页眉册名、页脚居中页码；每册带章级书签 |
+| **合订本 PDF** | [output/pdf/全书合订本.pdf](output/pdf/全书合订本.pdf) | 477 页（封面 1 + 正文 476），正文连续页码；总目录 + 五张册扉页；书签三级（书 → 册 → 章，62 章） |
+| 封面 | [design/covers/](design/covers/) · [封面墙](output/covers.html) | 两套：`design/covers/` 是深色主题图（1240×1754，供网页/海报用，不进 PDF）；`output/covers/text-*.html` 是 A4 文字封面，单独打印成 PDF 第 1 页 |
 | 站点首页 | [output/site.html](output/site.html) | 部署到 `/advance-book/` 的 `index.html`：数字条、封面墙、五册入口 |
-| 单册 HTML | [一](output/v1-行业定位.html) · [二](output/v2-工程难题.html) · [三](output/v3-团队困境.html) · [四](output/v4-设计悖论.html) · [五](output/v5-其他讨论.html) | 屏幕阅读版：左侧固定目录（当前章高亮、小节随章展开）+ 文字型封面；浏览器 `Cmd+P` 亦可打印 |
+| 单册 HTML | [一](output/v1-行业定位.html) · [二](output/v2-工程难题.html) · [三](output/v3-团队困境.html) · [四](output/v4-设计悖论.html) · [五](output/v5-其他讨论.html) | 屏幕阅读版：左侧固定目录（当前章高亮、小节随章展开）+ 文字型封面 + **明暗双主题切换**（跟随系统 / 本地记忆）；浏览器 `Cmd+P` 亦可打印 |
 | **合订本 HTML** | [output/全书合订本.html](output/全书合订本.html) | 屏幕阅读版合订本 |
 | 构建索引 | [output/index.html](output/index.html) | 五册入口 + 封面墙 + 印刷稿入口（内部用，不上线） |
 | 海报 | [design/book-poster.png](design/book-poster.png) · [HTML 源文件](design/book-poster.html) | 16:9，3200×1800；深色高对比 + 科技感；左栏脉络与金句，右栏五册结构 |
@@ -56,8 +56,9 @@ tools/
   build.py          md → 单页 HTML（仅标准库，无外部依赖）；带印刷样式与目录页码回填
   export_pdf.js     HTML → A4 PDF（Chrome CDP 的 Page.printToPDF，带页眉页脚）
   toc_pages.py      从 PDF 反查每章起始页，生成目录页码映射（两遍导出用）
-  cover.py          六张封面（HTML）：五册 + 合订本，A4 比例 1240×1754；--render 出网图
-  merge_cover.py    封面 PDF 合到正文首页，产出 output/pdf/ 下的最终稿
+  cover.py          六张深色封面图（HTML）：五册 + 合订本，1240×1754；--render 出网图
+  merge_cover.py    文字封面 PDF 合到正文首页，产出 output/pdf/ 下的最终稿
+  outline.py        把章级大纲写成 PDF 书签（读 .outline-*.json，自动补封面页偏移）
   site.py           站点首页 output/site.html（数字全部现场复算）
   shot.js           任意 HTML → 精确尺寸 PNG（CDP，指定视口与 clip）
   check_refs.py     287 处"第 N 章"引用逐条定位到目标章，列出待人工判断的条目
@@ -93,11 +94,14 @@ python3 tools/toc_pages.py             # 反查章起始页 → 回填目录页�
 **最后两步**：
 
 ```bash
-python3 tools/merge_cover.py --force   # 封面页合到正文首页 → output/pdf/*.pdf
+python3 tools/merge_cover.py --force   # 文字封面页合到正文首页 → output/pdf/*.pdf
+python3 tools/outline.py               # 写 PDF 书签（必须在合并之后：要补封面那 1 页偏移）
 python3 tools/site.py                  # 站点首页 output/site.html
 ```
 
 正文与封面分开放（`.body/` / `.covers/`）是有意的：`toc_pages.py` 从正文反查页码，得到的数字与页脚「· N ·」一致；封面页不计入页码，读者按页脚翻页就能对上目录。`qa_pdf.py` 同样只体检正文。
+
+封面为什么单独打印：Chrome 的 `displayHeaderFooter` 是整份 PDF 生效的，没法"只在第 1 页不印页眉页脚"。所以封面做成独立的 A4 页面（`output/covers/text-<册>.html`，`displayHeaderFooter:false`）单独打印，再由 `merge_cover.py` 插到最前面——代价是物理页比页脚页码大 1，书签（`outline.py`）要补这个偏移。
 
 ## 封面与站点
 
@@ -162,11 +166,13 @@ ssh kkex 'chown -R root:root /root/public/advance-book && chmod -R a+rX /root/pu
 - [x] **封面**（2026-12-13）：五册 + 合订本六张 A4 封面，矢量页作各册 PDF 首页；站点另有封面墙 `output/covers.html`
 - [x] **部署**（2026-12-13）：<https://kimmking.cn/advance-book/> 已上线，五册 HTML 与 PDF 全部可访问
 - [x] **版式改版**（2026-12-13）：HTML 改为「左目录 + 文字型封面」，去掉了页首封面图；打印侧目录/封面顺序与页码映射重算后 0 问题
+- [x] **作者 / 书签 / 主题**（2026-12-13）：封面与页脚署名 kimmking；PDF 封面换成文字版（无页眉页脚）、六份均带书签（合订本三级 68 条）；HTML 加明暗双主题，默认跟随系统、可手动切换并记忆
 - [x] **导出 PDF 并检查排版**（2026-12-13）：六份 PDF 逐页量包围盒，0 处越界 / 图被切 / 标题孤行；目录独立成页且页码指向章标题；跨页长表表头重出、行不破。结果见 `output/pdf/qa-report.md`
 
 ## 已知取舍
 
 - 合订本页脚页码是连续的（1–477，不含封面页）；单册 PDF 各自从 1 起——五册本按册独立编页，合订本只是便于整本通读的打包件。
-- 封面页不印页码，也不进目录；因此 PDF 阅读器的页序号比页脚页码大 1，这是有意为之。
+- 封面页不印页码，也不进目录；因此 PDF 阅读器的页序号比页脚页码大 1，这是有意为之；书签已按物理页修正。
+- 深色模式下内联 SVG 图版保持浅色卡片（图里自带 `#fbf8f1` 底矩形）：手绘图的墨色是固定的深灰/赭石，反色会直接毁掉可读性。
 - 印刷版目录只到章。要查小节，用 HTML 版或合订本的 `总目录`（同样只到章）。
 - 第一册附录 6 张表、第四册第 6 章代价清单等长表跨页时，表头会重出，但会在页尾留白——这是"行不拆"的代价，不调。

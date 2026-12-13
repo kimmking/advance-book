@@ -32,6 +32,16 @@ def page_texts(pdf):
     return out
 
 
+def first_content_page(pages, keys, start=1):
+    """跳过目录页：一页里出现 3 个以上章标题，就认定它是目录，不是正文。"""
+    npages = [norm(t) for t in pages]
+    for p in range(start, len(pages) + 1):
+        hits = sum(1 for k in keys if k and k in npages[p - 1])
+        if hits < 3:
+            return p
+    return start
+
+
 def norm(s):
     return re.sub(r"[\s\"“”「」'’·•]+", "", s)
 
@@ -44,13 +54,10 @@ def combined():
     idx = CR.load_chapters()
     pages = page_texts(pdf)
     npages = {i + 1: norm(t) for i, t in enumerate(pages)}
-    # 合订本第 1 页是封面，第 2 页起是总目录（可能两页）；正文从第一张"册扉页"开始
-    cursor = 3
-    for p in range(3, len(pages) + 1):
-        txt = pages[p - 1]
-        if len(norm(txt)) < 300 and ("第一册" in txt or "行业定位" in txt):
-            cursor = p
-            break
+    # 封面单独成页、正文第 1 页是总目录（可能两页）→ 用「一页里 3 个以上章标题即目录」跳过
+    keys = [norm(re.split(r"[：:]", idx[v][n]["title"])[0])[:14]
+            for v in CR.VOLS for n in sorted(idx[v])]
+    cursor = first_content_page(pages, keys)
     mapping, miss = {}, []
     for vid in CR.VOLS:
         for num in sorted(idx[vid]):
@@ -82,7 +89,8 @@ def main():
             continue
         pages = page_texts(pdf)
         npages = {i + 1: norm(t) for i, t in enumerate(pages)}
-        mapping, cursor = {}, 3  # 第 1 页封面、第 2 页目录，正文从第 3 页起
+        keys = [norm(re.split(r"[：:]", idx[vid][n]["title"])[0])[:14] for n in sorted(idx[vid])]
+        mapping, cursor = {}, first_content_page(pages, keys)
         miss = []
         for num in sorted(idx[vid]):
             ch = idx[vid][num]

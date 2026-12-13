@@ -75,6 +75,10 @@ CSS = """
   --serif:"Songti SC","Source Han Serif SC",Georgia,serif;
   --sans:"PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
   --mono:"SF Mono",Menlo,monospace}
+html[data-theme="dark"]{
+  --paper:#15161a; --card:#1c1e23; --ink:#e7e3d9; --soft:#b4aea1; --mute:#8b8578;
+  --rule:#33363d; --accent:#c9a05a; --accent2:#c9a05a;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);
   -webkit-font-smoothing:antialiased;
@@ -87,6 +91,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);
 .cover .sub{margin-top:22px;font-size:17px;color:var(--soft);letter-spacing:.05em}
 .cover .meta{margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;
   color:var(--mute)}
+.cover .byline{margin-top:16px;font-size:13.5px;letter-spacing:.2em;color:var(--soft)}
 .lead{margin:44px auto 0;max-width:720px;font-size:16.5px;line-height:2.0;color:var(--soft);
   text-align:center}
 .stats{display:flex;flex-wrap:wrap;gap:0 44px;margin-top:38px;padding:22px 0;
@@ -124,7 +129,9 @@ h2 em{font-style:normal;float:right;font-family:var(--mono);font-size:11.5px;
   border-radius:2px;transition:.18s;white-space:nowrap}
 .acts a:hover{background:var(--ink);color:var(--paper)}
 .acts a.k{background:var(--accent);border-color:var(--accent);color:#fff}
+html[data-theme="dark"] .acts a.k{color:#15161a}   /* 深色下主按钮是金底，白字对比不足 */
 .acts a.k:hover{background:#155a53;border-color:#155a53}
+html[data-theme="dark"] .acts a.k:hover{background:#b08c4a;border-color:#b08c4a}
 .all{margin-top:34px;padding:30px 32px;background:var(--card);border:1px solid var(--rule);
   border-radius:3px;display:flex;gap:26px;align-items:center;flex-wrap:wrap}
 .all .t{flex:1;min-width:260px}
@@ -170,13 +177,19 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>程序员的进阶书 · 五册本</title>
 <meta name="description" content="56 章、%.2f 万字，写给已经会写代码、但还没想明白自己在哪里、在做什么、和谁一起做、该怎么做决定的中国程序员。">
-<style>%s</style></head>
+<style>%s</style>
+<script>(function(){try{var t=localStorage.getItem('ab-theme');
+if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
 <body><div class="wrap">
+<div class="topbar"><button class="theme-toggle" type="button" aria-label="切换深色 / 浅色">◐</button></div>
 <header class="cover">
   <div class="kicker">PROGRAMMER'S ADVANCEMENT　·　2026</div>
   <h1>程序员的进阶书</h1>
   <div class="sub">五册本　·　认知 → 工程 → 组织 → 决策 → 成长</div>
   <div class="meta">5 册 · %d 章 · %.2f 万字 · %d 张手绘 SVG · %d 张表 · 合订本 %s 页</div>
+  <div class="byline">kimmking　著</div>
 </header>
 <p class="lead">写给已经会写代码，但还没想明白自己在哪里、在做什么、和谁一起做、该怎么做决定的中国程序员。
 全书不教语法，只处理四类问题：你值多少、软件为什么难做、人怎么带、方案怎么选。</p>
@@ -192,8 +205,18 @@ def main():
 
 <footer>本站由 <code>tools/build.py</code> 从 Markdown 生成静态页面，PDF 经 Chrome 打印并回填目录页码。<br>
 单册 PDF 各自从第 1 页起算，合订本为连续页码；每份 PDF 首页为封面页，不计入页码。<br>
-© 2026 秦老师（kimmking）　·　<a href="covers.html">封面设计</a>　·　<a href="https://kimmking.cn">kimmking.cn</a></footer>
-</div></body></html>
+© 2026 kimmking　·　<a href="covers.html">封面设计</a>　·　<a href="https://kimmking.cn">kimmking.cn</a></footer>
+</div>
+<script>(function(){
+  var b=document.querySelector('.theme-toggle'), root=document.documentElement;
+  function paint(){var d=root.getAttribute('data-theme')==='dark';
+    b.textContent=d?'☀':'☾'; b.title=d?'切到浅色':'切到深色';}
+  b.addEventListener('click',function(){var d=root.getAttribute('data-theme')==='dark';
+    if(d){root.removeAttribute('data-theme');}else{root.setAttribute('data-theme','dark');}
+    try{localStorage.setItem('ab-theme',d?'light':'dark');}catch(e){} paint();});
+  paint();
+})();</script>
+</body></html>
 """ % (tw / 10000.0, CSS, tc, tw / 10000.0, svg, table,
        format(total_pages, ",") if total_pages else "—", "".join(vols),
        format(total_pages, ",") if total_pages else "—")

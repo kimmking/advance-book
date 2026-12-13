@@ -14,6 +14,7 @@
 """
 
 import html
+import json
 import os
 import re
 import sys
@@ -34,14 +35,29 @@ CSS = """
 :root{
   --paper:#fbf8f1; --side:#f7f2e5; --ink:#2f2b26; --ink-soft:#57503f; --ink-faint:#8b8069;
   --rule:#ddd4bd; --accent:#8a6d3b; --code-bg:#f2ecdd;
+  --page-bg:#e9e2d2; --surface:#f2ecdd; --stripe:#fdfbf5; --quote-bg:#f7f2e4; --pre-bg:#f4efe1;
+  --h2:#3a3227; --h3:#4a3f2e; --strong:#241f19; --link:#7a5c2e; --em-line:#cfc2a3;
+  --accent-soft:rgba(138,109,59,.055);
+  --shell-shadow:0 1px 28px rgba(80,66,40,.15);
   --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
   --sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
   --mono:"SF Mono",Menlo,Consolas,monospace;
 }
+/* 深色：纸色转墨，强调色提亮。图版自带浅底（内联 SVG 里有 #fbf8f1 底矩形），
+   深色下保持浅色卡片 + 一道细描边，不跟着反色 —— 图是手绘的，反色会毁掉可读性 */
+html[data-theme="dark"]{
+  --paper:#15161a; --side:#1a1c21; --ink:#e7e3d9; --ink-soft:#b4aea1; --ink-faint:#8b8578;
+  --rule:#33363d; --accent:#c9a05a; --code-bg:#23252b;
+  --page-bg:#0d0e11; --surface:#20222a; --stripe:#191b20; --quote-bg:#1d1f25; --pre-bg:#1c1e24;
+  --h2:#ded9cd; --h3:#cdc7ba; --strong:#f4f1e9; --link:#d3ab68; --em-line:#5d5647;
+  --accent-soft:rgba(201,160,90,.10);
+  --shell-shadow:0 1px 34px rgba(0,0,0,.55);
+}
+html[data-theme="dark"] svg{box-shadow:0 0 0 1px rgba(255,255,255,.07); border-radius:3px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
-  margin:0; background:#e9e2d2; color:var(--ink);
+  margin:0; background:var(--page-bg); color:var(--ink);
   font-family:var(--serif); font-size:17px; line-height:1.9;
 }
 #bar{position:fixed; left:0; top:0; height:3px; width:0; background:var(--accent); z-index:60;
@@ -51,22 +67,30 @@ body{
 .shell{
   display:grid; grid-template-columns:296px minmax(0,1fr);
   max-width:1440px; margin:0 auto; background:var(--paper);
-  box-shadow:0 1px 28px rgba(80,66,40,.15); min-height:100vh;
+  box-shadow:var(--shell-shadow); min-height:100vh;
 }
 .cover{grid-column:2; grid-row:1; width:100%; max-width:810px; margin:0 auto;
-  padding:82px 64px 0}
+  padding:82px 64px 38px; border-bottom:1px solid var(--rule)}
 aside.toc{grid-column:1; grid-row:1 / span 2; align-self:start;
   position:sticky; top:0; height:100vh; overflow-y:auto; padding:30px 16px 46px 22px;
   border-right:1px solid var(--rule); background:var(--side);
   font-family:var(--sans); font-size:13px; line-height:1.62; z-index:20}
 aside.toc::-webkit-scrollbar{width:6px}
-aside.toc::-webkit-scrollbar-thumb{background:#d9cfb7; border-radius:3px}
+aside.toc::-webkit-scrollbar-thumb{background:var(--rule); border-radius:3px}
 article{grid-column:2; grid-row:2; width:100%; max-width:810px; margin:0 auto;
   padding:0 64px 96px; min-width:0}
 
 /* 侧头 */
 .side-head{padding-bottom:16px; border-bottom:1px solid var(--rule)}
-.backlink{display:inline-block; margin-bottom:14px; font-size:11.5px; letter-spacing:.1em;
+.side-top{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px}
+.side-tools{display:flex; align-items:center; gap:8px}
+.theme-toggle{width:26px; height:26px; line-height:1; padding:0; cursor:pointer;
+  border:1px solid var(--rule); border-radius:50%; background:var(--stripe);
+  color:var(--accent); font-size:13px; display:inline-flex; align-items:center;
+  justify-content:center; transition:.18s}
+.theme-toggle:hover{border-color:var(--accent); background:var(--accent-soft)}
+@media print{.theme-toggle{display:none}}
+.backlink{display:inline-block; font-size:11.5px; letter-spacing:.1em;
   color:var(--ink-faint); text-decoration:none}
 .backlink:hover{color:var(--accent)}
 aside.toc .bk{font-family:var(--serif); font-size:16.5px; font-weight:700; line-height:1.45;
@@ -84,14 +108,14 @@ aside.toc .ch>a{display:block; padding:6px 2px 6px 11px; margin-left:-11px; line
   border-left:2px solid transparent; color:var(--ink); text-decoration:none}
 aside.toc .ch>a:hover{color:var(--accent)}
 aside.toc .ch.on>a{color:var(--accent); border-left-color:var(--accent); font-weight:600;
-  background:rgba(138,109,59,.055)}
+  background:var(--accent-soft)}
 aside.toc .subs{display:none; list-style:none; margin:0 0 8px; padding:0}
 aside.toc .ch.on .subs{display:block}
 aside.toc .subs a{display:block; padding:3px 0 3px 13px; font-size:11.5px; line-height:1.5;
   color:var(--ink-faint); text-decoration:none}
 aside.toc .subs a:hover,aside.toc .subs a.on{color:var(--accent)}
 aside.toc .dots,aside.toc .pg{display:none}
-.toc-toggle{display:none; border:1px solid var(--rule); background:#fffdf8; color:var(--accent);
+.toc-toggle{display:none; border:1px solid var(--rule); background:var(--stripe); color:var(--accent);
   font-family:var(--sans); font-size:12px; letter-spacing:.08em; padding:6px 12px; border-radius:2px;
   cursor:pointer}
 .side-foot{margin-top:22px; padding-top:16px; border-top:1px solid var(--rule);
@@ -107,7 +131,9 @@ aside.toc .dots,aside.toc .pg{display:none}
 .cover .sub{margin-top:20px; font-size:16.5px; color:var(--ink-soft); letter-spacing:.04em}
 .cover .meta{margin-top:13px; font-family:var(--sans); font-size:12px; letter-spacing:.13em;
   color:var(--ink-faint)}
-.cover .rule{margin-top:34px; height:2px; background:var(--rule)}
+.cover .rule{margin-top:30px; width:64px; height:2px; background:var(--accent); opacity:.55}
+.cover .byline{margin-top:22px; font-family:var(--sans); font-size:12.5px;
+  letter-spacing:.22em; color:var(--ink-soft)}
 .cover-vols{list-style:none; margin:26px 0 0; padding:0; font-family:var(--sans);
   font-size:14px; color:var(--ink-soft)}
 .cover-vols li{margin:7px 0}
@@ -117,16 +143,16 @@ aside.toc .dots,aside.toc .pg{display:none}
 article h1{font-size:28px; line-height:1.4; margin:64px 0 8px; padding-top:30px;
   border-top:1px solid var(--rule); font-weight:700}
 article h1:first-child{margin-top:0; border-top:none; padding-top:0}
-article h2{font-size:21px; line-height:1.5; margin:44px 0 12px; font-weight:700; color:#3a3227}
-article h3{font-size:17.5px; margin:30px 0 10px; font-weight:700; color:#4a3f2e}
+article h2{font-size:21px; line-height:1.5; margin:44px 0 12px; font-weight:700; color:var(--h2)}
+article h3{font-size:17.5px; margin:30px 0 10px; font-weight:700; color:var(--h3)}
 article h2::before{content:""; display:inline-block; width:6px; height:6px; background:var(--accent);
   vertical-align:middle; margin-right:10px; transform:translateY(-2px)}
 p{margin:0 0 18px; text-align:justify}
-strong{font-weight:700; color:#241f19}
-em{font-style:normal; border-bottom:1px solid #cfc2a3}
+strong{font-weight:700; color:var(--strong)}
+em{font-style:normal; border-bottom:1px solid var(--em-line)}
 blockquote{
   margin:22px 0; padding:14px 22px; border-left:3px solid var(--accent);
-  background:#f7f2e4; color:var(--ink-soft); font-size:16px;
+  background:var(--quote-bg); color:var(--ink-soft); font-size:16px;
 }
 blockquote p:last-child{margin-bottom:0}
 ul,ol{margin:0 0 18px; padding-left:26px}
@@ -135,17 +161,17 @@ li>p{margin:0}
 table{border-collapse:collapse; width:100%; margin:24px 0; font-size:15px;
   font-family:"PingFang SC","Hiragino Sans GB",sans-serif; line-height:1.7}
 th,td{border:1px solid var(--rule); padding:9px 12px; text-align:left; vertical-align:top}
-th{background:#f2ecdd; font-weight:600; color:#3a3227}
-tbody tr:nth-child(even){background:#fdfbf5}
+th{background:var(--surface); font-weight:600; color:var(--h2)}
+tbody tr:nth-child(even){background:var(--stripe)}
 code{font-family:var(--mono); font-size:.88em;
   background:var(--code-bg); padding:1px 5px; border-radius:3px}
-pre{background:#f4efe1; border:1px solid var(--rule); padding:16px 18px; overflow:auto;
+pre{background:var(--pre-bg); border:1px solid var(--rule); padding:16px 18px; overflow:auto;
   margin:20px 0; line-height:1.65}
 pre code{background:none; padding:0; font-size:13px}
 hr{border:none; border-top:1px solid var(--rule); margin:40px 0}
 svg{display:block; max-width:100%; height:auto; margin:26px auto}
 figure{margin:26px 0}
-a{color:#7a5c2e}
+a{color:var(--link)}
 .section-note{font-family:var(--sans); font-size:13px; color:var(--ink-soft)}
 .vol-title{text-align:center; margin:96px 0 40px; padding:60px 0; border-top:1px solid var(--rule);
   border-bottom:1px solid var(--rule)}
@@ -162,10 +188,9 @@ a{color:#7a5c2e}
   .shell{display:block; box-shadow:none; max-width:none; background:transparent; min-height:0}
   .cover,.article{padding:0; max-width:none}
   article{padding:0}
-  /* 封面独占一页，目录紧随其后独占一页 —— 靠 DOM 顺序（cover → toc → article）自然成页 */
-  .cover{page-break-after:always; break-after:page}
-  .cover h1{font-size:30pt; margin-top:26mm}
-  .cover .rule{background:none; height:0}
+  /* 封面页由 output/covers/text-*.html 单独打印后合并为第 1 页（不带页眉页脚），
+     所以正文里的网页封面在印刷时必须隐藏，否则会多出一页重复封面 */
+  .cover{display:none; border:none}
   aside.toc{position:static; height:auto; overflow:visible; border-right:0; background:none;
     padding:0 0 6mm; page-break-after:always; break-after:page; font-size:10pt}
   aside.toc .side-head{border-bottom:1px solid var(--rule); margin-bottom:5mm; padding-bottom:4mm}
@@ -209,9 +234,8 @@ a{color:#7a5c2e}
     border-right:0; border-bottom:1px solid var(--rule); padding:18px 22px 20px}
   aside.toc ol.chaps{display:none}          /* 窄屏折叠，按钮展开，避免目录把正文顶到很下面 */
   aside.toc.open ol.chaps{display:block}
-  aside.toc .side-head{display:flex; align-items:center; justify-content:space-between; gap:14px;
-    border-bottom:none; padding-bottom:0}
-  aside.toc .side-head .backlink{margin-bottom:0}
+  aside.toc .side-head{border-bottom:none; padding-bottom:0}
+  aside.toc .side-top{margin-bottom:0}
   aside.toc .bk,aside.toc .side-foot{display:none}   /* 窄屏封面已有书名，避免重复 */
   article{grid-column:1; grid-row:3; padding:0 22px 64px}
   .cover h1{font-size:32px}
@@ -424,6 +448,15 @@ def render_volume(vid):
     return articles, toc, files
 
 
+THEME_INIT = """<script>
+/* 主题：本地记忆 > 系统偏好；必须在 <body> 渲染前跑，避免闪一下浅色 */
+(function(){try{
+  var t=localStorage.getItem('ab-theme');
+  if(!t) t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+  if(t==='dark') document.documentElement.setAttribute('data-theme','dark');
+}catch(e){}})();
+</script>"""
+
 NAV_JS = """<script>
 (function(){
   var bar=document.getElementById('bar'),
@@ -447,6 +480,18 @@ NAV_JS = """<script>
     var max=(document.documentElement.scrollHeight-window.innerHeight)||1;
     bar.style.width=Math.max(0,Math.min(100,(window.scrollY||0)/max*100))+'%';
   }
+  var th=document.querySelector('.theme-toggle');
+  function paintTheme(){
+    var dark=document.documentElement.getAttribute('data-theme')==='dark';
+    if(th){ th.textContent=dark?'☀':'☾'; th.title=dark?'切到浅色':'切到深色'; }
+  }
+  if(th){ th.addEventListener('click',function(){
+    var root=document.documentElement, dark=root.getAttribute('data-theme')==='dark';
+    if(dark){ root.removeAttribute('data-theme'); } else { root.setAttribute('data-theme','dark'); }
+    try{ localStorage.setItem('ab-theme', dark?'light':'dark'); }catch(e){}
+    paintTheme();
+  });}
+  paintTheme();
   var tg=document.querySelector('.toc-toggle');
   if(tg){ tg.addEventListener('click',function(e){
     e.preventDefault();
@@ -459,6 +504,62 @@ NAV_JS = """<script>
   run();
 })();
 </script>"""
+
+
+AUTHOR = "kimmking"
+
+COVER_PAGE_CSS = """
+@page{size:A4; margin:0}
+*{box-sizing:border-box}
+html,body{margin:0; padding:0; background:#fbf8f1; color:#2f2b26;
+  font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact}
+.sheet{width:210mm; height:297mm; padding:84mm 26mm 20mm; text-align:center; overflow:hidden}
+.kicker{font-family:"SF Mono",Menlo,monospace; font-size:10.5pt; letter-spacing:.34em; color:#8a6d3b}
+h1{font-size:38pt; line-height:1.2; letter-spacing:.05em; margin:13mm 0 0; font-weight:700}
+.sub{margin-top:7mm; font-size:13.5pt; color:#57503f; letter-spacing:.04em}
+.meta{margin-top:5mm; font-family:"PingFang SC",sans-serif; font-size:9.5pt;
+  letter-spacing:.13em; color:#8b8069}
+.rule{width:58mm; height:1px; background:#cfc2a3; margin:13mm auto 0}
+.byline{margin-top:11mm; font-size:13pt; letter-spacing:.24em; color:#2f2b26}
+.vols{list-style:none; margin:12mm 0 0; padding:0; font-family:"PingFang SC",sans-serif;
+  font-size:10.5pt; line-height:2.05; color:#57503f}
+.vols b{color:#8a6d3b; margin-right:10mm; font-weight:600}
+.foot{position:absolute; left:0; right:0; bottom:20mm; text-align:center;
+  font-family:"PingFang SC",sans-serif; font-size:8.5pt; letter-spacing:.2em; color:#a89b7c}
+"""
+
+
+def cover_block(kicker, title, sub, meta, vols=""):
+    """封面正文块：网页封面与 PDF 首页共用同一份内容。"""
+    v = '<ol class="vols">%s</ol>' % vols if vols else ""
+    return ('<div class="kicker">%s</div>\n  <h1>%s</h1>\n  <div class="sub">%s</div>\n'
+            '  <div class="meta">%s</div>\n  <div class="rule"></div>\n'
+            '  <div class="byline">%s　著</div>%s' % (kicker, title, sub, meta, AUTHOR, v))
+
+
+def cover_page_html(vid, kicker, title, sub, meta, vols=""):
+    """独立封面页：单独打印成 PDF 第 1 页，不带页眉页脚。"""
+    vols_html = "".join('<li><b>%s</b>%s</li>' % (a, b) for a, b in vols) if vols else ""
+    return """<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>封面 · %(title)s</title>
+<meta name="author" content="%(author)s">
+<style>%(css)s</style></head>
+<body><div class="sheet">
+  %(block)s
+  <div class="foot">程序员的进阶书　·　%(author)s　·　2026</div>
+</div></body></html>
+""" % {"css": COVER_PAGE_CSS, "author": AUTHOR, "title": title,
+       "block": cover_block(kicker, title, sub, meta, vols_html)}
+
+
+def dump_outline(vid, base, items):
+    """写书签数据：[[级别, 标题, 正文页码], …]，封面页偏移由 outline.py 处理。"""
+    d = os.path.join(OUTPUT, "pdf")
+    os.makedirs(d, exist_ok=True)
+    path = os.path.join(d, ".outline-%s.json" % base)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(items, fh, ensure_ascii=False, indent=0)
 
 
 def vol_stats(vid):
@@ -504,9 +605,14 @@ def build_sidebar(vid, toc, pagemap, title, series):
 
     return """<aside class="toc">
 <div class="side-head">
-  <a class="backlink" href="index.html">← 全书目录</a>
-  <button class="toc-toggle" type="button">目录</button>
-  <div class="bk">%s<small>%s · %d 章 · %s 字</small></div>
+  <div class="side-top">
+    <a class="backlink" href="index.html">← 全书目录</a>
+    <span class="side-tools">
+      <button class="toc-toggle" type="button">目录</button>
+      <button class="theme-toggle" type="button" aria-label="切换深色 / 浅色">◐</button>
+    </span>
+  </div>
+  <div class="bk">%s<small>%s · %d 章 · %s 字 · kimmking 著</small></div>
 </div>
 <ol class="chaps">%s</ol>
 <div class="side-foot">屏幕阅读稿 · 目录随滚动高亮<a href="pdf/%s-%s.pdf">下载 A4 印刷稿</a></div>
@@ -541,22 +647,21 @@ def build_volume(vid):
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>程序员的进阶书 · %(series)s %(short)s</title>
+<meta name="author" content="kimmking">
 <style>%(css)s</style>
+%(theme)s
 </head>
 <body>
 <div id="bar"></div>
 <div class="shell">
 <header class="cover">
-  <div class="kicker">%(series)s　/　VOL.%(no)s</div>
-  <h1>%(short)s</h1>
-  <div class="sub">%(sub)s</div>
-  <div class="meta">%(chapters)d 章 · %(words)s 字 · 程序员的进阶书 五册本</div>
-  <div class="rule"></div>
+  %(cover)s
 </header>
 %(nav)s
 <article>
 %(body)s
 <div class="footer">
+  <p>程序员的进阶书 · %(series)s %(short)s　·　作者 kimmking　·　2026</p>
   <p>源码：manuscript/%(vid)s/ · 构建：tools/build.py · 本文件为自动生成的阅读稿，请勿直接编辑。</p>
   <p>A4 印刷稿：<a href="pdf/%(vid)s-%(short)s.pdf">%(vid)s-%(short)s.pdf</a>　·　<a href="index.html">回到全书目录</a></p>
 </div>
@@ -569,12 +674,28 @@ def build_volume(vid):
         "css": CSS, "series": series, "short": short, "sub": sub, "title": title, "vid": vid,
         "no": "0%d" % (sorted(VOLUMES).index(vid) + 1),
         "chapters": chapters, "words": format(words, ","),
+        "cover": cover_block("%s　/　VOL.0%d" % (series, sorted(VOLUMES).index(vid) + 1),
+                             short, sub, "%d 章 · %s 字 · 程序员的进阶书 五册本" % (chapters, format(words, ","))),
+        "theme": THEME_INIT,
         "nav": nav, "body": "\n".join(articles), "js": NAV_JS,
     }
     os.makedirs(OUTPUT, exist_ok=True)
     out = os.path.join(OUTPUT, "%s-%s.html" % (vid, title.split("：")[0]))
     with open(out, "w", encoding="utf-8") as fh:
         fh.write(page)
+    # 书签数据：章级大纲 + 目录页码（outline.py 合并后写进 PDF 大纲）
+    items = [[1, "%s · %s" % (series, short), 0]]
+    for level, text, anchor in toc:
+        if level != 1:
+            continue
+        items.append([2, re.sub(r"<[^>]+>", "", text).strip(), pagemap.get(anchor, 1)])
+    dump_outline("v%s" % vid[1:], base=os.path.basename(out).replace(".html", ""), items=items)
+
+    cover_dir = os.path.join(OUTPUT, "covers")
+    os.makedirs(cover_dir, exist_ok=True)
+    with open(os.path.join(cover_dir, "text-%s.html" % vid), "w", encoding="utf-8") as fh:
+        fh.write(cover_page_html(vid, "%s　/　VOL.0%d" % (series, sorted(VOLUMES).index(vid) + 1),
+                                 short, sub, "%d 章 · %s 字" % (chapters, format(words, ","))))
     print("已生成 %s（%d 篇，%d 条目）" % (os.path.relpath(out, ROOT), len(files), len(toc)))
     return out
 
@@ -582,6 +703,7 @@ def build_volume(vid):
 def build_combined():
     """五册合订本：连续页码的总目录 + 各册扉页 + 全部正文。"""
     pagemap = load_pagemap("all")
+    outline_items = [[1, "程序员的进阶书", 0]]
     chapters = words = 0
     items, parts = [], []
     for vid in sorted(VOLUMES):
@@ -597,21 +719,34 @@ def build_combined():
         chapters += c
         words += w
         items.append('<li class="vol">%s　%s</li>' % (series, title.split("：")[0]))
+        first_ch_page = None
         for level, text, anchor in toc:
             if level != 1:
                 continue
             key = "%s#%s" % (vid, anchor)
+            plain = re.sub(r"<[^>]+>", "", text).strip()
+            if key in pagemap and first_ch_page is None:
+                first_ch_page = pagemap[key]
+                outline_items.append([2, "%s · %s" % (series, title.split("：")[0]),
+                                      max(1, first_ch_page - 1)])
+            outline_items.append([3, plain, pagemap.get(key, first_ch_page or 1)])
             pg = ('<span class="dots"></span><span class="pg">%d</span>' % pagemap[key]
                   if key in pagemap else "")
             items.append('<li class="ch"><a href="#%s">%s</a>%s</li>' % (anchor, text, pg))
 
     cover_vols = "".join('<li><b>%s</b>%s</li>' % (VOLUMES[v][1], VOLUMES[v][0])
                          for v in sorted(VOLUMES))
+    cover_vols_pairs = [(VOLUMES[v][1], VOLUMES[v][0]) for v in sorted(VOLUMES)]
     nav = """<aside class="toc all">
 <div class="side-head">
-  <a class="backlink" href="index.html">← 全书目录</a>
-  <button class="toc-toggle" type="button">目录</button>
-  <div class="bk">程序员的进阶书<small>全五册 · %d 章 · %s 字</small></div>
+  <div class="side-top">
+    <a class="backlink" href="index.html">← 全书目录</a>
+    <span class="side-tools">
+      <button class="toc-toggle" type="button">目录</button>
+      <button class="theme-toggle" type="button" aria-label="切换深色 / 浅色">◐</button>
+    </span>
+  </div>
+  <div class="bk">程序员的进阶书<small>全五册 · %d 章 · %s 字 · kimmking 著</small></div>
 </div>
 <ol class="chaps">%s</ol>
 <div class="side-foot">合订本 · 连续页码<a href="pdf/全书合订本.pdf">下载 A4 印刷稿</a></div>
@@ -623,24 +758,21 @@ def build_combined():
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>程序员的进阶书 · 全五册合订本</title>
+<meta name="author" content="kimmking">
 <style>%(css)s</style>
+%(theme)s
 </head>
 <body>
 <div id="bar"></div>
 <div class="shell">
 <header class="cover">
-  <div class="kicker">全五册　/　COMPLETE EDITION</div>
-  <h1>程序员的进阶书</h1>
-  <div class="sub">五册合订本 · 认知 → 工程 → 组织 → 决策 → 成长</div>
-  <div class="meta">%(chapters)d 章 · %(words)s 字 · 连续页码</div>
-  <div class="rule"></div>
-  <ol class="cover-vols">%(vols)s</ol>
+  %(cover)s
 </header>
 %(nav)s
 <article>
 %(body)s
 <div class="footer">
-  <p>全五册合订本 · 构建：tools/build.py · 本文件为自动生成的阅读稿，请勿直接编辑。</p>
+  <p>全五册合订本 · 作者 kimmking · 2026　·　构建：tools/build.py · 本文件为自动生成的阅读稿，请勿直接编辑。</p>
   <p>A4 印刷稿：<a href="pdf/全书合订本.pdf">全书合订本.pdf</a>　·　<a href="index.html">回到全书目录</a></p>
 </div>
 </article>
@@ -648,12 +780,25 @@ def build_combined():
 %(js)s
 </body>
 </html>
-""" % {"css": CSS, "vols": cover_vols, "nav": nav, "body": "\n".join(parts),
-       "chapters": chapters, "words": format(words, ","), "js": NAV_JS}
+""" % {"css": CSS, "nav": nav, "body": "\n".join(parts), "theme": THEME_INIT,
+       "cover": cover_block("全五册　/　COMPLETE EDITION", "程序员的进阶书",
+                            "五册合订本 · 认知 → 工程 → 组织 → 决策 → 成长",
+                            "%d 章 · %s 字 · 连续页码" % (chapters, format(words, ",")),
+                            cover_vols),
+       "js": NAV_JS}
     os.makedirs(OUTPUT, exist_ok=True)
     out = os.path.join(OUTPUT, "全书合订本.html")
     with open(out, "w", encoding="utf-8") as fh:
         fh.write(page)
+    dump_outline("all", base="全书合订本", items=outline_items)
+
+    cover_dir = os.path.join(OUTPUT, "covers")
+    os.makedirs(cover_dir, exist_ok=True)
+    with open(os.path.join(cover_dir, "text-all.html"), "w", encoding="utf-8") as fh:
+        fh.write(cover_page_html("all", "全五册　/　COMPLETE EDITION", "程序员的进阶书",
+                                 "五册合订本 · 认知 → 工程 → 组织 → 决策 → 成长",
+                                 "%d 章 · %s 字 · 连续页码" % (chapters, format(words, ",")),
+                                 cover_vols_pairs))
     print("已生成 %s（5 册，%d 个章级条目）" % (os.path.relpath(out, ROOT), chapters))
     return out
 

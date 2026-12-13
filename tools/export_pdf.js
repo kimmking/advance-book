@@ -155,21 +155,21 @@ const footerTemplate = `
       console.log("已导出", path.relative(ROOT, out), (fs.statSync(out).size / 1024 / 1024).toFixed(2) + " MB");
     }
 
-    // 封面：按 1240×1754 px 的 1:1 物理尺寸打印（96 css-px = 1in），
-    // 交给 merge_cover.py 缩放到 A4 首页，矢量文字不会糊。
+    // 封面：output/covers/text-<vid>.html 是 A4 满版文字封面，不带页眉页脚，
+    // 由 merge_cover.py 合到正文前，成为 PDF 第 1 页。
     fs.mkdirSync(COVER_DIR, { recursive: true });
     for (const vid of COVERS) {
-      const file = path.join(ROOT, "design", "covers", `${vid}.html`);
+      const file = path.join(OUT, "covers", `text-${vid}.html`);
       if (!fs.existsSync(file)) { console.log("跳过（无封面）：", vid); continue; }
       const loaded = cdp.once("Page.loadEventFired");
       await cdp.send("Page.navigate", { url: "file://" + encodeURI(file) });
       await loaded;
-      await sleep(300);
+      await sleep(250);
       const { data } = await cdp.send("Page.printToPDF", {
         printBackground: true,
         displayHeaderFooter: false,
         marginTop: 0, marginBottom: 0, marginLeft: 0, marginRight: 0,
-        paperWidth: 1240 / 96, paperHeight: 1754 / 96,
+        paperWidth: 210 / 25.4, paperHeight: 297 / 25.4,
       });
       const out = path.join(COVER_DIR, `${vid}.pdf`);
       fs.writeFileSync(out, Buffer.from(data, "base64"));
