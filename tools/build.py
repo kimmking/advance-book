@@ -467,17 +467,35 @@ def build_combined():
 def build_index(entries):
     if not entries:
         return
-    lis = "".join('<li><a href="%s">%s %s</a></li>' % (os.path.basename(p), VOLUMES.get(v, ("", ""))[1], VOLUMES.get(v, ("", "?"))[0]) for v, p in entries)
+    lis = "".join('<li><a href="%s">%s　%s</a></li>'
+                  % (os.path.basename(p), VOLUMES.get(v, ("", ""))[1], VOLUMES.get(v, ("", "?"))[0])
+                  for v, p in entries)
+    pdfs = []
+    for v, p in entries:
+        base = os.path.basename(p).replace(".html", "")
+        pdf = "pdf/%s.pdf" % base
+        if os.path.exists(os.path.join(OUTPUT, pdf)):
+            pdfs.append('<li><a href="%s">%s　%s（PDF）</a></li>'
+                        % (pdf, VOLUMES.get(v, ("", ""))[1], VOLUMES.get(v, ("", "?"))[0]))
+    allpdf = os.path.exists(os.path.join(OUTPUT, "pdf", "全书合订本.pdf"))
+    pdf_block = ""
+    if pdfs:
+        pdf_block = ("<h2>印刷稿（A4）</h2><ul>%s%s</ul>"
+                     "<p class=\"section-note\">合订本为连续页码，单册各自从第 1 页起；"
+                     "重出见 README 的「构建与导出」。</p>"
+                     % ("".join(pdfs),
+                        '<li><a href="pdf/全书合订本.pdf">全五册合订本（PDF）</a></li>' if allpdf else ""))
     page = """<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>程序员的进阶书 · 构建索引</title><style>%s</style></head>
 <body><div class="page">
 <header class="book-head"><div class="series">程序员的进阶书</div>
-<h1>构建索引</h1><div class="sub">本页由 tools/build.py 生成，列出当前已构建的全部册</div></header>
-<article><ul>%s</ul>
-<p class="section-note">尚未开始正文的册，其设计见 docs/ 下的详细设计文件。</p>
-</article></div></body></html>""" % (CSS, lis)
+<h1>构建索引</h1><div class="sub">本页由 tools/build.py 生成，列出已构建的全部册与印刷稿</div></header>
+<article><h2>阅读稿（屏幕）</h2><ul>%s</ul>
+<p class="section-note">合订本：<a href="全书合订本.html">全书合订本.html</a></p>
+%s
+</article></div></body></html>""" % (CSS, lis, pdf_block)
     out = os.path.join(OUTPUT, "index.html")
     with open(out, "w", encoding="utf-8") as fh:
         fh.write(page)
