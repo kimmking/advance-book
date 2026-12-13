@@ -15,7 +15,7 @@ import sys
 import pymupdf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PDF_DIR = os.path.join(ROOT, "output", "pdf")
+PDF_DIR = os.path.join(ROOT, "output", "pdf", ".body")
 
 # A4 + 20mm/16mm/22mm 边距，换算成 pt（1mm = 2.8346pt）
 M_LEFT = M_RIGHT = 16 * 2.8346

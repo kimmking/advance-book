@@ -15,7 +15,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_refs as CR
 
-PDF_DIR = os.path.join(CR.ROOT, "output", "pdf")
+PDF_DIR = os.path.join(CR.ROOT, "output", "pdf", ".body")
 VOL_FILE = {"v1": "v1-行业定位", "v2": "v2-工程难题", "v3": "v3-团队困境",
             "v4": "v4-设计悖论", "v5": "v5-其他讨论"}
 

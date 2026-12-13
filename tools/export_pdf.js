@@ -13,9 +13,12 @@ const http = require("http");
 
 const ROOT = path.resolve(__dirname, "..");
 const OUT = path.join(ROOT, "output");
-const PDF_DIR = path.join(OUT, "pdf");
+const PDF_DIR = path.join(OUT, "pdf", ".body");   // 正文（无封面），供 toc_pages / qa_pdf 读取
+const COVER_DIR = path.join(OUT, "pdf", ".covers"); // 封面单页 PDF，供 merge_cover 合成
 const PORT = 9333;
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+
+const COVERS = ["v1", "v2", "v3", "v4", "v5", "all"];
 
 const VOLS = [
   ["v1-行业定位", "第一册 · 行业定位"],
@@ -150,6 +153,27 @@ const footerTemplate = `
       const out = path.join(PDF_DIR, `${base}.pdf`);
       fs.writeFileSync(out, Buffer.from(data, "base64"));
       console.log("已导出", path.relative(ROOT, out), (fs.statSync(out).size / 1024 / 1024).toFixed(2) + " MB");
+    }
+
+    // 封面：按 1240×1754 px 的 1:1 物理尺寸打印（96 css-px = 1in），
+    // 交给 merge_cover.py 缩放到 A4 首页，矢量文字不会糊。
+    fs.mkdirSync(COVER_DIR, { recursive: true });
+    for (const vid of COVERS) {
+      const file = path.join(ROOT, "design", "covers", `${vid}.html`);
+      if (!fs.existsSync(file)) { console.log("跳过（无封面）：", vid); continue; }
+      const loaded = cdp.once("Page.loadEventFired");
+      await cdp.send("Page.navigate", { url: "file://" + encodeURI(file) });
+      await loaded;
+      await sleep(300);
+      const { data } = await cdp.send("Page.printToPDF", {
+        printBackground: true,
+        displayHeaderFooter: false,
+        marginTop: 0, marginBottom: 0, marginLeft: 0, marginRight: 0,
+        paperWidth: 1240 / 96, paperHeight: 1754 / 96,
+      });
+      const out = path.join(COVER_DIR, `${vid}.pdf`);
+      fs.writeFileSync(out, Buffer.from(data, "base64"));
+      console.log("已导出封面", path.relative(ROOT, out));
     }
   } finally {
     chrome.kill("SIGTERM");

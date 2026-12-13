@@ -347,6 +347,15 @@ def render_volume(vid):
     return articles, toc, files
 
 
+def cover_plate(vid):
+    """单册页顶部的封面图版；尚未出图时返回空串。"""
+    img = os.path.join(OUTPUT, "covers", "%s.jpg" % vid)
+    if not os.path.exists(img):
+        return ""
+    return ('<figure class="bookcover"><a href="covers/%s.html" title="查看封面原稿">'
+            '<img src="covers/%s.jpg" alt="%s 封面"></a></figure>\n' % (vid, vid, vid))
+
+
 def build_volume(vid):
     rendered = render_volume(vid)
     if not rendered:
@@ -378,10 +387,22 @@ def build_volume(vid):
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>程序员的进阶书 · %(series)s %(title)s</title>
 <style>%(css)s</style>
+<style>
+/* 屏幕版封面图版：点击可看 1240×1754 单页原稿；印刷稿由 PDF 首矢量页承担，这里隐藏 */
+.backlink{display:inline-block;margin:0 0 22px;font-size:13px;letter-spacing:.12em;
+  color:#8a6d3b;text-decoration:none;border-bottom:1px solid transparent}
+.backlink:hover{border-bottom-color:#8a6d3b}
+.bookcover{margin:0 0 54px;display:flex;justify-content:center}
+.bookcover img{width:min(430px,70vw);display:block;border-radius:2px;
+  box-shadow:0 22px 54px rgba(20,32,46,.28),0 0 0 1px rgba(20,40,60,.10);transition:transform .25s,box-shadow .25s}
+.bookcover a:hover img{transform:translateY(-4px);box-shadow:0 30px 66px rgba(20,32,46,.34),0 0 0 1px rgba(30,120,150,.45)}
+@media print{.bookcover,.backlink{display:none}}
+</style>
 </head>
 <body>
 <div class="page">
-<header class="book-head">
+<a class="backlink" href="index.html">← 全书目录</a>
+%(cover)s<header class="book-head">
   <div class="series">程序员的进阶书 · %(series)s</div>
   <h1>%(title)s</h1>
   <div class="sub buildnote">源码：manuscript/%(vid)s/ · 构建：tools/build.py · 本文件为自动生成的阅读稿</div>
@@ -395,7 +416,7 @@ def build_volume(vid):
 </html>
 """ % {
         "css": CSS, "series": series, "title": title, "vid": vid,
-        "nav": "\n".join(nav), "body": "\n".join(articles),
+        "nav": "\n".join(nav), "body": "\n".join(articles), "cover": cover_plate(vid),
     }
     os.makedirs(OUTPUT, exist_ok=True)
     out = os.path.join(OUTPUT, "%s-%s.html" % (vid, title.split("：")[0]))
@@ -440,6 +461,14 @@ def build_combined():
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>程序员的进阶书 · 全五册合订本</title>
 <style>%(css)s</style>
+<style>
+/* 屏幕版封面图版：点击可看 1240×1754 单页原稿；印刷稿由 PDF 首矢量页承担，这里隐藏 */
+.bookcover{margin:0 0 54px;display:flex;justify-content:center}
+.bookcover img{width:min(430px,70vw);display:block;border-radius:2px;
+  box-shadow:0 22px 54px rgba(20,32,46,.28),0 0 0 1px rgba(20,40,60,.10);transition:transform .25s,box-shadow .25s}
+.bookcover a:hover img{transform:translateY(-4px);box-shadow:0 30px 66px rgba(20,32,46,.34),0 0 0 1px rgba(30,120,150,.45)}
+@media print{.bookcover{display:none}}
+</style>
 </head>
 <body>
 <div class="page">
@@ -486,17 +515,37 @@ def build_index(entries):
                      "重出见 README 的「构建与导出」。</p>"
                      % ("".join(pdfs),
                         '<li><a href="pdf/全书合订本.pdf">全五册合订本（PDF）</a></li>' if allpdf else ""))
+    wall = []
+    for v, _p in entries:
+        thumb = os.path.join(OUTPUT, "covers", "%s-s.jpg" % v)
+        if not os.path.exists(thumb):
+            continue
+        wall.append('<a class="cv" href="covers/%s.html"><img src="covers/%s-s.jpg" alt="封面"></a>'
+                    % (v, v))
+    if os.path.exists(os.path.join(OUTPUT, "covers", "all-s.jpg")):
+        wall.append('<a class="cv" href="covers/all.html"><img src="covers/all-s.jpg" alt="合订本封面"></a>')
+    cover_block = ""
+    if wall:
+        cover_block = ('<h2>封面</h2><div class="coverwall">%s</div>'
+                       '<p class="section-note">五册各一张 A4 封面，加一张合订本封面；'
+                       '点图看 1240×1754 原稿，合览见 <a href="covers.html">covers.html</a>。</p>'
+                       % "".join(wall))
     page = """<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>程序员的进阶书 · 构建索引</title><style>%s</style></head>
+<title>程序员的进阶书 · 构建索引</title><style>%s</style>
+<style>.coverwall{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:20px 0 6px}
+.coverwall .cv img{width:100%%;display:block;border-radius:2px;box-shadow:0 10px 24px rgba(20,32,46,.22)}
+.coverwall .cv:hover img{box-shadow:0 16px 32px rgba(20,32,46,.3)}
+@media (max-width:900px){.coverwall{grid-template-columns:repeat(3,1fr)}}
+@media print{.coverwall{display:none}}</style></head>
 <body><div class="page">
 <header class="book-head"><div class="series">程序员的进阶书</div>
 <h1>构建索引</h1><div class="sub">本页由 tools/build.py 生成，列出已构建的全部册与印刷稿</div></header>
-<article><h2>阅读稿（屏幕）</h2><ul>%s</ul>
+<article>%s<h2>阅读稿（屏幕）</h2><ul>%s</ul>
 <p class="section-note">合订本：<a href="全书合订本.html">全书合订本.html</a></p>
 %s
-</article></div></body></html>""" % (CSS, lis, pdf_block)
+</article></div></body></html>""" % (CSS, cover_block, lis, pdf_block)
     out = os.path.join(OUTPUT, "index.html")
     with open(out, "w", encoding="utf-8") as fh:
         fh.write(page)

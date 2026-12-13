@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>其他讨论 · 封面</title>
+<style>
+:root{--ink:#F2F6FD;--ink2:#AFBFD4;--ink3:#7F93AC;--line:rgba(130,180,210,.22);
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+  --accent:#7BD389;--accent2:#3E8C4C}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#05080D;overflow:hidden}
+.cover{position:relative;width:1240px;height:1754px;overflow:hidden;color:var(--ink);
+  font-family:var(--sans);
+  background:
+    radial-gradient(760px 620px at 84% 4%, rgba(120,190,220,.13), transparent 64%),
+    radial-gradient(700px 560px at 6% 96%, rgba(230,183,95,.10), transparent 62%),
+    linear-gradient(168deg,#060A11 0%,#0C1524 54%,#080E18 100%)}
+.grid{position:absolute;inset:0;
+  background-image:
+    linear-gradient(to right, rgba(126,178,206,.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(126,178,206,.05) 1px, transparent 1px),
+    linear-gradient(to right, rgba(126,178,206,.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(126,178,206,.075) 1px, transparent 1px);
+  background-size:22px 22px,22px 22px,110px 110px,110px 110px;
+  -webkit-mask-image:radial-gradient(120% 88% at 78% 6%, rgba(0,0,0,.9), rgba(0,0,0,.28) 62%, rgba(0,0,0,.8));
+          mask-image:radial-gradient(120% 88% at 78% 6%, rgba(0,0,0,.9), rgba(0,0,0,.28) 62%, rgba(0,0,0,.8))}
+.sheen{position:absolute;inset:0;opacity:.7;
+  background:linear-gradient(118deg,transparent 32%,rgba(255,255,255,.035) 46%,transparent 60%)}
+.band{position:absolute;left:0;top:0;width:100%;height:6px;display:flex}
+.band i{flex:1}
+.band .a{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.band .b{background:linear-gradient(90deg,var(--accent2),rgba(255,255,255,.35))}
+.corner{position:absolute;width:34px;height:34px;opacity:.75}
+.corner::before,.corner::after{content:"";position:absolute;background:var(--accent)}
+.corner::before{width:34px;height:1px}.corner::after{width:1px;height:34px}
+.c-tl{left:52px;top:52px}.c-tl::before{top:0;left:0}.c-tl::after{top:0;left:0}
+.c-br{right:52px;bottom:52px}.c-br::before{bottom:0;right:0}.c-br::after{bottom:0;right:0}
+
+.inner{position:absolute;inset:74px 86px 78px 86px;display:flex;flex-direction:column}
+.top{display:flex;align-items:flex-start;justify-content:space-between}
+.eyebrow{font-family:var(--mono);font-size:15px;letter-spacing:.34em;color:var(--accent)}
+.eyebrow b{color:rgba(255,255,255,.55);font-weight:400}
+.bigno{font-family:var(--mono);font-weight:700;font-size:176px;line-height:.74;
+  letter-spacing:-.05em;color:transparent;
+  -webkit-text-stroke:2.6px var(--accent);opacity:.24;margin:-10px -2px 0 0}
+.bigno.zh{font-family:var(--serif);font-size:150px;-webkit-text-stroke:2.2px var(--accent)}
+
+.mark{flex:1;display:flex;align-items:center;justify-content:center;padding:34px 0 26px;min-height:430px}
+.mark svg{width:94%;height:auto}
+
+.title{margin-top:118px;font-family:var(--serif);font-weight:700;font-size:100px;
+  line-height:1.12;letter-spacing:.03em;color:#FAFCFF;
+  text-shadow:0 0 48px rgba(120,190,220,.13)}
+.sub{margin-top:22px;font-size:27px;letter-spacing:.06em;color:var(--ink2);font-weight:400}
+.q{margin-top:14px;font-family:var(--mono);font-size:17px;letter-spacing:.14em;color:var(--accent)}
+.rule{margin:30px 0 0;height:1px;background:linear-gradient(90deg,var(--accent),var(--line) 42%,transparent)}
+.lines{margin-top:26px}
+.lines p{font-size:21px;line-height:2.0;color:var(--ink2);letter-spacing:.01em}
+
+.foot{margin-top:auto;padding-top:26px;border-top:1px solid var(--line);
+  display:flex;align-items:flex-end;justify-content:space-between}
+.series{font-family:var(--serif);font-size:21px;letter-spacing:.10em;color:rgba(255,255,255,.8)}
+.series i{font-style:normal;color:var(--ink3);font-family:var(--mono);font-size:13px;
+  letter-spacing:.26em;display:block;margin-bottom:8px}
+.dots{display:flex;gap:9px;align-items:center}
+.dots s{width:26px;height:3px;background:rgba(255,255,255,.16);text-decoration:none;display:block}
+.dots s.on{background:var(--accent);box-shadow:0 0 12px rgba(120,190,220,.13)}
+.year{font-family:var(--mono);font-size:13px;letter-spacing:.2em;color:var(--ink3)}
+</style></head>
+<body><div class="cover">
+  <div class="grid"></div><div class="sheen"></div>
+  <div class="band"><i class="a"></i><i class="b"></i></div>
+  <div class="corner c-tl"></div><div class="corner c-br"></div>
+  <div class="inner">
+    <div class="top">
+      <div>
+        <div class="eyebrow">第五册<b>　/　VOL.05</b></div>
+      </div>
+      <div class="bigno">05</div>
+    </div>
+    <div class="title">其他讨论</div>
+    <div class="sub">学习、影响力与长期主义</div>
+    <div class="q">怎么学、怎么被看见、怎么走得远</div>
+    <div class="mark"><svg width="760" height="470" viewBox="0 0 760 470" fill="none">
+      <g stroke="#7BD389" stroke-opacity=".18">
+        <path d="M80 60 V400 H700" stroke-width="1"/>
+        <path d="M80 330 H700 M80 260 H700 M80 190 H700 M80 120 H700" stroke-dasharray="2 8"/>
+      </g>
+      <path d="M80 386 C260 380 360 340 450 262 C540 184 600 122 690 74"
+            stroke="#7BD389" stroke-width="2.2" fill="none"/>
+      <path d="M80 386 C260 380 360 340 450 262 C540 184 600 122 690 74 L690 400 L80 400 Z"
+            fill="#7BD389" fill-opacity=".08"/>
+      <g fill="#7BD389">
+        <circle cx="450" cy="262" r="6"/><circle cx="690" cy="74" r="7"/>
+      </g>
+      <g font-family="PingFang SC,sans-serif" font-size="16" fill="#AFBFD4">
+        <text x="80" y="428">第 1 年</text><text x="662" y="428">第 10 年</text>
+      </g>
+    </svg></div>
+    <div class="rule"></div>
+    <div class="lines"><p>三类问题与两种复杂性作为总纲。</p><p>学习的五个层次、知识的闭环、输出与影响力，以及十年尺度上的复利。</p></div>
+    <div class="foot">
+      <div class="series"><i>PROGRAMMER'S ADVANCEMENT</i>程序员的进阶书 · 五册本</div>
+      <div class="dots"><s></s><s></s><s></s><s></s><s class="on"></s></div>
+      <div class="year">2026</div>
+    </div>
+  </div>
+</div></body></html>
