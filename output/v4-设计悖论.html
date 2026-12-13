@@ -34,6 +34,7 @@ nav.toc a{color:var(--ink); text-decoration:none; border-bottom:1px dotted trans
 nav.toc a:hover{color:var(--accent); border-bottom-color:#c4b795}
 nav.toc .lv1{margin-top:9px; font-weight:600}
 nav.toc .lv2{padding-left:20px; font-size:13px; color:var(--ink-soft); font-weight:400}
+nav.toc .dots,nav.toc .pg{display:none}
 nav.toc .lv2 a{color:var(--ink-soft)}
 article h1{font-size:28px; line-height:1.4; margin:64px 0 8px; padding-top:30px;
   border-top:1px solid var(--rule); font-weight:700}
@@ -68,14 +69,43 @@ svg{display:block; max-width:100%; height:auto; margin:26px auto}
 figure{margin:26px 0}
 a{color:#7a5c2e}
 .section-note{font-family:"PingFang SC",sans-serif; font-size:13px; color:var(--ink-soft)}
+.vol-title{text-align:center; margin:96px 0 40px; padding:60px 0; border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule)}
+.vol-title .series{font-family:"PingFang SC",sans-serif; font-size:13px; letter-spacing:.3em; color:var(--accent)}
+.vol-title h1{font-size:26px; margin:16px 0 0; border:none; padding:0}
+nav.toc .vol{margin:16px 0 6px; font-weight:700; color:var(--accent); font-size:14px; letter-spacing:.06em}
+nav.toc .vol:first-child{margin-top:0}
+.cover-vols{margin:26px 0 0; font-family:"PingFang SC",sans-serif; font-size:14px; color:var(--ink-soft)}
+.cover-vols li{margin:6px 0}
 @media print{
-  body{background:#fff; font-size:11.5pt}
-  .page{box-shadow:none; margin:0; padding:0 14mm; max-width:none}
-  nav.toc{page-break-after:always}
-  article h1{page-break-before:always}
-  article h1:first-child{page-break-before:auto}
-  h2,h3{page-break-after:avoid}
-  table,blockquote,svg{page-break-inside:avoid}
+  @page{size:A4; margin:20mm 16mm 22mm}
+  body{background:#fff; font-size:10.8pt; line-height:1.78}
+  .page{box-shadow:none; margin:0; padding:0; max-width:none; background:transparent}
+  .book-head{page-break-after:always; break-after:page; border-bottom:none; margin-bottom:0}
+  .book-head h1{font-size:30pt; margin-top:26mm}
+  .vol-title{page-break-before:always; break-before:page; page-break-after:auto; margin:0; padding-top:70mm;
+    border:none}
+  .vol-title h1{page-break-before:auto; break-before:auto}   /* 扉页标题不再另起一页 */
+  nav.toc{page-break-after:always; break-after:page; background:none; border:none; padding:0; margin:0}
+  nav.toc .lv2{display:none}          /* 印刷版目录只到章，避免目录占三页 */
+  nav.toc .lv1{margin:7px 0; font-size:12pt; display:flex; align-items:baseline}
+  nav.toc.all .lv1{margin:3px 0; font-size:10.2pt}          /* 合订本总目录：66 条压到两页 */
+  nav.toc.all .vol{margin:11px 0 4px; font-size:10.8pt}
+  nav.toc .lv1 a{flex:0 0 auto}
+  nav.toc .dots{display:block; flex:1 1 auto; border-bottom:1px dotted #c4b795;
+    margin:0 8px; transform:translateY(-3px)}
+  nav.toc .pg{display:inline-block; flex:0 0 auto; color:#57503f; font-variant-numeric:tabular-nums}
+  article h1{page-break-before:always; break-before:page; break-after:avoid}
+  article h1:first-child{page-break-before:auto; break-before:auto}
+  h2,h3,h4{page-break-after:avoid; break-after:avoid}
+  p,li{orphans:2; widows:2}
+  table{font-size:9.2pt; page-break-inside:auto; break-inside:auto}
+  table.keep{page-break-inside:avoid; break-inside:avoid}   /* 10 行以内整表不拆页 */
+  thead{display:table-header-group}    /* 表格跨页时表头重出 */
+  tr{page-break-inside:avoid; break-inside:avoid}   /* 行不破 */
+  svg,figure,blockquote,pre{page-break-inside:avoid; break-inside:avoid}
+  svg{max-height:196mm}
+  a{color:inherit; text-decoration:none}
 }
 @media (max-width:700px){
   .page{padding:34px 20px 60px}
@@ -92,13 +122,13 @@ a{color:#7a5c2e}
   <div class="sub">源码：manuscript/v4/ · 构建：tools/build.py · 本文件为自动生成的阅读稿</div>
 </header>
 <nav class="toc"><h2>目录</h2><ol>
-<li class="lv1"><a href="#导言-设计不是图纸-是决策的痕迹">导言　设计不是图纸，是决策的痕迹</a></li>
+<li class="lv1"><a href="#导言-设计不是图纸-是决策的痕迹">导言　设计不是图纸，是决策的痕迹</a><span class="dots"></span><span class="pg">3</span></li>
 <li class="lv2"><a href="#一个真实的开场">一个真实的开场</a></li>
 <li class="lv2"><a href="#本册的三句话">本册的三句话</a></li>
 <li class="lv2"><a href="#本册的结构">本册的结构</a></li>
 <li class="lv2"><a href="#写给三种读者">写给三种读者</a></li>
 <li class="lv2"><a href="#一个提醒">一个提醒</a></li>
-<li class="lv1"><a href="#第-1-章-设计是媒介-为什么-能跑起来-不等于设计完了">第 1 章　设计是媒介：为什么"能跑起来"不等于设计完了</a></li>
+<li class="lv1"><a href="#第-1-章-设计是媒介-为什么-能跑起来-不等于设计完了">第 1 章　设计是媒介：为什么"能跑起来"不等于设计完了</a><span class="dots"></span><span class="pg">6</span></li>
 <li class="lv2"><a href="#1-1-那句-设计完了">1.1 那句"设计完了"</a></li>
 <li class="lv2"><a href="#1-2-三种设计被混成了一个词">1.2 三种设计被混成了一个词</a></li>
 <li class="lv2"><a href="#1-3-设计的四个真实用途">1.3 设计的四个真实用途</a></li>
@@ -108,7 +138,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#1-7-什么时候值得写">1.7 什么时候值得写</a></li>
 <li class="lv2"><a href="#1-8-一个可以今天就用的做法">1.8 一个可以今天就用的做法</a></li>
 <li class="lv2"><a href="#1-9-一份填好的样例">1.9 一份填好的样例</a></li>
-<li class="lv1"><a href="#第-2-章-抽象-把复杂度藏在别人不用看的地方">第 2 章　抽象：把复杂度藏在别人不用看的地方</a></li>
+<li class="lv1"><a href="#第-2-章-抽象-把复杂度藏在别人不用看的地方">第 2 章　抽象：把复杂度藏在别人不用看的地方</a><span class="dots"></span><span class="pg">15</span></li>
 <li class="lv2"><a href="#2-1-一句被误解的话">2.1 一句被误解的话</a></li>
 <li class="lv2"><a href="#2-2-四个判据">2.2 四个判据</a></li>
 <li class="lv2"><a href="#2-3-抽象一定会泄漏">2.3 抽象一定会泄漏</a></li>
@@ -118,7 +148,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#2-7-两个案例">2.7 两个案例</a></li>
 <li class="lv2"><a href="#2-8-抽象自查十条">2.8 抽象自查十条</a></li>
 <li class="lv2"><a href="#2-9-怎么证明-藏住了">2.9 怎么证明"藏住了"</a></li>
-<li class="lv1"><a href="#第-3-章-边界与分解-架构的第一个动作是切分">第 3 章　边界与分解：架构的第一个动作是切分</a></li>
+<li class="lv1"><a href="#第-3-章-边界与分解-架构的第一个动作是切分">第 3 章　边界与分解：架构的第一个动作是切分</a><span class="dots"></span><span class="pg">24</span></li>
 <li class="lv2"><a href="#3-1-切分先于一切">3.1 切分先于一切</a></li>
 <li class="lv2"><a href="#3-2-三种切分依据">3.2 三种切分依据</a></li>
 <li class="lv2"><a href="#3-3-分层的意义与代价">3.3 分层的意义与代价</a></li>
@@ -128,7 +158,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#3-7-边界与组织">3.7 边界与组织</a></li>
 <li class="lv2"><a href="#3-8-一张拆分决策表">3.8 一张拆分决策表</a></li>
 <li class="lv2"><a href="#3-9-单元化落地的顺序">3.9 单元化落地的顺序</a></li>
-<li class="lv1"><a href="#第-4-章-取舍-没有最优-只有代价">第 4 章　取舍：没有最优，只有代价</a></li>
+<li class="lv1"><a href="#第-4-章-取舍-没有最优-只有代价">第 4 章　取舍：没有最优，只有代价</a><span class="dots"></span><span class="pg">32</span></li>
 <li class="lv2"><a href="#4-1-一句测试">4.1 一句测试</a></li>
 <li class="lv2"><a href="#4-2-一个昂贵的中台">4.2 一个昂贵的中台</a></li>
 <li class="lv2"><a href="#4-3-三种假取舍">4.3 三种假取舍</a></li>
@@ -137,7 +167,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#4-6-沉没成本与技术自尊">4.6 沉没成本与技术自尊</a></li>
 <li class="lv2"><a href="#4-7-一个取舍的实际过程">4.7 一个取舍的实际过程</a></li>
 <li class="lv2"><a href="#4-8-一个可以当场用的问法">4.8 一个可以当场用的问法</a></li>
-<li class="lv1"><a href="#第-5-章-性能设计-先定目标-再谈优化">第 5 章　性能设计：先定目标，再谈优化</a></li>
+<li class="lv1"><a href="#第-5-章-性能设计-先定目标-再谈优化">第 5 章　性能设计：先定目标，再谈优化</a><span class="dots"></span><span class="pg">41</span></li>
 <li class="lv2"><a href="#5-1-性能是一门-预算-生意">5.1 性能是一门"预算"生意</a></li>
 <li class="lv2"><a href="#5-2-从需求到指标">5.2 从需求到指标</a></li>
 <li class="lv2"><a href="#5-3-时延预算-毫秒去哪了">5.3 时延预算：毫秒去哪了</a></li>
@@ -146,7 +176,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#5-6-过早优化与延迟优化的边界">5.6 过早优化与延迟优化的边界</a></li>
 <li class="lv2"><a href="#5-7-性能与成本的对偶">5.7 性能与成本的对偶</a></li>
 <li class="lv2"><a href="#5-8-从-qps-到机器数">5.8 从 QPS 到机器数</a></li>
-<li class="lv1"><a href="#第-6-章-数据与逻辑同置-一个低延迟的真实决策">第 6 章　数据与逻辑同置：一个低延迟的真实决策</a></li>
+<li class="lv1"><a href="#第-6-章-数据与逻辑同置-一个低延迟的真实决策">第 6 章　数据与逻辑同置：一个低延迟的真实决策</a><span class="dots"></span><span class="pg">50</span></li>
 <li class="lv2"><a href="#6-1-一笔交易十步-每步-2ms">6.1 一笔交易十步，每步 2ms</a></li>
 <li class="lv2"><a href="#6-2-数据与逻辑分离-这个假设从哪来">6.2 "数据与逻辑分离"这个假设从哪来</a></li>
 <li class="lv2"><a href="#6-3-三种把逻辑搬到数据旁边的做法">6.3 三种把逻辑搬到数据旁边的做法</a></li>
@@ -155,7 +185,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#6-6-什么场景值得付这个代价">6.6 什么场景值得付这个代价</a></li>
 <li class="lv2"><a href="#6-7-如果重来一次">6.7 如果重来一次</a></li>
 <li class="lv2"><a href="#6-8-一个更小的落地做法">6.8 一个更小的落地做法</a></li>
-<li class="lv1"><a href="#第-7-章-接口即产品-网关与-api-设计的五条教训">第 7 章　接口即产品：网关与 API 设计的五条教训</a></li>
+<li class="lv1"><a href="#第-7-章-接口即产品-网关与-api-设计的五条教训">第 7 章　接口即产品：网关与 API 设计的五条教训</a><span class="dots"></span><span class="pg">59</span></li>
 <li class="lv2"><a href="#7-1-为什么网关的问题最多">7.1 为什么网关的问题最多</a></li>
 <li class="lv2"><a href="#7-2-教训一-不要按技术视角设计-api">7.2 教训一：不要按技术视角设计 API</a></li>
 <li class="lv2"><a href="#7-3-教训二-websocket-sdk-是实时接口的最佳实践">7.3 教训二：WebSocket + SDK 是实时接口的最佳实践</a></li>
@@ -165,7 +195,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#7-7-稳定性承诺-版本-兼容-废弃">7.7 稳定性承诺：版本、兼容、废弃</a></li>
 <li class="lv2"><a href="#7-8-一份-api-设计检查清单">7.8 一份 API 设计检查清单</a></li>
 <li class="lv2"><a href="#7-9-一次接口事故的复盘">7.9 一次接口事故的复盘</a></li>
-<li class="lv1"><a href="#第-8-章-技术选型-中间件-开源与自研的边界">第 8 章　技术选型：中间件、开源与自研的边界</a></li>
+<li class="lv1"><a href="#第-8-章-技术选型-中间件-开源与自研的边界">第 8 章　技术选型：中间件、开源与自研的边界</a><span class="dots"></span><span class="pg">68</span></li>
 <li class="lv2"><a href="#8-1-一句被当成玩笑的判断">8.1 一句被当成玩笑的判断</a></li>
 <li class="lv2"><a href="#8-2-为什么-自己造-看起来更划算">8.2 为什么"自己造"看起来更划算</a></li>
 <li class="lv2"><a href="#8-3-自己造一个-mq-的代价清单">8.3 自己造一个 MQ 的代价清单</a></li>
@@ -174,7 +204,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#8-6-一个反例-为什么-通用-会变成-特殊">8.6 一个反例：为什么"通用"会变成"特殊"</a></li>
 <li class="lv2"><a href="#8-7-开源的使用与回馈">8.7 开源的使用与回馈</a></li>
 <li class="lv2"><a href="#8-8-一份选型评估表">8.8 一份选型评估表</a></li>
-<li class="lv1"><a href="#第-9-章-演进-在旧飞机旁边造新飞机">第 9 章　演进：在旧飞机旁边造新飞机</a></li>
+<li class="lv1"><a href="#第-9-章-演进-在旧飞机旁边造新飞机">第 9 章　演进：在旧飞机旁边造新飞机</a><span class="dots"></span><span class="pg">76</span></li>
 <li class="lv2"><a href="#9-1-一个比喻">9.1 一个比喻</a></li>
 <li class="lv2"><a href="#9-2-三条路径">9.2 三条路径</a></li>
 <li class="lv2"><a href="#9-3-新旧并行的四个工程约束">9.3 新旧并行的四个工程约束</a></li>
@@ -182,7 +212,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#9-5-一个灰度迁移的实际节奏">9.5 一个灰度迁移的实际节奏</a></li>
 <li class="lv2"><a href="#9-6-什么情况必须重写">9.6 什么情况必须重写</a></li>
 <li class="lv2"><a href="#9-7-切换期最容易出事的五个时刻">9.7 切换期最容易出事的五个时刻</a></li>
-<li class="lv1"><a href="#第-10-章-设计文档与评审-让决策留下痕迹">第 10 章　设计文档与评审：让决策留下痕迹</a></li>
+<li class="lv1"><a href="#第-10-章-设计文档与评审-让决策留下痕迹">第 10 章　设计文档与评审：让决策留下痕迹</a><span class="dots"></span><span class="pg">84</span></li>
 <li class="lv2"><a href="#10-1-评审到底在评什么">10.1 评审到底在评什么</a></li>
 <li class="lv2"><a href="#10-2-会前-三件事">10.2 会前：三件事</a></li>
 <li class="lv2"><a href="#10-3-会上-四个必答问题">10.3 会上：四个必答问题</a></li>
@@ -208,7 +238,7 @@ a{color:#7a5c2e}
 <p><strong>第二句：设计不是最优解，是取舍的记录。</strong> 没有代价的选择不叫决策，叫偏好。凡是说"这个方案更好"而说不出"它牺牲了什么"的讨论，都还没开始。</p>
 <p><strong>第三句：设计不是一次性动作，是系统的演进史。</strong> 绝大多数系统不是死于最初的设计不好，是死于没有演进策略——它只能被重写，不能被修改。</p>
 <h2 id="本册的结构">本册的结构</h2>
-<table><thead><tr><th>篇</th><th>章</th><th>回答</th></tr></thead><tbody><tr><td>一 设计是什么</td><td>1–4</td><td>设计到底交付什么、抽象怎么用、边界怎么切、代价怎么算</td></tr><tr><td>二 决策怎么做</td><td>5–10</td><td>性能、数据、接口、选型、演进、评审，六个真实决策</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>篇</th><th>章</th><th>回答</th></tr></thead><tbody><tr><td>一 设计是什么</td><td>1–4</td><td>设计到底交付什么、抽象怎么用、边界怎么切、代价怎么算</td></tr><tr><td>二 决策怎么做</td><td>5–10</td><td>性能、数据、接口、选型、演进、评审，六个真实决策</td></tr></tbody></table>
 <p>第一篇纠正认知。第 1 章重新定义设计，第 2 章讲抽象（软件工程唯一真正的降复杂度手段），第 3 章讲边界与分解（架构的第一个动作是切分），第 4 章讲取舍。</p>
 <p>第二篇是六个具体决策场景。第 5 章性能设计，第 6 章数据与逻辑同置（全册技术密度最高的一章），第 7 章接口即产品，第 8 章技术选型，第 9 章演进策略，第 10 章设计文档与评审。</p>
 <svg viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="设计的三层含义与本册结构">
@@ -266,7 +296,7 @@ a{color:#7a5c2e}
 <p>这就是本章的起点：<strong>设计的验收标准，取决于"有没有别人"。</strong> 一个人的项目，设计可以在脑子里；三个人的项目，设计必须在纸上；跨团队的项目，设计必须能脱离作者独立成立。</p>
 <h2 id="1-2-三种设计被混成了一个词">1.2 三种设计被混成了一个词</h2>
 <p>中文里"设计"这个词，至少承担三件不同的事。</p>
-<table><thead><tr><th>叫法</th><th>交付什么</th><th>验收标准</th><th>谁需要</th></tr></thead><tbody><tr><td>图纸</td><td>形状、结构、字段</td><td>能不能照着施工</td><td>实现的人</td></tr><tr><td>方案</td><td>步骤、顺序、分工</td><td>能不能排出计划</td><td>管理的人</td></tr><tr><td>决策</td><td>理由、代价、边界</td><td>别人能否据此刻出同一判断</td><td>未来的人</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>叫法</th><th>交付什么</th><th>验收标准</th><th>谁需要</th></tr></thead><tbody><tr><td>图纸</td><td>形状、结构、字段</td><td>能不能照着施工</td><td>实现的人</td></tr><tr><td>方案</td><td>步骤、顺序、分工</td><td>能不能排出计划</td><td>管理的人</td></tr><tr><td>决策</td><td>理由、代价、边界</td><td>别人能否据此刻出同一判断</td><td>未来的人</td></tr></tbody></table>
 <p>三种都叫"设计"，于是产生大量无效讨论。</p>
 <p><strong>场景一：你要图纸，他给你决策。</strong></p>
 <p>你问"这次改造具体改哪几个表"，他从"为什么不该这么改"讲到"其实还有个更根本的问题"。你听得很有道理，但会后没有人知道明天动哪一行。</p>
@@ -303,7 +333,7 @@ a{color:#7a5c2e}
 <h2 id="1-5-一份设计文档的最小内容集">1.5 一份设计文档的最小内容集</h2>
 <p>设计文档不需要长。我见过 40 页没人读的，也见过 2 页被反复引用的。</p>
 <p>有效的最小集是六项，缺一项就会在某个环节出问题：</p>
-<table><thead><tr><th>项</th><th>写什么</th><th>缺了会怎样</th></tr></thead><tbody><tr><td>背景</td><td>现在是什么状况，为什么要动</td><td>半年后没人知道这活该不该做</td></tr><tr><td>约束</td><td>时间、人力、存量系统、合规、不可动的部分</td><td>方案看起来很好，但做不了</td></tr><tr><td>选项</td><td>至少两个，各写代价</td><td>无法判断是否想过别的路</td></tr><tr><td>结论与理由</td><td>选哪个，为什么，放弃了什么</td><td>换个人就想推翻重来</td></tr><tr><td>验证方式</td><td>怎么知道它成了（指标、灰度、对比）</td><td>上线后只能靠感觉判断</td></tr><tr><td>回滚</td><td>出问题怎么退，退到什么状态</td><td>出事时只能硬扛</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>项</th><th>写什么</th><th>缺了会怎样</th></tr></thead><tbody><tr><td>背景</td><td>现在是什么状况，为什么要动</td><td>半年后没人知道这活该不该做</td></tr><tr><td>约束</td><td>时间、人力、存量系统、合规、不可动的部分</td><td>方案看起来很好，但做不了</td></tr><tr><td>选项</td><td>至少两个，各写代价</td><td>无法判断是否想过别的路</td></tr><tr><td>结论与理由</td><td>选哪个，为什么，放弃了什么</td><td>换个人就想推翻重来</td></tr><tr><td>验证方式</td><td>怎么知道它成了（指标、灰度、对比）</td><td>上线后只能靠感觉判断</td></tr><tr><td>回滚</td><td>出问题怎么退，退到什么状态</td><td>出事时只能硬扛</td></tr></tbody></table>
 <svg viewBox="0 0 820 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="设计文档的六项最小内容集">
   <rect x="0" y="0" width="820" height="380" fill="#fbf8f1"/>
   <text x="30" y="34" font-family="Songti SC, serif" font-size="17" fill="#3a3a3a" font-weight="bold">设计文档的六格：前两格决定能不能做，中间两格决定做哪个，后两格决定敢不敢上</text>
@@ -401,7 +431,7 @@ a{color:#7a5c2e}
 <p>抽象的严格定义只有一句：<strong>用一个稳定的契约，替换掉一组可变的细节。</strong> 契约是使用者看到的，细节是维护者改的。抽象成功与否的唯一标准是：<strong>细节变化时，使用者需要改代码吗？</strong></p>
 <h2 id="2-2-四个判据">2.2 四个判据</h2>
 <p>判断一个抽象好不好，看四条。</p>
-<table><thead><tr><th>判据</th><th>含义</th><th>失败的样子</th></tr></thead><tbody><tr><td>稳定</td><td>契约的变化频率远低于实现</td><td>每加一个实现，接口就要加一个参数</td></tr><tr><td>正交</td><td>两件事不互相影响</td><td>改配置要重启，改超时要发版</td></tr><tr><td>可组合</td><td>小抽象能拼成大抽象</td><td>每个业务要写一套自己的组合逻辑</td></tr><tr><td>可替换</td><td>换实现不改调用方</td><td>换数据库要改三百处 SQL</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>判据</th><th>含义</th><th>失败的样子</th></tr></thead><tbody><tr><td>稳定</td><td>契约的变化频率远低于实现</td><td>每加一个实现，接口就要加一个参数</td></tr><tr><td>正交</td><td>两件事不互相影响</td><td>改配置要重启，改超时要发版</td></tr><tr><td>可组合</td><td>小抽象能拼成大抽象</td><td>每个业务要写一套自己的组合逻辑</td></tr><tr><td>可替换</td><td>换实现不改调用方</td><td>换数据库要改三百处 SQL</td></tr></tbody></table>
 <p>四条里最重要的是<strong>稳定</strong>，因为它是抽象存在的理由。如果一个接口每个月都在改，那它不叫抽象，叫"一个还没想清楚的中间层"。</p>
 <p>反面例子很常见：一个"通用"的数据访问层，签名长成这样——</p>
 <pre><code>query(table, conditions, orderBy, limit, joins, cachePolicy, timeoutMs, retry, shardKey)</code></pre>
@@ -464,7 +494,7 @@ a{color:#7a5c2e}
 <h2 id="2-5-维度比粒度更重要">2.5 维度比粒度更重要</h2>
 <p>讨论抽象时，人们常问"抽到多细合适"。这个问题问错了方向——<strong>先要问"沿哪个方向抽"。</strong></p>
 <p>同一个业务，可以从四个维度切：</p>
-<table><thead><tr><th>维度</th><th>抽出来的东西</th><th>什么时候对</th></tr></thead><tbody><tr><td>业务对象</td><td>订单服务、账户服务、报价服务</td><td>业务概念稳定，实现常换</td></tr><tr><td>技术手段</td><td>缓存层、消息层、存储层</td><td>手段稳定，业务常换</td></tr><tr><td>变化频率</td><td>常变的一层、稳定的一层</td><td><strong>几乎永远对</strong></td></tr><tr><td>数据所有权</td><td>谁写谁负责</td><td>多团队、多库时对</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>维度</th><th>抽出来的东西</th><th>什么时候对</th></tr></thead><tbody><tr><td>业务对象</td><td>订单服务、账户服务、报价服务</td><td>业务概念稳定，实现常换</td></tr><tr><td>技术手段</td><td>缓存层、消息层、存储层</td><td>手段稳定，业务常换</td></tr><tr><td>变化频率</td><td>常变的一层、稳定的一层</td><td><strong>几乎永远对</strong></td></tr><tr><td>数据所有权</td><td>谁写谁负责</td><td>多团队、多库时对</td></tr></tbody></table>
 <p>选错维度的典型症状是：<strong>接口参数越来越怪。</strong></p>
 <p>比如把一个"查询"抽成统一接口，参数里逐渐出现 <code>needAuth</code>、<code>fromReplica</code>、<code>useCache</code>、<code>crossRegion</code> 四个开关。每一个开关都对应一个真实需求，但四个开关同时出现在一个签名上，说明抽象选错了维度——真实的变化轴是"数据源"和"权限"，不是"查询"。</p>
 <p>按变化频率切，是所有维度里最耐用的一个。这条原则（Parnas 1972 年提出的信息隐藏）说得很直接：<strong>模块应该隐藏"预计会变化的东西"，而不是隐藏"做起来麻烦的东西"。</strong></p>
@@ -521,7 +551,7 @@ a{color:#7a5c2e}
 <p>按现有代码结构切，等于把当下的耦合固化成结构，是最常见也最贵的错误。</p>
 <h2 id="3-2-三种切分依据">3.2 三种切分依据</h2>
 <p>实际可用的依据只有三种，各有适用条件。</p>
-<table><thead><tr><th>依据</th><th>切出来是什么</th><th>适用条件</th><th>失效的样子</th></tr></thead><tbody><tr><td>业务能力</td><td>订单、账户、报价、清算</td><td>业务概念稳定，团队按业务划分</td><td>一个业务动作要跨五个服务</td></tr><tr><td>变化频率</td><td>常变层 / 稳定层</td><td>技术上变化节奏差异大</td><td>层次过多，一个请求穿五层</td></tr><tr><td>数据所有权</td><td>谁写谁负责</td><td>多团队、多库、有合规要求</td><td>同一份数据三个服务都在写</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>依据</th><th>切出来是什么</th><th>适用条件</th><th>失效的样子</th></tr></thead><tbody><tr><td>业务能力</td><td>订单、账户、报价、清算</td><td>业务概念稳定，团队按业务划分</td><td>一个业务动作要跨五个服务</td></tr><tr><td>变化频率</td><td>常变层 / 稳定层</td><td>技术上变化节奏差异大</td><td>层次过多，一个请求穿五层</td></tr><tr><td>数据所有权</td><td>谁写谁负责</td><td>多团队、多库、有合规要求</td><td>同一份数据三个服务都在写</td></tr></tbody></table>
 <p>三种依据里，最容易被忽略的是<strong>变化频率</strong>，而它恰恰最耐用。</p>
 <p>原因很简单：业务能力会随着组织调整而变（今天叫"交易"，明天拆成"撮合"和"结算"），数据所有权会随着合规要求而变，但"哪些东西变得快、哪些变得慢"相对稳定。</p>
 <p>一个实用的判断：<strong>把一个月改三次的东西，和一年改一次的东西分开。</strong> 前者可以随便改，后者要谨慎；分开了，改前者不会惊动后者。</p>
@@ -538,7 +568,7 @@ a{color:#7a5c2e}
 <p>前面讲的是逻辑边界。有一类系统需要把边界切到<strong>运行单元</strong>这一级——每个单元有自己的应用实例、自己的数据库、自己的缓存，单元之间不互相调用。</p>
 <p>这就是单元化。它在金融、支付、大型电商里几乎是标配，原因不是技术时髦，是三个硬需求。</p>
 <p><strong>需求一：容量要能线性扩。</strong> 单库单表到顶之后，加机器不能解决问题，因为瓶颈在数据库。按某个维度（客户号、商户号、用户 ID）把数据切成 N 份，每份配一套应用和库，容量就能按单元数线性增长。</p>
-<p><strong>需求二：故障要能隔离。</strong> 一个单元出问题（慢 SQL、内存泄漏、脏数据），影响范围是这个单元内的用户，不是全站。这是"隔离舱"思路在系统层的体现（第二册第 11 章讲过服务级的隔离舱，单元化是它的数据级版本）。</p>
+<p><strong>需求二：故障要能隔离。</strong> 一个单元出问题（慢 SQL、内存泄漏、脏数据），影响范围是这个单元内的用户，不是全站。这是"舱壁"思路在系统层的体现（第二册第 11 章讲过服务级的舱壁模式，单元化是它的数据级版本）。</p>
 <p><strong>需求三：容灾要能整单元切。</strong> 单元是自包含的，所以可以整体切到另一个机房、另一套资源上。这比"部分服务切换"简单得多，因为不需要考虑跨单元的数据一致性。</p>
 <svg viewBox="0 0 820 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="单元化架构的分层与单元内闭环">
   <rect x="0" y="0" width="820" height="400" fill="#fbf8f1"/>
@@ -592,7 +622,7 @@ a{color:#7a5c2e}
 <p>这份"允许跨单元清单"是单元化设计里最重要的一页。<strong>清单越短越好，因为每一条都是隔离性上的一个洞。</strong></p>
 <h2 id="3-5-边界的三种成本">3.5 边界的三种成本</h2>
 <p>每一条边界都要付三种成本，设计时要把它们算进去。</p>
-<p><strong>成本一：跨边界调用。</strong> 进程内的方法调用纳秒级，跨进程毫秒级，跨机房可能几十毫秒。第二册第 10 章讲性能时算过：一笔交易十步、每步 2ms，20ms 就没了。边界划得多，这个数字会线性增长。</p>
+<p><strong>成本一：跨边界调用。</strong> 进程内的方法调用纳秒级，跨进程毫秒级，跨机房可能几十毫秒。第 6 章算过：一笔交易十步、每步 2ms，20ms 就没了。边界划得多，这个数字会线性增长。</p>
 <p>所以有一条反直觉的经验：<strong>性能敏感的链路，边界要少；变化频繁的链路，边界要多。</strong> 两者冲突时，按"变化频率优先"——因为性能问题可以靠缓存和并行解决，结构问题只能靠重写解决。</p>
 <p><strong>成本二：数据一致性。</strong> 跨边界就没有本地事务了。要么用分布式事务（重、慢、运维复杂），要么用最终一致（要设计补偿、对账、幂等）。第二册第 12 章讲重构时说的双跑对账，本质就是在付这笔成本。</p>
 <p>一个务实的原则：<strong>同一次资金变动的所有写操作，尽量放在同一个边界内。</strong> 宁可让这个边界大一点（比如把"下单 + 扣款"放在一个服务里），也不要为了"服务拆分漂亮"引入跨服务资金一致性。</p>
@@ -613,7 +643,7 @@ a{color:#7a5c2e}
 <p>实践中，我倾向于让边界<strong>略微大于</strong>当前团队规模。方法是一个服务由一支团队负责，但一支团队可以负责两三个服务。这样团队扩张时不用立刻重切边界（重切边界是最贵的手术）。</p>
 <h2 id="3-8-一张拆分决策表">3.8 一张拆分决策表</h2>
 <p>面对"要不要拆"的争论，用这张表过一遍，比讨论架构图快得多：</p>
-<table><thead><tr><th>问题</th><th>若答"是"</th><th>若答"否"</th></tr></thead><tbody><tr><td>两部分的改动是否总是一起发生？</td><td>不拆</td><td>可拆</td></tr><tr><td>是否存在必须跨部分保持一致的写操作？</td><td>不拆，或先把一致性方案想清</td><td>可拆</td></tr><tr><td>是否需要独立扩容（一部分是热点）？</td><td>拆</td><td>可缓</td></tr><tr><td>是否需要故障隔离（一部分风险高）？</td><td>拆</td><td>可缓</td></tr><tr><td>是否有独立团队或独立合规要求？</td><td>拆</td><td>可缓</td></tr><tr><td>拆开后一次业务请求的跨边界次数是否会超过 3 次？</td><td>慎拆，先合并几步</td><td>可拆</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>问题</th><th>若答"是"</th><th>若答"否"</th></tr></thead><tbody><tr><td>两部分的改动是否总是一起发生？</td><td>不拆</td><td>可拆</td></tr><tr><td>是否存在必须跨部分保持一致的写操作？</td><td>不拆，或先把一致性方案想清</td><td>可拆</td></tr><tr><td>是否需要独立扩容（一部分是热点）？</td><td>拆</td><td>可缓</td></tr><tr><td>是否需要故障隔离（一部分风险高）？</td><td>拆</td><td>可缓</td></tr><tr><td>是否有独立团队或独立合规要求？</td><td>拆</td><td>可缓</td></tr><tr><td>拆开后一次业务请求的跨边界次数是否会超过 3 次？</td><td>慎拆，先合并几步</td><td>可拆</td></tr></tbody></table>
 <p>六个问题里只要有一个"不拆"，就不要拆——<strong>拆分的收益是局部的，拆分的成本是全局的。</strong></p>
 <h2 id="3-9-单元化落地的顺序">3.9 单元化落地的顺序</h2>
 <p>单元化最容易失败的地方不是设计，是顺序。顺序错了，会在中途陷入"两套都不完整、谁也不敢切"的状态。</p>
@@ -656,7 +686,7 @@ a{color:#7a5c2e}
 <ul><li>用户中心被三个业务用了，但每个业务都在自己那边又存了一份用户快照，因为"调用用户中心太慢"；</li><li>交易中心被一个业务用了，另一个业务用了一个月后自己重写，因为"它的流程跟我们差了三个字段，改它的成本比自己写高"；</li><li>支付中心最后变成了一个"统一收单入口"，内部其实是三套互不相干的实现，靠一个路由层分发。</li></ul>
 <p>项目复盘时，大家的结论是"中台不适合我们"。这个结论是错的。真实的原因是<strong>没有人算过它的代价，所以也没有人为代价做设计。</strong></p>
 <p>中台的代价至少有四条，而且都在建设之前就能看出来：</p>
-<table><thead><tr><th>代价</th><th>表现</th><th>缓解方式</th></tr></thead><tbody><tr><td>耦合</td><td>四个业务共用一套模型，任何一方的特殊需求都要进主干</td><td>明确"主干只放共性，特殊需求走扩展点"，且扩展点有限</td></tr><tr><td>响应速度</td><td>一个业务要改，得排进共享团队的队列</td><td>共享团队必须有固定比例的"业务响应容量"</td></tr><tr><td>组织成本</td><td>共享团队对谁负责？KPI 挂在哪？</td><td>共享团队的考核必须挂"被服务方的满意度"，不能挂"平台自身指标"</td></tr><tr><td>退出成本</td><td>用上之后很难退出，形成新的锁定</td><td>每个能力都要留"降级为本地实现"的路径</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>代价</th><th>表现</th><th>缓解方式</th></tr></thead><tbody><tr><td>耦合</td><td>四个业务共用一套模型，任何一方的特殊需求都要进主干</td><td>明确"主干只放共性，特殊需求走扩展点"，且扩展点有限</td></tr><tr><td>响应速度</td><td>一个业务要改，得排进共享团队的队列</td><td>共享团队必须有固定比例的"业务响应容量"</td></tr><tr><td>组织成本</td><td>共享团队对谁负责？KPI 挂在哪？</td><td>共享团队的考核必须挂"被服务方的满意度"，不能挂"平台自身指标"</td></tr><tr><td>退出成本</td><td>用上之后很难退出，形成新的锁定</td><td>每个能力都要留"降级为本地实现"的路径</td></tr></tbody></table>
 <p>这四条里，<strong>最致命的是第三条：组织成本。</strong> 中台本质上是把"各业务自己改"变成了"求一个团队改"，而求人改的效率天然低于自己改。如果这个团队的考核指标是"平台稳定性""复用率"，那它对业务需求的响应一定会慢——因为它优化的是自己的指标，不是业务的速度。</p>
 <p><strong>所以中台能不能成，技术方案只占三成，七成在组织设计上：共享团队的考核指标是什么、需求怎么排队、谁有权砍需求。</strong></p>
 <p>这件事在技术方案里通常一个字都不提，于是项目立项时所有人都以为自己在做技术决策，实际上在做组织决策。</p>
@@ -709,7 +739,7 @@ a{color:#7a5c2e}
 <p><strong>识别假取舍的方法：问一句"真的只有两个选项吗"。</strong> 大多数困境的第三个选项不是"折中"，是"换一个维度重新描述问题"。</p>
 <h2 id="4-4-取舍要被写下来">4.4 取舍要被写下来</h2>
 <p>决策记录（ADR，Architecture Decision Record）不需要长，一页纸，四项：</p>
-<table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>决策</td><td>一句话：我们决定做什么</td></tr><tr><td>背景与约束</td><td>当时面对什么，什么不能动</td></tr><tr><td>选项与代价</td><td>至少两个，各自的代价</td></tr><tr><td>后果</td><td>我们接受了什么，什么情况下要重新评估</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>决策</td><td>一句话：我们决定做什么</td></tr><tr><td>背景与约束</td><td>当时面对什么，什么不能动</td></tr><tr><td>选项与代价</td><td>至少两个，各自的代价</td></tr><tr><td>后果</td><td>我们接受了什么，什么情况下要重新评估</td></tr></tbody></table>
 <p>第四项是 ADR 与普通技术方案最大的区别：<strong>它写明了"什么情况下这个决策会失效"。</strong></p>
 <p>这一项的价值在两年后才兑现。那时候有人提出"这个设计不对"，你可以翻出 ADR 说："当时的约束是 X，现在 X 变了，所以这个决策确实该重新评估。"——这句话把"设计得不好"的指责，转成了"条件变了"的讨论。</p>
 <p>如果没有这一项，同样的场景会变成：新人质疑旧设计，老人护着旧设计，最后变成人的问题。</p>
@@ -720,7 +750,7 @@ a{color:#7a5c2e}
 <p>常见场景：架构组决定全公司统一用某个消息中间件，理由是"降低运维成本、统一技术栈"。这个决策的收益归运维，代价归业务研发（要学新东西、要改存量代码、要处理迁移期的双写）。</p>
 <p>结果是可以预见的：新项目用，老项目不动，两年后公司里有两套 MQ，运维成本反而上升。</p>
 <p>正确的做法不是"强推"，是<strong>把承担代价的一方拉进决策，并且给他一个明确的补偿</strong>：</p>
-<ul><li>让他参与选型，他可以提出"迁移成本太高"的具体数字；</li><li>给他时间预算，把迁移写进他的迭代容量（第二册第 9 章的"没有位置的好事等于不存在"）；</li><li>给他退出通道，允许"暂不迁移但新代码必须用新的"。</li></ul>
+<ul><li>让他参与选型，他可以提出"迁移成本太高"的具体数字；</li><li>给他时间预算，把迁移写进他的迭代容量（第二册第 9 章的"每轮留 20% 容量不排需求"）；</li><li>给他退出通道，允许"暂不迁移但新代码必须用新的"。</li></ul>
 <p>这三件事做到，同一个决策的落地率会完全不同。<strong>决策的可行性，取决于代价有没有被分摊到能承受它的人身上。</strong></p>
 <h2 id="4-6-沉没成本与技术自尊">4.6 沉没成本与技术自尊</h2>
 <p>取舍最难的部分不是分析，是承认自己之前选错了。</p>
@@ -787,7 +817,7 @@ a{color:#7a5c2e}
 <h2 id="5-3-时延预算-毫秒去哪了">5.3 时延预算：毫秒去哪了</h2>
 <p>有了端到端指标，下一步是把它拆到每个环节。这是设计阶段最有价值的一张表。</p>
 <p>以一个下单请求为例，端到端 p99 预算 50ms：</p>
-<table><thead><tr><th>环节</th><th>预算</th><th>说明</th></tr></thead><tbody><tr><td>客户端 → 网关（网络 + TLS）</td><td>8ms</td><td>同一地域，含一次 TLS 握手复用</td></tr><tr><td>网关（限流、鉴权、路由）</td><td>4ms</td><td>鉴权结果本地缓存，不查库</td></tr><tr><td>业务服务（参数校验、组装）</td><td>3ms</td><td>纯内存操作</td></tr><tr><td>报价查询（含一次远程调用）</td><td>8ms</td><td>本地缓存命中 90%，未命中走远程</td></tr><tr><td>风控检查（规则引擎）</td><td>6ms</td><td>规则数 200 条，单次内存计算</td></tr><tr><td>落库（写订单 + 写持仓）</td><td>12ms</td><td>同库事务，两次写入 + 一次索引更新</td></tr><tr><td>发消息（异步，不阻塞返回）</td><td>0ms</td><td>异步化后不计入返回路径</td></tr><tr><td>返回路径（序列化 + 网络）</td><td>6ms</td><td>—</td></tr><tr><td><strong>余量</strong></td><td><strong>3ms</strong></td><td>抖动缓冲</td></tr><tr><td><strong>合计</strong></td><td><strong>50ms</strong></td><td>—</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>环节</th><th>预算</th><th>说明</th></tr></thead><tbody><tr><td>客户端 → 网关（网络 + TLS）</td><td>8ms</td><td>同一地域，含一次 TLS 握手复用</td></tr><tr><td>网关（限流、鉴权、路由）</td><td>4ms</td><td>鉴权结果本地缓存，不查库</td></tr><tr><td>业务服务（参数校验、组装）</td><td>3ms</td><td>纯内存操作</td></tr><tr><td>报价查询（含一次远程调用）</td><td>8ms</td><td>本地缓存命中 90%，未命中走远程</td></tr><tr><td>风控检查（规则引擎）</td><td>6ms</td><td>规则数 200 条，单次内存计算</td></tr><tr><td>落库（写订单 + 写持仓）</td><td>12ms</td><td>同库事务，两次写入 + 一次索引更新</td></tr><tr><td>发消息（异步，不阻塞返回）</td><td>0ms</td><td>异步化后不计入返回路径</td></tr><tr><td>返回路径（序列化 + 网络）</td><td>6ms</td><td>—</td></tr><tr><td><strong>余量</strong></td><td><strong>3ms</strong></td><td>抖动缓冲</td></tr><tr><td><strong>合计</strong></td><td><strong>50ms</strong></td><td>—</td></tr></tbody></table>
 <svg viewBox="0 0 820 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一次下单请求的时延预算分配">
   <rect x="0" y="0" width="820" height="380" fill="#fbf8f1"/>
   <text x="30" y="34" font-family="Songti SC, serif" font-size="17" fill="#3a3a3a" font-weight="bold">端到端 p99 预算 50ms：每一段都要有主人，余量也要写出来</text>
@@ -897,7 +927,7 @@ a{color:#7a5c2e}
 <h1 id="第-6-章-数据与逻辑同置-一个低延迟的真实决策">第 6 章　数据与逻辑同置：一个低延迟的真实决策</h1>
 <blockquote><p>章前引：低延迟系统的第一性原理不是"用更快的语言"，是"减少跨进程交互的次数"。这是一条架构选择，不是一条优化技巧。</p></blockquote>
 <h2 id="6-1-一笔交易十步-每步-2ms">6.1 一笔交易十步，每步 2ms</h2>
-<p>先算一笔账。</p>
+<p>先算一笔账。这个案例第二册第 10 章用过一次，只留了结论；本章补的是它背后的决策过程——为什么当时选错了、代价有哪些、什么场景才值得付。</p>
 <p>一笔撮合后的成交处理，业务上要走十步：校验订单状态、查可用持仓、查可用资金、算手续费、冻结资金、冻结持仓、写成交记录、更新订单、生成流水、发成交通知。</p>
 <p>如果按"标准分层架构"实现，这十步通常是这样跑的：每一步都是应用层的一个方法，方法内部访问一次数据库，或者调用一次另一个服务。一次同城跨进程调用的往返延迟，健康时约 0.5–2ms（含网络、序列化、排队）；一次带索引的数据库单行读写，健康时约 0.3–1ms。</p>
 <p>取中位数 2ms 算：<strong>十步就是 20ms。</strong></p>
@@ -1008,13 +1038,13 @@ a{color:#7a5c2e}
 <p><strong>代价二：生态与工具链退化。</strong></p>
 <p>SQL、ORM、连接池、慢查询分析、数据备份恢复——这些围绕数据库积累了二十年的工具，在同置架构里大部分用不上或要重新建。你换来的延迟，代价是自己造一套运维能力。</p>
 <p><strong>代价三：团队技能断层。</strong></p>
-<p>同置方案通常要求团队理解分区、单线程执行模型、状态快照、故障恢复逻辑。这不是看两天文档能会的，是要交学费的。如果团队里只有一两个人懂，那系统就变成了"两个人的系统"（第二册第 6 章讲的单点依赖，在技术上的版本）。</p>
+<p>同置方案通常要求团队理解分区、单线程执行模型、状态快照、故障恢复逻辑。这不是看两天文档能会的，是要交学费的。如果团队里只有一两个人懂，那系统就变成了"两个人的系统"（第一册第 9 章的单点依赖清单，在技术上的版本）。</p>
 <p><strong>代价四：故障域合并。</strong></p>
 <p>原来应用挂了数据库还在，现在应用和数据在一个进程里，一起挂。这不是理论风险：一次内存溢出、一次死循环、一次升级失败，会同时带走计算和状态。</p>
 <p>所以同置方案必须配三样东西：定期快照、命令日志（用于重放恢复）、以及节点故障后的分区迁移机制。这三样做不扎实，同置就是把可用性换延迟。</p>
 <h2 id="6-6-什么场景值得付这个代价">6.6 什么场景值得付这个代价</h2>
 <p>用时间尺度来判断，比用"技术先进性"判断可靠得多。</p>
-<table><thead><tr><th>场景</th><th>端到端时间尺度</th><th>一次远程往返的占比</th><th>结论</th></tr></thead><tbody><tr><td>撮合 / 高频交易</td><td>100μs – 1ms</td><td>极高（一次往返就超预算）</td><td>必须同置，且要极致（含网络栈优化）</td></tr><tr><td>实时风控 / 反欺诈</td><td>5 – 20ms</td><td>很高</td><td>值得同置或下推</td></tr><tr><td>支付 / 下单</td><td>50 – 200ms</td><td>中等</td><td>部分同置（关键几步），其余可分离</td></tr><tr><td>电商浏览 / 搜索</td><td>100 – 500ms</td><td>低</td><td>不需要，缓存足够</td></tr><tr><td>后台管理 / 报表</td><td>1s 以上</td><td>可忽略</td><td>明确不需要</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>场景</th><th>端到端时间尺度</th><th>一次远程往返的占比</th><th>结论</th></tr></thead><tbody><tr><td>撮合 / 高频交易</td><td>100μs – 1ms</td><td>极高（一次往返就超预算）</td><td>必须同置，且要极致（含网络栈优化）</td></tr><tr><td>实时风控 / 反欺诈</td><td>5 – 20ms</td><td>很高</td><td>值得同置或下推</td></tr><tr><td>支付 / 下单</td><td>50 – 200ms</td><td>中等</td><td>部分同置（关键几步），其余可分离</td></tr><tr><td>电商浏览 / 搜索</td><td>100 – 500ms</td><td>低</td><td>不需要，缓存足够</td></tr><tr><td>后台管理 / 报表</td><td>1s 以上</td><td>可忽略</td><td>明确不需要</td></tr></tbody></table>
 <p>判据可以写成一句话：<strong>如果"一次远程往返"占你的端到端预算超过 10%，就该考虑把几步合并到数据旁边。</strong></p>
 <p>按这条判据，支付系统的一次下单（预算 50ms，一次往返 2ms 占 4%）不需要全面同置，但其中"资金冻结 + 持仓冻结 + 写成交"这三步（共 6ms 预算）合并成一次库内操作是划算的。</p>
 <p><strong>局部同置往往比全局同置更划算</strong>：只在最热的那几步上做，收益拿七成，代价只付两成。</p>
@@ -1040,7 +1070,7 @@ a{color:#7a5c2e}
 <p><strong>第三步：还不够，再把这一段搬到数据旁边。</strong></p>
 <p>只有在第二步做完、仍然达不到预算时，才考虑真正的同置（存储过程、算子下推、内存网格）。此时你已经有了明确的量化差距："还差 8ms，其中 6ms 是这两次往返"，这个数字是说服团队和申请资源的依据。</p>
 <p>三步的顺序很重要，因为它们的代价是递增的，而收益是递减的：</p>
-<table><thead><tr><th>做法</th><th>改造量</th><th>往返次数</th><th>代价</th></tr></thead><tbody><tr><td>现状（逐步单条）</td><td>—</td><td>6 次</td><td>—</td></tr><tr><td>批量合并 + 计算前移</td><td>1–2 周</td><td>2 次</td><td>几乎没有，只是代码组织变了</td></tr><tr><td>局部同置（一段存储过程/下推）</td><td>1–2 月</td><td>1 次</td><td>可测试性、工具链</td></tr><tr><td>全局同置</td><td>半年以上</td><td>1 次</td><td>全部四项代价</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>做法</th><th>改造量</th><th>往返次数</th><th>代价</th></tr></thead><tbody><tr><td>现状（逐步单条）</td><td>—</td><td>6 次</td><td>—</td></tr><tr><td>批量合并 + 计算前移</td><td>1–2 周</td><td>2 次</td><td>几乎没有，只是代码组织变了</td></tr><tr><td>局部同置（一段存储过程/下推）</td><td>1–2 月</td><td>1 次</td><td>可测试性、工具链</td></tr><tr><td>全局同置</td><td>半年以上</td><td>1 次</td><td>全部四项代价</td></tr></tbody></table>
 <p>这张表也解释了为什么很多"低延迟改造"项目失败：它们直接从第一行跳到第四行，跳过了最划算的那一档。</p>
 <p><strong>低延迟优化里最被低估的一句话：先把往返次数减到最少，再考虑把逻辑搬到数据旁边。</strong> 前者几乎没有代价，后者代价很大。</p>
 <h2 id="本章要点">本章要点</h2>
@@ -1090,7 +1120,7 @@ a{color:#7a5c2e}
 <p><strong>只看平均值的问题</strong>已经讲过（第 5 章）：平均值会把长尾稀释掉。网关尤其如此，因为它的调用量最大，1% 的慢请求在绝对数量上可能是几十万次。</p>
 <p><strong>只看错误率的问题</strong>是：错误率是一个滞后指标。当错误率从 0.1% 涨到 1% 时，已经有一批用户在投诉了。</p>
 <p>所以网关的监控至少要有四层：</p>
-<table><thead><tr><th>层</th><th>看什么</th><th>用来回答</th></tr></thead><tbody><tr><td>总量</td><td>QPS、连接数、带宽</td><td>有没有异常流量、容量够不够</td></tr><tr><td>分位</td><td>p50 / p95 / p99 / p999，按接口分组</td><td>用户体验在变差吗，是哪个接口</td></tr><tr><td>异常</td><td>4xx / 5xx 比例、超时率、重试率</td><td>是用户用错了，还是我们坏了</td></tr><tr><td>波动</td><td>同比、环比、同环比同时偏离</td><td>有没有"看起来正常但不对劲"</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>层</th><th>看什么</th><th>用来回答</th></tr></thead><tbody><tr><td>总量</td><td>QPS、连接数、带宽</td><td>有没有异常流量、容量够不够</td></tr><tr><td>分位</td><td>p50 / p95 / p99 / p999，按接口分组</td><td>用户体验在变差吗，是哪个接口</td></tr><tr><td>异常</td><td>4xx / 5xx 比例、超时率、重试率</td><td>是用户用错了，还是我们坏了</td></tr><tr><td>波动</td><td>同比、环比、同环比同时偏离</td><td>有没有"看起来正常但不对劲"</td></tr></tbody></table>
 <p>第四层最容易被忽略，也最有价值。它的做法是：不看绝对值，看<strong>变化</strong>。</p>
 <p>一个接口 p99 常年 80ms，今天变成 120ms——绝对值看还算健康，但变化幅度 50% 已经是明确信号。相反，一个接口 p99 一直 300ms，今天还是 300ms，绝对值看很差，但没有变化，不用管。</p>
 <p><strong>监控的目的是发现变化，不是发现绝对值超标。</strong> 这条原则能省掉大量无效告警。</p>
@@ -1116,7 +1146,7 @@ a{color:#7a5c2e}
 <p>跳过第二步直接关，是最常见的失误。因为总有一些调用方"看起来没在用，其实在跑定时任务"。</p>
 <h2 id="7-8-一份-api-设计检查清单">7.8 一份 API 设计检查清单</h2>
 <p>十二条，新接口上线前过一遍：</p>
-<table><thead><tr><th>#</th><th>检查项</th></tr></thead><tbody><tr><td>1</td><td>路径表达资源，不表达动作或表名（<code>/accounts/{id}/positions</code> 而不是 <code>/getPosition</code>）</td></tr><tr><td>2</td><td>参数只保留用户关心的；内部概念（状态码、类型枚举）不暴露</td></tr><tr><td>3</td><td>必填/可选的边界清楚，可选参数有合理默认值</td></tr><tr><td>4</td><td>分页用游标或明确的最大页深，不提供"随便翻到第一万页"</td></tr><tr><td>5</td><td>返回结构稳定：字段只增不删，含义永不变更</td></tr><tr><td>6</td><td>错误返回包含三样：机器可读的码、人能看懂的话、可执行的建议</td></tr><tr><td>7</td><td>幂等性写明：哪些接口可重试、重试的判据是什么</td></tr><tr><td>8</td><td>限流策略写明：配额多少、超限返回什么、怎么申请提高</td></tr><tr><td>9</td><td>实时接口配 SDK，SDK 内封装重连、补拉、心跳、订阅恢复</td></tr><tr><td>10</td><td>有版本策略和废弃流程，且写在文档首页</td></tr><tr><td>11</td><td>每个接口有 owner，出问题能找到具体的人</td></tr><tr><td>12</td><td>上线前用"第一次使用"的视角走一遍：不看文档能不能猜对</td></tr></tbody></table>
+<table class="flow"><thead><tr><th>#</th><th>检查项</th></tr></thead><tbody><tr><td>1</td><td>路径表达资源，不表达动作或表名（<code>/accounts/{id}/positions</code> 而不是 <code>/getPosition</code>）</td></tr><tr><td>2</td><td>参数只保留用户关心的；内部概念（状态码、类型枚举）不暴露</td></tr><tr><td>3</td><td>必填/可选的边界清楚，可选参数有合理默认值</td></tr><tr><td>4</td><td>分页用游标或明确的最大页深，不提供"随便翻到第一万页"</td></tr><tr><td>5</td><td>返回结构稳定：字段只增不删，含义永不变更</td></tr><tr><td>6</td><td>错误返回包含三样：机器可读的码、人能看懂的话、可执行的建议</td></tr><tr><td>7</td><td>幂等性写明：哪些接口可重试、重试的判据是什么</td></tr><tr><td>8</td><td>限流策略写明：配额多少、超限返回什么、怎么申请提高</td></tr><tr><td>9</td><td>实时接口配 SDK，SDK 内封装重连、补拉、心跳、订阅恢复</td></tr><tr><td>10</td><td>有版本策略和废弃流程，且写在文档首页</td></tr><tr><td>11</td><td>每个接口有 owner，出问题能找到具体的人</td></tr><tr><td>12</td><td>上线前用"第一次使用"的视角走一遍：不看文档能不能猜对</td></tr></tbody></table>
 <svg viewBox="0 0 820 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="接口的生命周期">
   <rect x="0" y="0" width="820" height="340" fill="#fbf8f1"/>
   <text x="30" y="34" font-family="Songti SC, serif" font-size="17" fill="#3a3a3a" font-weight="bold">接口是有生命周期的：发布只是中点，不是终点</text>
@@ -1201,7 +1231,7 @@ a{color:#7a5c2e}
 <h2 id="8-3-自己造一个-mq-的代价清单">8.3 自己造一个 MQ 的代价清单</h2>
 <p>拿消息队列举例，因为它是最常被自己造的东西（"我们就发个通知，用线程池就够了"）。</p>
 <p>一个能在生产环境用的 MQ，至少要做完这些事：</p>
-<table><thead><tr><th>能力</th><th>自己实现要处理的问题</th></tr></thead><tbody><tr><td>持久化</td><td>进程重启不丢消息；磁盘写满怎么办</td></tr><tr><td>投递语义</td><td>至少一次 / 至多一次 / 恰好一次，各自的实现代价</td></tr><tr><td>消费位点</td><td>消费到哪了、怎么提交、重复消费怎么去重</td></tr><tr><td>顺序性</td><td>同一分区内有序；重试时会不会乱序</td></tr><tr><td>堆积</td><td>消费慢于生产时，堆积在哪、上限多少、超限怎么办</td></tr><tr><td>重试与死信</td><td>重试几次、间隔多久、最终失败的消息去哪</td></tr><tr><td>幂等</td><td>生产者重发、消费者重放，业务侧怎么保证不重复处理</td></tr><tr><td>多消费组</td><td>同一份消息被多个业务订阅，互不影响</td></tr><tr><td>监控</td><td>堆积量、延迟、失败率、消费 TPS</td></tr><tr><td>灰度升级</td><td>版本升级时在途消息怎么处理</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>能力</th><th>自己实现要处理的问题</th></tr></thead><tbody><tr><td>持久化</td><td>进程重启不丢消息；磁盘写满怎么办</td></tr><tr><td>投递语义</td><td>至少一次 / 至多一次 / 恰好一次，各自的实现代价</td></tr><tr><td>消费位点</td><td>消费到哪了、怎么提交、重复消费怎么去重</td></tr><tr><td>顺序性</td><td>同一分区内有序；重试时会不会乱序</td></tr><tr><td>堆积</td><td>消费慢于生产时，堆积在哪、上限多少、超限怎么办</td></tr><tr><td>重试与死信</td><td>重试几次、间隔多久、最终失败的消息去哪</td></tr><tr><td>幂等</td><td>生产者重发、消费者重放，业务侧怎么保证不重复处理</td></tr><tr><td>多消费组</td><td>同一份消息被多个业务订阅，互不影响</td></tr><tr><td>监控</td><td>堆积量、延迟、失败率、消费 TPS</td></tr><tr><td>灰度升级</td><td>版本升级时在途消息怎么处理</td></tr></tbody></table>
 <p>这十项里，一个"线程池 + 内存队列"只做了第一项的一小半（重启就丢），其余九项全部缺失。</p>
 <p>而这九项缺失不会立刻暴露——它们在<strong>正常情况下完全看不出来</strong>，只在重启、堆积、重复、乱序这些"异常但必然发生"的场景里爆发。等爆发的时候，往往是在业务最关键的时候。</p>
 <p>这就是自研基础设施的真实成本：<strong>你不是在写一个功能，你是在补十年的运维经验。</strong></p>
@@ -1279,7 +1309,7 @@ a{color:#7a5c2e}
 <p>还有一个现实的好处：<strong>读过源码的人在排查问题时的速度，是没有读过的人的十倍。</strong> 这不是要求所有人都读，是要求每个关键依赖至少有一个人读过。</p>
 <h2 id="8-8-一份选型评估表">8.8 一份选型评估表</h2>
 <p>把 8.4 的四问做成一页表，评估时逐项填，不要凭印象打分。</p>
-<table><thead><tr><th>维度</th><th>要填的内容</th><th>不合格的信号</th></tr></thead><tbody><tr><td>量级</td><td>当前数据量/峰值 QPS，以及三年后的预估</td><td>只写"目前够用"</td></tr><tr><td>延迟</td><td>p99 要求，以及选型在该量级下的实测 p99</td><td>拿官方 benchmark 当自己的数据</td></tr><tr><td>一致性</td><td>需要强一致还是最终一致，允许多久的窗口</td><td>说不清"允许旧多久"</td></tr><tr><td>成熟度</td><td>生产案例（谁在用、多大的量）、最近版本时间、已知问题文档</td><td>案例只有官方 demo</td></tr><tr><td>退出成本</td><td>换掉它需要多少人月，数据能不能导出</td><td>只能用它私有的 API / 存储格式</td></tr><tr><td>团队能力</td><td>谁懂它、谁能值班、有没有人读过源码</td><td>只有一个人懂</td></tr><tr><td>运维成本</td><td>需要几个实例、监控怎么接、备份怎么做</td><td>没人算过机器和人力</td></tr><tr><td>许可与合规</td><td>开源协议、商用限制、数据出境要求</td><td>没看过协议</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>维度</th><th>要填的内容</th><th>不合格的信号</th></tr></thead><tbody><tr><td>量级</td><td>当前数据量/峰值 QPS，以及三年后的预估</td><td>只写"目前够用"</td></tr><tr><td>延迟</td><td>p99 要求，以及选型在该量级下的实测 p99</td><td>拿官方 benchmark 当自己的数据</td></tr><tr><td>一致性</td><td>需要强一致还是最终一致，允许多久的窗口</td><td>说不清"允许旧多久"</td></tr><tr><td>成熟度</td><td>生产案例（谁在用、多大的量）、最近版本时间、已知问题文档</td><td>案例只有官方 demo</td></tr><tr><td>退出成本</td><td>换掉它需要多少人月，数据能不能导出</td><td>只能用它私有的 API / 存储格式</td></tr><tr><td>团队能力</td><td>谁懂它、谁能值班、有没有人读过源码</td><td>只有一个人懂</td></tr><tr><td>运维成本</td><td>需要几个实例、监控怎么接、备份怎么做</td><td>没人算过机器和人力</td></tr><tr><td>许可与合规</td><td>开源协议、商用限制、数据出境要求</td><td>没看过协议</td></tr></tbody></table>
 <p>用法有三条：</p>
 <p><strong>第一，先填"不合格的信号"那一列。</strong> 命中两条以上，不管其他维度多好，都不要选。因为这两条通常意味着"你还没准备好用它"，而不是"它不好"。</p>
 <p><strong>第二，退出成本必须填数字。</strong> 人月数写不出来，说明还没想过怎么退出——而没想过退出的选型，本质上是赌博。</p>
@@ -1299,7 +1329,7 @@ a{color:#7a5c2e}
 <p>大部分失败的演进，都违反了其中一条。最常见的违反是第二条和第三条：一次性切换，没有回退——这不叫演进，叫赌博。</p>
 <h2 id="9-2-三条路径">9.2 三条路径</h2>
 <p>演进只有三条路，选择它们的分界很清楚。</p>
-<table><thead><tr><th>路径</th><th>做法</th><th>适用</th><th>主要风险</th></tr></thead><tbody><tr><td>重构</td><td>在原有结构上就地修改</td><td>结构基本对，局部腐化</td><td>改着改变成"边改边加"，两年没结果</td></tr><tr><td>重写</td><td>停掉旧的，写新的</td><td>代码量小、生命周期短、无人使用</td><td>需求在重写期间继续变化，永远追不上</td></tr><tr><td>旁路新建</td><td>新旧并行，逐步切流</td><td>核心系统、不能停机、要求可回退</td><td>双份维护成本，可能永远切不完</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>路径</th><th>做法</th><th>适用</th><th>主要风险</th></tr></thead><tbody><tr><td>重构</td><td>在原有结构上就地修改</td><td>结构基本对，局部腐化</td><td>改着改变成"边改边加"，两年没结果</td></tr><tr><td>重写</td><td>停掉旧的，写新的</td><td>代码量小、生命周期短、无人使用</td><td>需求在重写期间继续变化，永远追不上</td></tr><tr><td>旁路新建</td><td>新旧并行，逐步切流</td><td>核心系统、不能停机、要求可回退</td><td>双份维护成本，可能永远切不完</td></tr></tbody></table>
 <p>三条路里，<strong>旁路新建是唯一适合核心系统的</strong>，因为它是唯一自带回退能力的。它的代价也最明确：一段时间内要维护两套。</p>
 <p>重构的适用面比想象中窄。它成立的前提是"结构还是对的"——如果问题就是结构错了（比如单体要变单元化），重构会变成一场没有尽头的搬迁。</p>
 <p>重写最适合的场景是"小而独立"：一个报表工具、一个内部脚本、一个数据同步任务。它们的代码量小、依赖少、失败代价低。但把它用在核心系统上，几乎一定会失败——不是因为技术不行，是因为<strong>重写期间业务不会停</strong>。</p>
@@ -1335,7 +1365,7 @@ a{color:#7a5c2e}
 <p>所以在项目开始时就该定义"什么叫完成"：<strong>旧系统的最后一个调用方被迁移，且旧系统可以下线。</strong> 那 1% 的特殊场景，要么被新系统支持，要么被明确废弃——不能默认保留。</p>
 <h2 id="9-5-一个灰度迁移的实际节奏">9.5 一个灰度迁移的实际节奏</h2>
 <p>某交易系统从单体迁到单元化，历时约十个月。节奏大致是这样：</p>
-<table><thead><tr><th>阶段</th><th>时长</th><th>做什么</th><th>通过标准</th></tr></thead><tbody><tr><td>一</td><td>1 个月</td><td>新系统只读，影子流量（复制真实请求，只读不写）</td><td>新旧返回一致率 ≥ 99.9%</td></tr><tr><td>二</td><td>2 个月</td><td>按客户分桶，0.5% 客户读写都在新系统</td><td>错误率、延迟、对账全部达标</td></tr><tr><td>三</td><td>3 个月</td><td>分桶比例 0.5% → 5% → 20%</td><td>每级观察一周，无异常才进下一级</td></tr><tr><td>四</td><td>2 个月</td><td>50% → 90%</td><td>跨单元统计与总账对平</td></tr><tr><td>五</td><td>2 个月</td><td>剩余 10% 中的特殊场景逐个处理</td><td>每个场景有明确归属：迁、改、废弃</td></tr><tr><td>六</td><td>—</td><td>旧系统只读，保留一个月后下线</td><td>零调用</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>阶段</th><th>时长</th><th>做什么</th><th>通过标准</th></tr></thead><tbody><tr><td>一</td><td>1 个月</td><td>新系统只读，影子流量（复制真实请求，只读不写）</td><td>新旧返回一致率 ≥ 99.9%</td></tr><tr><td>二</td><td>2 个月</td><td>按客户分桶，0.5% 客户读写都在新系统</td><td>错误率、延迟、对账全部达标</td></tr><tr><td>三</td><td>3 个月</td><td>分桶比例 0.5% → 5% → 20%</td><td>每级观察一周，无异常才进下一级</td></tr><tr><td>四</td><td>2 个月</td><td>50% → 90%</td><td>跨单元统计与总账对平</td></tr><tr><td>五</td><td>2 个月</td><td>剩余 10% 中的特殊场景逐个处理</td><td>每个场景有明确归属：迁、改、废弃</td></tr><tr><td>六</td><td>—</td><td>旧系统只读，保留一个月后下线</td><td>零调用</td></tr></tbody></table>
 <svg viewBox="0 0 820 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="旁路新建的并行演进与切流节奏">
   <rect x="0" y="0" width="820" height="400" fill="#fbf8f1"/>
   <text x="30" y="34" font-family="Songti SC, serif" font-size="17" fill="#3a3a3a" font-weight="bold">旁路新建：两套系统同时活着，切流比例是一条只往前走、但每步都能退的线</text>
@@ -1468,7 +1498,7 @@ a{color:#7a5c2e}
 <h2 id="10-5-会后-记录与回查">10.5 会后：记录与回查</h2>
 <p>评审的产物不是"通过"这个结论，是<strong>一份记录</strong>。</p>
 <p>记录包含四项（就是第 4 章讲的那个 ADR 结构）：</p>
-<table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>决策</td><td>一句话：决定做什么</td></tr><tr><td>约束</td><td>会上确认过的、不能动的东西</td></tr><tr><td>代价</td><td>明确接受的损失</td></tr><tr><td>重新评估的条件</td><td>什么情况下要重开这个决策</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>决策</td><td>一句话：决定做什么</td></tr><tr><td>约束</td><td>会上确认过的、不能动的东西</td></tr><tr><td>代价</td><td>明确接受的损失</td></tr><tr><td>重新评估的条件</td><td>什么情况下要重开这个决策</td></tr></tbody></table>
 <p>第四项是评审独有的价值。<strong>会上提出的分歧，如果不足以改变决策，就应该变成"重评条件"，而不是被忽略。</strong></p>
 <p>比如会上有人说"如果 QPS 涨到五万，这个方案会崩"。当场判断：短期到不了五万，所以按原方案做。但这句话必须写进记录："QPS 超过 5 万时，需重新评估分片方案。"</p>
 <p>这样一来，分歧没有被压制，它变成了一个触发器。半年后真的涨到五万，提出这句话的人可以拿着记录发起重评，不需要重新吵架。</p>

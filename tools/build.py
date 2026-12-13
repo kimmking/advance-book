@@ -60,6 +60,7 @@ nav.toc a{color:var(--ink); text-decoration:none; border-bottom:1px dotted trans
 nav.toc a:hover{color:var(--accent); border-bottom-color:#c4b795}
 nav.toc .lv1{margin-top:9px; font-weight:600}
 nav.toc .lv2{padding-left:20px; font-size:13px; color:var(--ink-soft); font-weight:400}
+nav.toc .dots,nav.toc .pg{display:none}
 nav.toc .lv2 a{color:var(--ink-soft)}
 article h1{font-size:28px; line-height:1.4; margin:64px 0 8px; padding-top:30px;
   border-top:1px solid var(--rule); font-weight:700}
@@ -94,14 +95,43 @@ svg{display:block; max-width:100%; height:auto; margin:26px auto}
 figure{margin:26px 0}
 a{color:#7a5c2e}
 .section-note{font-family:"PingFang SC",sans-serif; font-size:13px; color:var(--ink-soft)}
+.vol-title{text-align:center; margin:96px 0 40px; padding:60px 0; border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule)}
+.vol-title .series{font-family:"PingFang SC",sans-serif; font-size:13px; letter-spacing:.3em; color:var(--accent)}
+.vol-title h1{font-size:26px; margin:16px 0 0; border:none; padding:0}
+nav.toc .vol{margin:16px 0 6px; font-weight:700; color:var(--accent); font-size:14px; letter-spacing:.06em}
+nav.toc .vol:first-child{margin-top:0}
+.cover-vols{margin:26px 0 0; font-family:"PingFang SC",sans-serif; font-size:14px; color:var(--ink-soft)}
+.cover-vols li{margin:6px 0}
 @media print{
-  body{background:#fff; font-size:11.5pt}
-  .page{box-shadow:none; margin:0; padding:0 14mm; max-width:none}
-  nav.toc{page-break-after:always}
-  article h1{page-break-before:always}
-  article h1:first-child{page-break-before:auto}
-  h2,h3{page-break-after:avoid}
-  table,blockquote,svg{page-break-inside:avoid}
+  @page{size:A4; margin:20mm 16mm 22mm}
+  body{background:#fff; font-size:10.8pt; line-height:1.78}
+  .page{box-shadow:none; margin:0; padding:0; max-width:none; background:transparent}
+  .book-head{page-break-after:always; break-after:page; border-bottom:none; margin-bottom:0}
+  .book-head h1{font-size:30pt; margin-top:26mm}
+  .vol-title{page-break-before:always; break-before:page; page-break-after:auto; margin:0; padding-top:70mm;
+    border:none}
+  .vol-title h1{page-break-before:auto; break-before:auto}   /* 扉页标题不再另起一页 */
+  nav.toc{page-break-after:always; break-after:page; background:none; border:none; padding:0; margin:0}
+  nav.toc .lv2{display:none}          /* 印刷版目录只到章，避免目录占三页 */
+  nav.toc .lv1{margin:7px 0; font-size:12pt; display:flex; align-items:baseline}
+  nav.toc.all .lv1{margin:3px 0; font-size:10.2pt}          /* 合订本总目录：66 条压到两页 */
+  nav.toc.all .vol{margin:11px 0 4px; font-size:10.8pt}
+  nav.toc .lv1 a{flex:0 0 auto}
+  nav.toc .dots{display:block; flex:1 1 auto; border-bottom:1px dotted #c4b795;
+    margin:0 8px; transform:translateY(-3px)}
+  nav.toc .pg{display:inline-block; flex:0 0 auto; color:#57503f; font-variant-numeric:tabular-nums}
+  article h1{page-break-before:always; break-before:page; break-after:avoid}
+  article h1:first-child{page-break-before:auto; break-before:auto}
+  h2,h3,h4{page-break-after:avoid; break-after:avoid}
+  p,li{orphans:2; widows:2}
+  table{font-size:9.2pt; page-break-inside:auto; break-inside:auto}
+  table.keep{page-break-inside:avoid; break-inside:avoid}   /* 10 行以内整表不拆页 */
+  thead{display:table-header-group}    /* 表格跨页时表头重出 */
+  tr{page-break-inside:avoid; break-inside:avoid}   /* 行不破 */
+  svg,figure,blockquote,pre{page-break-inside:avoid; break-inside:avoid}
+  svg{max-height:196mm}
+  a{color:inherit; text-decoration:none}
 }
 @media (max-width:700px){
   .page{padding:34px 20px 60px}
@@ -226,7 +256,9 @@ def convert(md):
                 i += 1
             th = "".join("<th>%s</th>" % inline(c) for c in header)
             trs = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % inline(c) for c in r) for r in rows)
-            body.append("<table><thead><tr>%s</tr></thead><tbody>%s</tbody></table>" % (th, trs))
+            cls = "keep" if len(rows) <= 10 else "flow"
+            body.append('<table class="%s"><thead><tr>%s</tr></thead><tbody>%s</tbody></table>'
+                        % (cls, th, trs))
             continue
 
         # 引用
@@ -283,16 +315,27 @@ def convert_block(text):
     return html_body
 
 
-def build_volume(vid):
+def load_pagemap(vid):
+    """读取两遍导出第一遍得到的"章节锚点 → 页码"映射（tools/toc_pages.py 生成）。"""
+    path = os.path.join(OUTPUT, "pdf", ".tocmap-%s.json" % vid)
+    if not os.path.exists(path):
+        return {}
+    try:
+        import json
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except Exception:
+        return {}
+
+
+def render_volume(vid):
+    """把一册的 md 转成 (articles, toc)：单册页与合订本共用。"""
     folder = os.path.join(MANUSCRIPT, vid)
     if not os.path.isdir(folder):
-        print("跳过（无目录）：%s" % vid)
         return None
     files = sorted(f for f in os.listdir(folder) if f.endswith(".md"))
     if not files:
-        print("跳过（无稿件）：%s" % vid)
         return None
-    title, series = VOLUMES.get(vid, (vid, vid))
     articles, toc = [], []
     for f in files:
         with open(os.path.join(folder, f), encoding="utf-8") as fh:
@@ -300,6 +343,17 @@ def build_volume(vid):
         body, t = convert(md)
         articles.append(body)
         toc.extend(t)
+    return articles, toc, files
+
+
+def build_volume(vid):
+    rendered = render_volume(vid)
+    if not rendered:
+        print("跳过（无稿件）：%s" % vid)
+        return None
+    articles, toc, files = rendered
+    title, series = VOLUMES.get(vid, (vid, vid))
+    pagemap = load_pagemap(vid)
     nav = ["<nav class=\"toc\"><h2>目录</h2><ol>"]
     skip = {"本章要点", "思考与练习"}
     for level, text, anchor in toc:
@@ -309,7 +363,11 @@ def build_volume(vid):
         if level == 2 and plain in skip:
             continue
         cls = "lv2" if level == 2 else "lv1"
-        nav.append('<li class="%s"><a href="#%s">%s</a></li>' % (cls, anchor, text))
+        if level == 1 and anchor in pagemap:
+            nav.append('<li class="%s"><a href="#%s">%s</a><span class="dots"></span>'
+                       '<span class="pg">%d</span></li>' % (cls, anchor, text, pagemap[anchor]))
+        else:
+            nav.append('<li class="%s"><a href="#%s">%s</a></li>' % (cls, anchor, text))
     nav.append("</ol></nav>")
 
     page = """<!DOCTYPE html>
@@ -346,6 +404,66 @@ def build_volume(vid):
     return out
 
 
+def build_combined():
+    """五册合订本：连续页码的总目录 + 各册扉页 + 全部正文。"""
+    pagemap = load_pagemap("all")
+    nav = ['<nav class="toc all"><h2>总目录</h2><ol>']
+    parts, toc_count = [], 0
+    for vid in sorted(VOLUMES):
+        rendered = render_volume(vid)
+        if not rendered:
+            continue
+        articles, toc, _ = rendered
+        title, series = VOLUMES[vid]
+        parts.append('<section class="vol-title"><div class="series">%s</div><h1>%s</h1></section>'
+                     % (series, title))
+        parts.extend(articles)
+        nav.append('<li class="vol">%s　%s</li>' % (series, title))
+        for level, text, anchor in toc:
+            if level != 1:
+                continue
+            key = "%s#%s" % (vid, anchor)
+            if key in pagemap:
+                nav.append('<li class="lv1"><a href="#%s">%s</a><span class="dots"></span>'
+                           '<span class="pg">%d</span></li>' % (anchor, text, pagemap[key]))
+            else:
+                nav.append('<li class="lv1"><a href="#%s">%s</a></li>' % (anchor, text))
+            toc_count += 1
+    nav.append("</ol></nav>")
+
+    cover_vols = "".join("<li>%s　%s</li>" % (VOLUMES[v][1], VOLUMES[v][0]) for v in sorted(VOLUMES))
+    page = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>程序员的进阶书 · 全五册合订本</title>
+<style>%(css)s</style>
+</head>
+<body>
+<div class="page">
+<header class="book-head">
+  <div class="series">程序员的进阶书</div>
+  <h1>程序员的进阶书</h1>
+  <div class="sub">五册合订本 · 认知 → 工程 → 组织 → 决策 → 成长</div>
+  <ol class="cover-vols">%(vols)s</ol>
+</header>
+%(nav)s
+<article>
+%(body)s
+</article>
+</div>
+</body>
+</html>
+""" % {"css": CSS, "vols": cover_vols, "nav": "\n".join(nav), "body": "\n".join(parts)}
+    os.makedirs(OUTPUT, exist_ok=True)
+    out = os.path.join(OUTPUT, "全书合订本.html")
+    with open(out, "w", encoding="utf-8") as fh:
+        fh.write(page)
+    print("已生成 %s（5 册，%d 个章级条目）" % (os.path.relpath(out, ROOT), toc_count))
+    return out
+
+
 def build_index(entries):
     if not entries:
         return
@@ -375,6 +493,7 @@ def main():
             entries.append((vid, out))
     if not sys.argv[1:]:
         build_index(entries)
+        build_combined()
 
 
 if __name__ == "__main__":

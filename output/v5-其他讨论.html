@@ -34,6 +34,7 @@ nav.toc a{color:var(--ink); text-decoration:none; border-bottom:1px dotted trans
 nav.toc a:hover{color:var(--accent); border-bottom-color:#c4b795}
 nav.toc .lv1{margin-top:9px; font-weight:600}
 nav.toc .lv2{padding-left:20px; font-size:13px; color:var(--ink-soft); font-weight:400}
+nav.toc .dots,nav.toc .pg{display:none}
 nav.toc .lv2 a{color:var(--ink-soft)}
 article h1{font-size:28px; line-height:1.4; margin:64px 0 8px; padding-top:30px;
   border-top:1px solid var(--rule); font-weight:700}
@@ -68,14 +69,43 @@ svg{display:block; max-width:100%; height:auto; margin:26px auto}
 figure{margin:26px 0}
 a{color:#7a5c2e}
 .section-note{font-family:"PingFang SC",sans-serif; font-size:13px; color:var(--ink-soft)}
+.vol-title{text-align:center; margin:96px 0 40px; padding:60px 0; border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule)}
+.vol-title .series{font-family:"PingFang SC",sans-serif; font-size:13px; letter-spacing:.3em; color:var(--accent)}
+.vol-title h1{font-size:26px; margin:16px 0 0; border:none; padding:0}
+nav.toc .vol{margin:16px 0 6px; font-weight:700; color:var(--accent); font-size:14px; letter-spacing:.06em}
+nav.toc .vol:first-child{margin-top:0}
+.cover-vols{margin:26px 0 0; font-family:"PingFang SC",sans-serif; font-size:14px; color:var(--ink-soft)}
+.cover-vols li{margin:6px 0}
 @media print{
-  body{background:#fff; font-size:11.5pt}
-  .page{box-shadow:none; margin:0; padding:0 14mm; max-width:none}
-  nav.toc{page-break-after:always}
-  article h1{page-break-before:always}
-  article h1:first-child{page-break-before:auto}
-  h2,h3{page-break-after:avoid}
-  table,blockquote,svg{page-break-inside:avoid}
+  @page{size:A4; margin:20mm 16mm 22mm}
+  body{background:#fff; font-size:10.8pt; line-height:1.78}
+  .page{box-shadow:none; margin:0; padding:0; max-width:none; background:transparent}
+  .book-head{page-break-after:always; break-after:page; border-bottom:none; margin-bottom:0}
+  .book-head h1{font-size:30pt; margin-top:26mm}
+  .vol-title{page-break-before:always; break-before:page; page-break-after:auto; margin:0; padding-top:70mm;
+    border:none}
+  .vol-title h1{page-break-before:auto; break-before:auto}   /* 扉页标题不再另起一页 */
+  nav.toc{page-break-after:always; break-after:page; background:none; border:none; padding:0; margin:0}
+  nav.toc .lv2{display:none}          /* 印刷版目录只到章，避免目录占三页 */
+  nav.toc .lv1{margin:7px 0; font-size:12pt; display:flex; align-items:baseline}
+  nav.toc.all .lv1{margin:3px 0; font-size:10.2pt}          /* 合订本总目录：66 条压到两页 */
+  nav.toc.all .vol{margin:11px 0 4px; font-size:10.8pt}
+  nav.toc .lv1 a{flex:0 0 auto}
+  nav.toc .dots{display:block; flex:1 1 auto; border-bottom:1px dotted #c4b795;
+    margin:0 8px; transform:translateY(-3px)}
+  nav.toc .pg{display:inline-block; flex:0 0 auto; color:#57503f; font-variant-numeric:tabular-nums}
+  article h1{page-break-before:always; break-before:page; break-after:avoid}
+  article h1:first-child{page-break-before:auto; break-before:auto}
+  h2,h3,h4{page-break-after:avoid; break-after:avoid}
+  p,li{orphans:2; widows:2}
+  table{font-size:9.2pt; page-break-inside:auto; break-inside:auto}
+  table.keep{page-break-inside:avoid; break-inside:avoid}   /* 10 行以内整表不拆页 */
+  thead{display:table-header-group}    /* 表格跨页时表头重出 */
+  tr{page-break-inside:avoid; break-inside:avoid}   /* 行不破 */
+  svg,figure,blockquote,pre{page-break-inside:avoid; break-inside:avoid}
+  svg{max-height:196mm}
+  a{color:inherit; text-decoration:none}
 }
 @media (max-width:700px){
   .page{padding:34px 20px 60px}
@@ -92,13 +122,13 @@ a{color:#7a5c2e}
   <div class="sub">源码：manuscript/v5/ · 构建：tools/build.py · 本文件为自动生成的阅读稿</div>
 </header>
 <nav class="toc"><h2>目录</h2><ol>
-<li class="lv1"><a href="#导言-一个人如何在十年尺度上持续变强">导言　一个人如何在十年尺度上持续变强</a></li>
+<li class="lv1"><a href="#导言-一个人如何在十年尺度上持续变强">导言　一个人如何在十年尺度上持续变强</a><span class="dots"></span><span class="pg">3</span></li>
 <li class="lv2"><a href="#两个落差">两个落差</a></li>
 <li class="lv2"><a href="#中间还有三层">中间还有三层</a></li>
 <li class="lv2"><a href="#一个提醒-这一册最容易读成鸡汤">一个提醒：这一册最容易读成鸡汤</a></li>
 <li class="lv2"><a href="#写给三种读者">写给三种读者</a></li>
 <li class="lv2"><a href="#最后一句">最后一句</a></li>
-<li class="lv1"><a href="#第-1-章-三类问题与两种复杂性">第 1 章　三类问题与两种复杂性</a></li>
+<li class="lv1"><a href="#第-1-章-三类问题与两种复杂性">第 1 章　三类问题与两种复杂性</a><span class="dots"></span><span class="pg">6</span></li>
 <li class="lv2"><a href="#1-1-先分清你面对的是哪一类问题">1.1 先分清你面对的是哪一类问题</a></li>
 <li class="lv2"><a href="#1-2-三个把棘手问题当成单纯问题的典型">1.2 三个把棘手问题当成单纯问题的典型</a></li>
 <li class="lv2"><a href="#1-3-一张决策树">1.3 一张决策树</a></li>
@@ -106,14 +136,14 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#1-5-治理手段都在消灭人为复杂性">1.5 治理手段都在消灭人为复杂性</a></li>
 <li class="lv2"><a href="#1-6-一个自检">1.6 一个自检</a></li>
 <li class="lv2"><a href="#1-7-一个棘手问题是怎么被重新定义的">1.7 一个棘手问题是怎么被重新定义的</a></li>
-<li class="lv1"><a href="#第-2-章-上升一个维度-换坐标系解决问题">第 2 章　上升一个维度：换坐标系解决问题</a></li>
+<li class="lv1"><a href="#第-2-章-上升一个维度-换坐标系解决问题">第 2 章　上升一个维度：换坐标系解决问题</a><span class="dots"></span><span class="pg">14</span></li>
 <li class="lv2"><a href="#2-1-一张纸上的两个点">2.1 一张纸上的两个点</a></li>
 <li class="lv2"><a href="#2-2-三种升维">2.2 三种升维</a></li>
 <li class="lv2"><a href="#2-3-升维的代价">2.3 升维的代价</a></li>
 <li class="lv2"><a href="#2-4-高维陷阱">2.4 高维陷阱</a></li>
 <li class="lv2"><a href="#2-5-一个可以马上做的练习">2.5 一个可以马上做的练习</a></li>
 <li class="lv2"><a href="#2-6-一个技术上的升维实例">2.6 一个技术上的升维实例</a></li>
-<li class="lv1"><a href="#第-3-章-学习的五个层次-从-知道-到-思想">第 3 章　学习的五个层次：从"知道"到"思想"</a></li>
+<li class="lv1"><a href="#第-3-章-学习的五个层次-从-知道-到-思想">第 3 章　学习的五个层次：从"知道"到"思想"</a><span class="dots"></span><span class="pg">21</span></li>
 <li class="lv2"><a href="#3-1-五个层次">3.1 五个层次</a></li>
 <li class="lv2"><a href="#3-2-每层的可验证标志">3.2 每层的可验证标志</a></li>
 <li class="lv2"><a href="#3-3-为什么大部分人停在第三层">3.3 为什么大部分人停在第三层</a></li>
@@ -121,7 +151,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#3-5-什么时候算-有了自己的东西">3.5 什么时候算"有了自己的东西"</a></li>
 <li class="lv2"><a href="#3-6-一个常见的误学方式">3.6 一个常见的误学方式</a></li>
 <li class="lv2"><a href="#3-7-空杯不是姿态-是换一个问法">3.7 空杯不是姿态，是换一个问法</a></li>
-<li class="lv1"><a href="#第-4-章-怎么学一门技术-十四步与它的简版">第 4 章　怎么学一门技术：十四步与它的简版</a></li>
+<li class="lv1"><a href="#第-4-章-怎么学一门技术-十四步与它的简版">第 4 章　怎么学一门技术：十四步与它的简版</a><span class="dots"></span><span class="pg">28</span></li>
 <li class="lv2"><a href="#4-1-十四步">4.1 十四步</a></li>
 <li class="lv2"><a href="#4-2-业务场景下的简版">4.2 业务场景下的简版</a></li>
 <li class="lv2"><a href="#4-3-十四步的两条支线">4.3 十四步的两条支线</a></li>
@@ -129,7 +159,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#4-5-时间从哪来">4.5 时间从哪来</a></li>
 <li class="lv2"><a href="#4-6-学完就忘的三个原因">4.6 学完就忘的三个原因</a></li>
 <li class="lv2"><a href="#4-7-三个常被误用的学习模型">4.7 三个常被误用的学习模型</a></li>
-<li class="lv1"><a href="#第-5-章-怎么看书-思考过才算看过">第 5 章　怎么看书：思考过才算看过</a></li>
+<li class="lv1"><a href="#第-5-章-怎么看书-思考过才算看过">第 5 章　怎么看书：思考过才算看过</a><span class="dots"></span><span class="pg">36</span></li>
 <li class="lv2"><a href="#5-1-一个买了半份工资书的同事">5.1 一个买了半份工资书的同事</a></li>
 <li class="lv2"><a href="#5-2-三级转化">5.2 三级转化</a></li>
 <li class="lv2"><a href="#5-3-带着问题找书-而不是带着书找问题">5.3 带着问题找书，而不是带着书找问题</a></li>
@@ -137,7 +167,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#5-5-笔记的最小结构">5.5 笔记的最小结构</a></li>
 <li class="lv2"><a href="#5-6-一年读多少本">5.6 一年读多少本</a></li>
 <li class="lv2"><a href="#5-7-一个读法的示范">5.7 一个读法的示范</a></li>
-<li class="lv1"><a href="#第-6-章-知识体系与个人闭环">第 6 章　知识体系与个人闭环</a></li>
+<li class="lv1"><a href="#第-6-章-知识体系与个人闭环">第 6 章　知识体系与个人闭环</a><span class="dots"></span><span class="pg">43</span></li>
 <li class="lv2"><a href="#6-1-两个体系的差别">6.1 两个体系的差别</a></li>
 <li class="lv2"><a href="#6-2-闭环为什么值钱">6.2 闭环为什么值钱</a></li>
 <li class="lv2"><a href="#6-3-个人闭环的四环">6.3 个人闭环的四环</a></li>
@@ -146,7 +176,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#6-6-一个可以马上做的动作">6.6 一个可以马上做的动作</a></li>
 <li class="lv2"><a href="#6-7-三个月跑一轮">6.7 三个月跑一轮</a></li>
 <li class="lv2"><a href="#6-8-一个容易被忽略的前提">6.8 一个容易被忽略的前提</a></li>
-<li class="lv1"><a href="#第-7-章-输出-写作-分享-教别人">第 7 章　输出：写作、分享、教别人</a></li>
+<li class="lv1"><a href="#第-7-章-输出-写作-分享-教别人">第 7 章　输出：写作、分享、教别人</a><span class="dots"></span><span class="pg">50</span></li>
 <li class="lv2"><a href="#7-1-三种输出">7.1 三种输出</a></li>
 <li class="lv2"><a href="#7-2-写作的最小可行产品">7.2 写作的最小可行产品</a></li>
 <li class="lv2"><a href="#7-3-为什么大多数人写不出来">7.3 为什么大多数人写不出来</a></li>
@@ -155,7 +185,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#7-6-输出的复利">7.6 输出的复利</a></li>
 <li class="lv2"><a href="#7-7-写不出来的时候怎么办">7.7 写不出来的时候怎么办</a></li>
 <li class="lv2"><a href="#7-8-写作的三个常见病">7.8 写作的三个常见病</a></li>
-<li class="lv1"><a href="#第-8-章-影响力-职位-环境与个人">第 8 章　影响力：职位、环境与个人</a></li>
+<li class="lv1"><a href="#第-8-章-影响力-职位-环境与个人">第 8 章　影响力：职位、环境与个人</a><span class="dots"></span><span class="pg">58</span></li>
 <li class="lv2"><a href="#8-1-三种影响力">8.1 三种影响力</a></li>
 <li class="lv2"><a href="#8-2-职位影响力的边界">8.2 职位影响力的边界</a></li>
 <li class="lv2"><a href="#8-3-环境影响力-平台的光环">8.3 环境影响力：平台的光环</a></li>
@@ -164,7 +194,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#8-6-三种放大器">8.6 三种放大器</a></li>
 <li class="lv2"><a href="#8-7-名声的复利">8.7 名声的复利</a></li>
 <li class="lv2"><a href="#8-8-一个三年的最小计划">8.8 一个三年的最小计划</a></li>
-<li class="lv1"><a href="#第-9-章-需求层次与自我选择">第 9 章　需求层次与自我选择</a></li>
+<li class="lv1"><a href="#第-9-章-需求层次与自我选择">第 9 章　需求层次与自我选择</a><span class="dots"></span><span class="pg">65</span></li>
 <li class="lv2"><a href="#9-1-金字塔的底座">9.1 金字塔的底座</a></li>
 <li class="lv2"><a href="#9-2-安全感缺口">9.2 安全感缺口</a></li>
 <li class="lv2"><a href="#9-3-社会需求-程序员最缺的一层">9.3 社会需求：程序员最缺的一层</a></li>
@@ -172,7 +202,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#9-5-用需求层次做决策">9.5 用需求层次做决策</a></li>
 <li class="lv2"><a href="#9-6-需求会变">9.6 需求会变</a></li>
 <li class="lv2"><a href="#9-7-一个具体的复盘">9.7 一个具体的复盘</a></li>
-<li class="lv1"><a href="#第-10-章-十年-复利-反脆弱与一封信">第 10 章　十年：复利、反脆弱与一封信</a></li>
+<li class="lv1"><a href="#第-10-章-十年-复利-反脆弱与一封信">第 10 章　十年：复利、反脆弱与一封信</a><span class="dots"></span><span class="pg">72</span></li>
 <li class="lv2"><a href="#10-1-三个十年的账">10.1 三个十年的账</a></li>
 <li class="lv2"><a href="#10-2-复利的三个条件">10.2 复利的三个条件</a></li>
 <li class="lv2"><a href="#10-3-反脆弱-三条降低单点依赖">10.3 反脆弱：三条降低单点依赖</a></li>
@@ -367,13 +397,13 @@ a{color:#7a5c2e}
 <p><strong>第二种：人为复杂性（accidental complexity）。</strong></p>
 <p>它来自我们的做法，不是来自问题。同一个需求，两个人写出来的代码复杂度可能差五倍，差别在于：有没有重复、命名是否一致、依赖是否混乱、有没有为"以后可能"提前抽象。</p>
 <p>人为复杂性可以<strong>被消灭</strong>，而且它是大部分团队真正的问题所在。</p>
-<table><thead><tr><th>对比</th><th>系统复杂性</th><th>人为复杂性</th></tr></thead><tbody><tr><td>来源</td><td>问题本身</td><td>做法与历史</td></tr><tr><td>能否消除</td><td>不能，只能管理</td><td>能，靠规范与重构</td></tr><tr><td>表现</td><td>一次请求要跨三个系统</td><td>同一个功能有三份实现</td></tr><tr><td>谁造成的</td><td>无法归因</td><td>可以归因到具体决策</td></tr><tr><td>治理手段</td><td>抽象、边界、成熟组件</td><td>规范、标准、评审、重构</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>对比</th><th>系统复杂性</th><th>人为复杂性</th></tr></thead><tbody><tr><td>来源</td><td>问题本身</td><td>做法与历史</td></tr><tr><td>能否消除</td><td>不能，只能管理</td><td>能，靠规范与重构</td></tr><tr><td>表现</td><td>一次请求要跨三个系统</td><td>同一个功能有三份实现</td></tr><tr><td>谁造成的</td><td>无法归因</td><td>可以归因到具体决策</td></tr><tr><td>治理手段</td><td>抽象、边界、成熟组件</td><td>规范、标准、评审、重构</td></tr></tbody></table>
 <p><strong>判断方法是问一句："如果换一个完全不同的团队重做这件事，这个复杂度还在吗？"</strong> 在，是系统复杂性；不在，是人为复杂性。</p>
 <h2 id="1-5-治理手段都在消灭人为复杂性">1.5 治理手段都在消灭人为复杂性</h2>
 <p>管理上常说的四种手段——规范、标准、流程、度量——本质上只做一件事：<strong>降低人为复杂性。</strong></p>
 <ul><li><strong>规范</strong>：统一命名、目录、异常处理方式。它不解决任何业务问题，只让代码更容易被读懂。</li><li><strong>标准</strong>：接口协议、日志格式、部署方式。它让协作可预期。</li><li><strong>流程</strong>：需求评审、代码评审、上线审批。它让"人的随意"变成"可追溯的步骤"。</li><li><strong>度量</strong>：缺陷率、交付周期、变更失败率。它让"感觉"变成"数字"。</li></ul>
 <p>四件事都不产生新功能，所以永远排在业务需求后面。这也是它们做不起来的原因——<strong>它们的收益是"少出问题"，而"少出问题"无法被立项。</strong></p>
-<p>理解这一点之后，对这类工作的态度会变：它们不是"额外负担"，是<strong>把人为复杂性压下去的唯一手段</strong>。一个团队如果长期不做这四件事，人为复杂性会以每年 20%–30% 的速度累积（第二册第 8 章讲的系统老化），直到某一天所有需求都改不动。</p>
+<p>理解这一点之后，对这类工作的态度会变：它们不是"额外负担"，是<strong>把人为复杂性压下去的唯一手段</strong>。一个团队如果长期不做这四件事，人为复杂性会按第二册第 8 章算过的那条曲线持续累积——一年 200 次改动、每次留下 3 处耦合，三年就是 1,800 处，而人脑能同时记住的关系不过几十个——直到某一天所有需求都改不动。</p>
 <p>反过来说，也要警惕另一种错误：<strong>用流程去治系统复杂性。</strong></p>
 <p>系统复杂性需要的是设计（抽象、边界、选型），不是流程。给一个结构有问题的系统加三层评审，只会让它更慢，不会让它更简单。</p>
 <h2 id="1-6-一个自检">1.6 一个自检</h2>
@@ -468,7 +498,7 @@ a{color:#7a5c2e}
 <p>技术人的默认评价体系是"技术深浅"：谁懂得多、谁能解决难题、谁的技术方案更好。</p>
 <p>这个体系在前十年有效，因为它对应"能不能把事做出来"。但它有一个天花板：<strong>技术深浅的评价权，掌握在少数人手里</strong>——你的上级、评审委员会、面试官。</p>
 <p>换一个评价体系，比如"能不能让一个团队持续把事情做出来"（第三册的主题），评价权就分散了：团队的表现、项目的成败、人的成长，都变成可观测的证据。</p>
-<p>再换一个，"能不能定义一个方向并让人相信它"（第五册第 8 章），评价权又一次转移。</p>
+<p>再换一个，"能不能定义一个方向并让人相信它"（第 8 章），评价权又一次转移。</p>
 <p><strong>升维的实质是换一个"谁的认可算数"的坐标系。</strong> 这解释了一个常见困惑：为什么有些技术很强的人在组织里得不到认可？因为他在用一套坐标系努力，而组织在用另一套坐标系衡量。</p>
 <p><strong>第三种：换时间尺度（人生里）。</strong></p>
 <p>同一件事，放在一年、三年、十年三个尺度上，结论可能完全相反。</p>
@@ -480,7 +510,7 @@ a{color:#7a5c2e}
 <p>换抽象层之后，原来那些精细的优化经验不再适用（在"减少往返"的框架下，讨论"某条 SQL 的索引"意义不大）。</p>
 <p>换评价体系之后，原来让你有安全感的东西（技术排名、同事的佩服）不再算数，而新的坐标系里你是个新手。</p>
 <p><strong>代价二：你要为不认识的东西负责。</strong></p>
-<p>升到高层之后，你要做的是判断而不是实现。判断错了，代价由别人承担（第四册第 1 章讲的那四个条件之一）。这会带来一种新的焦虑：<strong>你不再能用"我很努力"来安慰自己。</strong></p>
+<p>升到高层之后，你要做的是判断而不是实现。判断错了，代价由别人承担——这正是第四册第 4 章"谁承担代价，谁参与决策"要处理的问题。这会带来一种新的焦虑：<strong>你不再能用"我很努力"来安慰自己。</strong></p>
 <p><strong>代价三：你可能会失去手感。</strong></p>
 <p>长期在高维思考的人，容易忘记底层的真实约束，于是做出"理论上很美、实际上做不了"的设计。这也是为什么好的架构师会保持写一点代码——不是为了产出，是为了不失去对代价的直觉。</p>
 <p><strong>这三项代价解释了一个现象：很多人升上去之后不适应，又退回原来的层。</strong> 退回不是失败，但如果反复上下，会消耗大量时间——因为每次都要重建参照系。</p>
@@ -513,7 +543,7 @@ a{color:#7a5c2e}
 <p><strong>在第三层（产品层）看</strong>：为什么用户要查三个月前的明细？</p>
 <p>问下去发现，90% 的查询是为了"导出对账"。而对账不需要明细，只需要按日汇总。于是加一个"按日汇总"的接口，8 秒的查询变成 50ms，而且大部分用户根本不需要那个慢接口了。</p>
 <p><strong>三层解法，代价递增，收益也递增</strong>：</p>
-<table><thead><tr><th>层</th><th>解法</th><th>收益</th><th>代价</th></tr></thead><tbody><tr><td>SQL 层</td><td>加索引、改 join</td><td>8s → 1.8s</td><td>几乎为零，但到顶了</td></tr><tr><td>数据模型层</td><td>抽宽表、异步生成</td><td>1.8s → 200ms</td><td>需要一套生成与一致性机制</td></tr><tr><td>产品层</td><td>加汇总接口，改用户用法</td><td>200ms → 50ms，且减少 90% 调用</td><td>需要推动用户改流程</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>层</th><th>解法</th><th>收益</th><th>代价</th></tr></thead><tbody><tr><td>SQL 层</td><td>加索引、改 join</td><td>8s → 1.8s</td><td>几乎为零，但到顶了</td></tr><tr><td>数据模型层</td><td>抽宽表、异步生成</td><td>1.8s → 200ms</td><td>需要一套生成与一致性机制</td></tr><tr><td>产品层</td><td>加汇总接口，改用户用法</td><td>200ms → 50ms，且减少 90% 调用</td><td>需要推动用户改流程</td></tr></tbody></table>
 <p>这个例子里最重要的一点：<strong>三层解法不是替代关系，而是可以叠加的。</strong> 但它们必须在不同的时间点被想到——如果你一直在第一层优化，永远不会想到第三层。</p>
 <p>所以升维的实操动作是：<strong>每当你觉得自己"已经优化到头了"，就强制问一句"这个问题在上一层是什么样"。</strong> 这一句问话，比任何优化技巧都值钱。</p>
 <h2 id="本章要点">本章要点</h2>
@@ -570,7 +600,7 @@ a{color:#7a5c2e}
 </svg>
 <h2 id="3-2-每层的可验证标志">3.2 每层的可验证标志</h2>
 <p>"我懂"是最不可靠的自我判断。每一层都要有一个外部可观的形式，否则无法判断。</p>
-<table><thead><tr><th>层</th><th>可验证标志</th><th>检验方式</th></tr></thead><tbody><tr><td>① what</td><td>一句话说清它干什么</td><td>讲给完全不懂的人，他能不能复述</td></tr><tr><td>② how to use</td><td>不看文档能写出可运行的 demo</td><td>关掉搜索引擎做一次</td></tr><tr><td>③ how to work</td><td>能定位一次真实故障的根因</td><td>拿一个线上问题，限时分析</td></tr><tr><td>④ where / how well</td><td>能说清三个"不该用它"的场景</td><td>讲给一个想用它的人听</td></tr><tr><td>⑤ why</td><td>能说出它的核心权衡，并迁移到别的领域</td><td>用它解释一个不相关的问题</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>层</th><th>可验证标志</th><th>检验方式</th></tr></thead><tbody><tr><td>① what</td><td>一句话说清它干什么</td><td>讲给完全不懂的人，他能不能复述</td></tr><tr><td>② how to use</td><td>不看文档能写出可运行的 demo</td><td>关掉搜索引擎做一次</td></tr><tr><td>③ how to work</td><td>能定位一次真实故障的根因</td><td>拿一个线上问题，限时分析</td></tr><tr><td>④ where / how well</td><td>能说清三个"不该用它"的场景</td><td>讲给一个想用它的人听</td></tr><tr><td>⑤ why</td><td>能说出它的核心权衡，并迁移到别的领域</td><td>用它解释一个不相关的问题</td></tr></tbody></table>
 <p>最有区分度的是第四层。<strong>能说出"不该用它"的场景，才算真的懂了它的边界。</strong></p>
 <p>因为"该用它"的知识可以从文档里抄，"不该用它"的知识只能从失败里来。一个从来没见过消息队列堆积的人，说"我懂 MQ"，大概是真的只到第二层。</p>
 <p>第五层的检验最苛刻，也最有意思：<strong>能不能把它背后的权衡迁移到一个不相关的问题上。</strong></p>
@@ -641,7 +671,7 @@ a{color:#7a5c2e}
 <blockquote><p>章前引：学技术有确定的路径，但每一步该停留多久，因人因事而异。跳过动手环节的学习，无论看起来多努力，都是假学习。</p></blockquote>
 <h2 id="4-1-十四步">4.1 十四步</h2>
 <p>这是我自己总结的一套完整路径，从"完全不会"到"能用能改"。</p>
-<table><thead><tr><th>#</th><th>步骤</th><th>产出</th><th>大致耗时</th></tr></thead><tbody><tr><td>1</td><td>看介绍</td><td>知道它解决什么问题</td><td>半小时</td></tr><tr><td>2</td><td>跑 demo</td><td>一个能跑的官方示例</td><td>半天</td></tr><tr><td>3</td><td>过入门文档</td><td>知道主要概念和 API</td><td>一天</td></tr><tr><td>4</td><td>自己做一个</td><td>一个自己的小场景</td><td>一到两天</td></tr><tr><td>5</td><td>读手册</td><td>知道有哪些能力、哪些限制</td><td>两三天</td></tr><tr><td>6</td><td>用在真实场景</td><td>一个真实业务里的用法</td><td>一到两周</td></tr><tr><td>7</td><td>总结用法</td><td>一份"我怎么用它"的笔记</td><td>半天</td></tr><tr><td>8</td><td>写心得</td><td>一份"它好在哪、坑在哪"</td><td>半天</td></tr><tr><td>9</td><td>思考原理</td><td>想清它凭什么能做到</td><td>一到两天</td></tr><tr><td>10</td><td>读源码</td><td>一条主调用链</td><td>三到五天</td></tr><tr><td>11</td><td>调试源码</td><td>能打断点看到内部状态</td><td>一到两天</td></tr><tr><td>12</td><td>改一处源码</td><td>加日志、改一个行为</td><td>半天</td></tr><tr><td>13</td><td>简单实现一遍</td><td>100–300 行的迷你版</td><td>三到五天</td></tr><tr><td>14</td><td>持续完善</td><td>在真实问题里反复修正理解</td><td>长期</td></tr></tbody></table>
+<table class="flow"><thead><tr><th>#</th><th>步骤</th><th>产出</th><th>大致耗时</th></tr></thead><tbody><tr><td>1</td><td>看介绍</td><td>知道它解决什么问题</td><td>半小时</td></tr><tr><td>2</td><td>跑 demo</td><td>一个能跑的官方示例</td><td>半天</td></tr><tr><td>3</td><td>过入门文档</td><td>知道主要概念和 API</td><td>一天</td></tr><tr><td>4</td><td>自己做一个</td><td>一个自己的小场景</td><td>一到两天</td></tr><tr><td>5</td><td>读手册</td><td>知道有哪些能力、哪些限制</td><td>两三天</td></tr><tr><td>6</td><td>用在真实场景</td><td>一个真实业务里的用法</td><td>一到两周</td></tr><tr><td>7</td><td>总结用法</td><td>一份"我怎么用它"的笔记</td><td>半天</td></tr><tr><td>8</td><td>写心得</td><td>一份"它好在哪、坑在哪"</td><td>半天</td></tr><tr><td>9</td><td>思考原理</td><td>想清它凭什么能做到</td><td>一到两天</td></tr><tr><td>10</td><td>读源码</td><td>一条主调用链</td><td>三到五天</td></tr><tr><td>11</td><td>调试源码</td><td>能打断点看到内部状态</td><td>一到两天</td></tr><tr><td>12</td><td>改一处源码</td><td>加日志、改一个行为</td><td>半天</td></tr><tr><td>13</td><td>简单实现一遍</td><td>100–300 行的迷你版</td><td>三到五天</td></tr><tr><td>14</td><td>持续完善</td><td>在真实问题里反复修正理解</td><td>长期</td></tr></tbody></table>
 <p>这十四步里，<strong>第 1–6 步是"会用"，第 7–9 步是"懂原理"，第 10–13 步是"能改"，第 14 步才是"真懂"。</strong></p>
 <p>大部分人的学习停在第 3 步（过完文档），少部分到第 6 步（用过），极少数到第 10 步（读过源码）。</p>
 <h2 id="4-2-业务场景下的简版">4.2 业务场景下的简版</h2>
@@ -840,7 +870,7 @@ a{color:#7a5c2e}
 <p><strong>没有困惑的时候，不要读书。</strong> 这时候读的东西，90% 会在两周内忘掉——因为没有挂钩，它挂不住。</p>
 <h2 id="5-4-三类书-三种读法">5.4 三类书，三种读法</h2>
 <p>书不是一类东西，读法必须不同。</p>
-<table><thead><tr><th>类型</th><th>例子</th><th>读法</th><th>目标</th></tr></thead><tbody><tr><td>工具书</td><td>语言手册、API 参考、配置指南</td><td>查，不读</td><td>需要时能查到</td></tr><tr><td>教材</td><td>算法、操作系统、分布式原理</td><td>精读 + 做题 + 复述</td><td>建立知识结构</td></tr><tr><td>思想书</td><td>人月神话、设计原本、架构类著作</td><td>慢读 + 争论 + 写反驳</td><td>改变判断</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>类型</th><th>例子</th><th>读法</th><th>目标</th></tr></thead><tbody><tr><td>工具书</td><td>语言手册、API 参考、配置指南</td><td>查，不读</td><td>需要时能查到</td></tr><tr><td>教材</td><td>算法、操作系统、分布式原理</td><td>精读 + 做题 + 复述</td><td>建立知识结构</td></tr><tr><td>思想书</td><td>人月神话、设计原本、架构类著作</td><td>慢读 + 争论 + 写反驳</td><td>改变判断</td></tr></tbody></table>
 <p>三种读法的差别很大：</p>
 <p><strong>工具书不要"读"。</strong> 从头读一本语法手册是最低效的学习方式——因为大部分内容你当下用不到，用不到就记不住。正确做法是通读目录（建立索引），需要时查。</p>
 <p><strong>教材要"啃"。</strong> 它的价值在于结构，而结构只有在反复推导中才能建立。所以教材必须配练习，必须能合上书复述章节逻辑。</p>
@@ -952,7 +982,7 @@ a{color:#7a5c2e}
 <p>关键在"有真实用户"。反馈是闭环里唯一无法自己伪造的一环，也是最有价值的一环——<strong>它告诉你哪里错了，而这件事你自己永远发现不了。</strong></p>
 <h2 id="6-4-你缺哪一环">6.4 你缺哪一环</h2>
 <p>大部分人不是四环全缺，是缺特定的某一两环。四种典型组合：</p>
-<table><thead><tr><th>组合</th><th>表现</th><th>缺的那一环</th><th>补法</th></tr></thead><tbody><tr><td>只有输入+加工</td><td>懂很多，说不出，也没做出过东西</td><td>输出</td><td>从一篇 800 字的具体问题文章开始</td></tr><tr><td>有输入+输出，没有加工</td><td>写得挺多，但都在表面，观点和别人重复</td><td>加工</td><td>每写一篇前，强迫自己动手做一遍</td></tr><tr><td>三环都有，没有反馈</td><td>自我感觉良好，但外界不认可</td><td>反馈</td><td>把东西发到有人会批评的地方</td></tr><tr><td>只有加工+反馈（工作型）</td><td>很能干活，但知识不成体系，换个领域就归零</td><td>输入</td><td>每季度读一本能改变判断的书</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>组合</th><th>表现</th><th>缺的那一环</th><th>补法</th></tr></thead><tbody><tr><td>只有输入+加工</td><td>懂很多，说不出，也没做出过东西</td><td>输出</td><td>从一篇 800 字的具体问题文章开始</td></tr><tr><td>有输入+输出，没有加工</td><td>写得挺多，但都在表面，观点和别人重复</td><td>加工</td><td>每写一篇前，强迫自己动手做一遍</td></tr><tr><td>三环都有，没有反馈</td><td>自我感觉良好，但外界不认可</td><td>反馈</td><td>把东西发到有人会批评的地方</td></tr><tr><td>只有加工+反馈（工作型）</td><td>很能干活，但知识不成体系，换个领域就归零</td><td>输入</td><td>每季度读一本能改变判断的书</td></tr></tbody></table>
 <p>第二种最隐蔽：<strong>写得多不等于想得深。</strong> 很多人写文章是把别人的观点重新组织一遍，自己并没有加工环节（没做过、没踩过坑），所以写出来的东西"正确但无用"。</p>
 <p>第四种最常见：工作很多年、经验丰富，但经验全在具体项目里，没抽出来。表现是"在我们公司很厉害，出去面试讲不清"。</p>
 <h2 id="6-5-从闭环到复利">6.5 从闭环到复利</h2>
@@ -1009,7 +1039,7 @@ a{color:#7a5c2e}
 <blockquote><p>章前引：输出不是为了炫耀，是为了把隐性经验显性化。能被讲清楚的东西，才真正属于你。</p></blockquote>
 <h2 id="7-1-三种输出">7.1 三种输出</h2>
 <p>输出有三种形态，成本递增，影响范围也递增。</p>
-<table><thead><tr><th>形态</th><th>成本</th><th>影响范围</th><th>反馈质量</th></tr></thead><tbody><tr><td>写（文档、文章）</td><td>低，可异步</td><td>广，可长期传播</td><td>弱（读者很少留言）</td></tr><tr><td>讲（分享、评审）</td><td>中，需要准备</td><td>中，一次几十人</td><td>强（现场就能看到困惑）</td></tr><tr><td>教（带人、培训）</td><td>高，需要长期投入</td><td>窄，几个人</td><td>最强（对方的成长就是反馈）</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>形态</th><th>成本</th><th>影响范围</th><th>反馈质量</th></tr></thead><tbody><tr><td>写（文档、文章）</td><td>低，可异步</td><td>广，可长期传播</td><td>弱（读者很少留言）</td></tr><tr><td>讲（分享、评审）</td><td>中，需要准备</td><td>中，一次几十人</td><td>强（现场就能看到困惑）</td></tr><tr><td>教（带人、培训）</td><td>高，需要长期投入</td><td>窄，几个人</td><td>最强（对方的成长就是反馈）</td></tr></tbody></table>
 <p>三种形态不是替代关系，是<strong>互补</strong>关系，因为它们暴露的问题不同。</p>
 <p><strong>写</strong>暴露的是结构问题：你能不能在没有人提问的情况下，把一件事讲得有逻辑。写不出结构，说明你脑子里的东西是散的。</p>
 <p><strong>讲</strong>暴露的是理解深度：现场有人问"为什么不用另一个方案"，答不上来，说明你只知道结论不知道取舍。</p>
@@ -1354,7 +1384,7 @@ a{color:#7a5c2e}
 <p><strong>第一段：25–35，攒密度。</strong></p>
 <p>这一段的核心任务不是"找到一生方向"，是<strong>提高单位时间的产出密度</strong>：多见场景、多踩坑、多做事、多在不同系统里待一待。</p>
 <p>为什么是密度而不是方向？因为方向是<strong>试出来的</strong>，不是想出来的。你在 25 岁不可能知道自己擅长什么，只有做过十件不同的事之后，才有素材判断。</p>
-<p>这一段的常见错误是"过早优化人生"——刚工作两年就焦虑"我的方向对不对"，于是频繁换方向，每次都重新开始（这是第 2 章讲的"方向摇摆"）。</p>
+<p>这一段的常见错误是"过早优化人生"——刚工作两年就焦虑"我的方向对不对"，于是频繁换方向，每次都重新开始。第 2 章讲的"换时间尺度"就是解这个：方向对不对，在两年这个尺度上算不出来。</p>
 <p><strong>攒密度的具体标准</strong>：一年内有没有做过一件"以前没做过类型"的事。</p>
 <p><strong>第二段：35–45，换杠杆。</strong></p>
 <p>这一段的重点从"自己做得更多"变成"让自己的判断被更多人执行"。</p>
@@ -1364,7 +1394,7 @@ a{color:#7a5c2e}
 <p><strong>换杠杆的具体标准</strong>：你今年的产出里，有多少来自"你不在场时别人按你的判断做的事"。</p>
 <p><strong>第三段：45+，用信誉。</strong></p>
 <p>这一段的稀缺资源不是能力，是<strong>信任</strong>。</p>
-<p>到这个阶段，别人找你通常不是因为你技术最强，是因为"你做过、你说的靠得住"。信誉变成了杠杆，它能让你跳过很多筛选环节（第五册第 8 章的"可复用信任"）。</p>
+<p>到这个阶段，别人找你通常不是因为你技术最强，是因为"你做过、你说的靠得住"。信誉变成了杠杆，它能让你跳过很多筛选环节（第 8 章的"名声的复利"）。</p>
 <p>这一段的常见错误是"重新证明自己"——放不下过去的位置，去和年轻人比技术细节。这不是上进，是错配。</p>
 <p><strong>用信誉的具体标准</strong>：有多少机会是别人主动找你，而不是你投递的。</p>
 <h2 id="10-2-复利的三个条件">10.2 复利的三个条件</h2>
@@ -1516,7 +1546,7 @@ a{color:#7a5c2e}
 <h2 id="10-7-一页纸的十年计划">10.7 一页纸的十年计划</h2>
 <p>不要写"十年规划"（那东西没人能写准）。写一页纸的"十年约束"。</p>
 <p>四个格子，每格一句：</p>
-<table><thead><tr><th>格</th><th>写什么</th><th>例子</th></tr></thead><tbody><tr><td>不做什么</td><td>十年内不碰的方向</td><td>"不做纯管理、不离开金融/交易领域"</td></tr><tr><td>一直做什么</td><td>十年不中断的动作</td><td>"每年写一篇有读者的技术文章"</td></tr><tr><td>换什么</td><td>允许变化的部分</td><td>"公司、职级、技术栈都可以换"</td></tr><tr><td>判断标准</td><td>三年后回看时用什么判断</td><td>"产出里有多少在我不工作时还在工作"</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>格</th><th>写什么</th><th>例子</th></tr></thead><tbody><tr><td>不做什么</td><td>十年内不碰的方向</td><td>"不做纯管理、不离开金融/交易领域"</td></tr><tr><td>一直做什么</td><td>十年不中断的动作</td><td>"每年写一篇有读者的技术文章"</td></tr><tr><td>换什么</td><td>允许变化的部分</td><td>"公司、职级、技术栈都可以换"</td></tr><tr><td>判断标准</td><td>三年后回看时用什么判断</td><td>"产出里有多少在我不工作时还在工作"</td></tr></tbody></table>
 <p>四个格子里，最重要的不是"一直做什么"，是"不做什么"。</p>
 <p>因为<strong>方向的一致性不是靠"坚持做"，是靠"拒绝做"</strong> 维持的。人不会因为偷懒而偏离方向，而会因为"这个机会不错"而偏离——十年里会遇到十几次这样的机会，每次都很合理，加起来就变成了方向摇摆。</p>
 <p>写"不做什么"的难点在于：它必须在有机会的时候写，而不是在没机会的时候写。没机会时写下的拒绝，是空话；有机会时写下的拒绝，才是约束。</p>
@@ -1527,7 +1557,7 @@ a{color:#7a5c2e}
 <p>一页纸的十年约束写完之后，常见的问题是"然后呢"。答案不是写十年规划，是把它拆成今年可以验收的目标。</p>
 <p>这里要区分两个词：<strong>愿景</strong>（成为厉害的人、挣很多钱）不是目标，因为它没有边界，无法判断完成与否；<strong>目标</strong>要具体到可以回答"做到了没有"。</p>
 <p>一个用了很多年的检查法是 SMART：具体、可度量、可实现、与方向相关、有时间限制。它的价值不在五个字母，在逼你把"我想进步"翻译成一句可以打勾的话。三个填好的例子：</p>
-<table><thead><tr><th>类型</th><th>目标样例</th><th>验收方式</th></tr></thead><tbody><tr><td>学习</td><td>今年 5–9 月，把分布式事务的调用链、失效条件、三种实现方案整理成一份材料，并在团队里讲一次</td><td>材料 + 讲完，不是"看完几篇文章"</td></tr><tr><td>能力</td><td>年底前，独立完成一次跨团队的方案评审，并写出评审记录与回滚条件</td><td>有一份别人能照着做的记录</td></tr><tr><td>管理</td><td>两年内，带一个 3–5 人的小组，把新人的独立交付周期从上季度基线缩短 30%</td><td>基线要先量出来，否则 30% 是空的</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>类型</th><th>目标样例</th><th>验收方式</th></tr></thead><tbody><tr><td>学习</td><td>今年 5–9 月，把分布式事务的调用链、失效条件、三种实现方案整理成一份材料，并在团队里讲一次</td><td>材料 + 讲完，不是"看完几篇文章"</td></tr><tr><td>能力</td><td>年底前，独立完成一次跨团队的方案评审，并写出评审记录与回滚条件</td><td>有一份别人能照着做的记录</td></tr><tr><td>管理</td><td>两年内，带一个 3–5 人的小组，把新人的独立交付周期从上季度基线缩短 30%</td><td>基线要先量出来，否则 30% 是空的</td></tr></tbody></table>
 <p>三个样例的共同点：<strong>都有交付物，都有时间，都能被别人验证。</strong> 没有交付物的目标（"提升影响力""加强学习"）不算目标，只是愿望。</p>
 <p>它和 10.7 的四个格子是配套的：格子里的"不做什么"框定方向，SMART 目标负责今年的推进，两者都写下来，十年约束才不会只是一句漂亮话。</p>
 <h2 id="本章要点">本章要点</h2>

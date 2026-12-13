@@ -34,6 +34,7 @@ nav.toc a{color:var(--ink); text-decoration:none; border-bottom:1px dotted trans
 nav.toc a:hover{color:var(--accent); border-bottom-color:#c4b795}
 nav.toc .lv1{margin-top:9px; font-weight:600}
 nav.toc .lv2{padding-left:20px; font-size:13px; color:var(--ink-soft); font-weight:400}
+nav.toc .dots,nav.toc .pg{display:none}
 nav.toc .lv2 a{color:var(--ink-soft)}
 article h1{font-size:28px; line-height:1.4; margin:64px 0 8px; padding-top:30px;
   border-top:1px solid var(--rule); font-weight:700}
@@ -68,14 +69,43 @@ svg{display:block; max-width:100%; height:auto; margin:26px auto}
 figure{margin:26px 0}
 a{color:#7a5c2e}
 .section-note{font-family:"PingFang SC",sans-serif; font-size:13px; color:var(--ink-soft)}
+.vol-title{text-align:center; margin:96px 0 40px; padding:60px 0; border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule)}
+.vol-title .series{font-family:"PingFang SC",sans-serif; font-size:13px; letter-spacing:.3em; color:var(--accent)}
+.vol-title h1{font-size:26px; margin:16px 0 0; border:none; padding:0}
+nav.toc .vol{margin:16px 0 6px; font-weight:700; color:var(--accent); font-size:14px; letter-spacing:.06em}
+nav.toc .vol:first-child{margin-top:0}
+.cover-vols{margin:26px 0 0; font-family:"PingFang SC",sans-serif; font-size:14px; color:var(--ink-soft)}
+.cover-vols li{margin:6px 0}
 @media print{
-  body{background:#fff; font-size:11.5pt}
-  .page{box-shadow:none; margin:0; padding:0 14mm; max-width:none}
-  nav.toc{page-break-after:always}
-  article h1{page-break-before:always}
-  article h1:first-child{page-break-before:auto}
-  h2,h3{page-break-after:avoid}
-  table,blockquote,svg{page-break-inside:avoid}
+  @page{size:A4; margin:20mm 16mm 22mm}
+  body{background:#fff; font-size:10.8pt; line-height:1.78}
+  .page{box-shadow:none; margin:0; padding:0; max-width:none; background:transparent}
+  .book-head{page-break-after:always; break-after:page; border-bottom:none; margin-bottom:0}
+  .book-head h1{font-size:30pt; margin-top:26mm}
+  .vol-title{page-break-before:always; break-before:page; page-break-after:auto; margin:0; padding-top:70mm;
+    border:none}
+  .vol-title h1{page-break-before:auto; break-before:auto}   /* 扉页标题不再另起一页 */
+  nav.toc{page-break-after:always; break-after:page; background:none; border:none; padding:0; margin:0}
+  nav.toc .lv2{display:none}          /* 印刷版目录只到章，避免目录占三页 */
+  nav.toc .lv1{margin:7px 0; font-size:12pt; display:flex; align-items:baseline}
+  nav.toc.all .lv1{margin:3px 0; font-size:10.2pt}          /* 合订本总目录：66 条压到两页 */
+  nav.toc.all .vol{margin:11px 0 4px; font-size:10.8pt}
+  nav.toc .lv1 a{flex:0 0 auto}
+  nav.toc .dots{display:block; flex:1 1 auto; border-bottom:1px dotted #c4b795;
+    margin:0 8px; transform:translateY(-3px)}
+  nav.toc .pg{display:inline-block; flex:0 0 auto; color:#57503f; font-variant-numeric:tabular-nums}
+  article h1{page-break-before:always; break-before:page; break-after:avoid}
+  article h1:first-child{page-break-before:auto; break-before:auto}
+  h2,h3,h4{page-break-after:avoid; break-after:avoid}
+  p,li{orphans:2; widows:2}
+  table{font-size:9.2pt; page-break-inside:auto; break-inside:auto}
+  table.keep{page-break-inside:avoid; break-inside:avoid}   /* 10 行以内整表不拆页 */
+  thead{display:table-header-group}    /* 表格跨页时表头重出 */
+  tr{page-break-inside:avoid; break-inside:avoid}   /* 行不破 */
+  svg,figure,blockquote,pre{page-break-inside:avoid; break-inside:avoid}
+  svg{max-height:196mm}
+  a{color:inherit; text-decoration:none}
 }
 @media (max-width:700px){
   .page{padding:34px 20px 60px}
@@ -92,13 +122,13 @@ a{color:#7a5c2e}
   <div class="sub">源码：manuscript/v2/ · 构建：tools/build.py · 本文件为自动生成的阅读稿</div>
 </header>
 <nav class="toc"><h2>目录</h2><ol>
-<li class="lv1"><a href="#导言-做不出来-位置再好也没用">导言　做不出来，位置再好也没用</a></li>
+<li class="lv1"><a href="#导言-做不出来-位置再好也没用">导言　做不出来，位置再好也没用</a><span class="dots"></span><span class="pg">3</span></li>
 <li class="lv2"><a href="#一个真实的比例">一个真实的比例</a></li>
 <li class="lv2"><a href="#答案分两半">答案分两半</a></li>
 <li class="lv2"><a href="#十二个问题-一条线">十二个问题，一条线</a></li>
 <li class="lv2"><a href="#怎么读这本书">怎么读这本书</a></li>
 <li class="lv2"><a href="#三个阅读误区">三个阅读误区</a></li>
-<li class="lv1"><a href="#第-1-章-工期的幻觉-为什么软件不能像盖楼一样估">第 1 章　工期的幻觉：为什么软件不能像盖楼一样估</a></li>
+<li class="lv1"><a href="#第-1-章-工期的幻觉-为什么软件不能像盖楼一样估">第 1 章　工期的幻觉：为什么软件不能像盖楼一样估</a><span class="dots"></span><span class="pg">7</span></li>
 <li class="lv2"><a href="#1-1-一个-500-万的项目">1.1 一个 500 万的项目</a></li>
 <li class="lv2"><a href="#1-2-建筑为什么能估">1.2 建筑为什么能估</a></li>
 <li class="lv2"><a href="#1-3-软件为什么三条都不成立">1.3 软件为什么三条都不成立</a></li>
@@ -106,7 +136,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#1-5-变更成本-两条方向相反的曲线">1.5 变更成本：两条方向相反的曲线</a></li>
 <li class="lv2"><a href="#1-6-那我们能估什么">1.6 那我们能估什么</a></li>
 <li class="lv2"><a href="#1-7-估算为什么总被政治化">1.7 估算为什么总被政治化</a></li>
-<li class="lv1"><a href="#第-2-章-标准的缺失-同一个词-各有各的理解">第 2 章　标准的缺失：同一个词，各有各的理解</a></li>
+<li class="lv1"><a href="#第-2-章-标准的缺失-同一个词-各有各的理解">第 2 章　标准的缺失：同一个词，各有各的理解</a><span class="dots"></span><span class="pg">14</span></li>
 <li class="lv2"><a href="#2-1-设计完了-的两种意思">2.1 "设计完了"的两种意思</a></li>
 <li class="lv2"><a href="#2-2-一个词-五种理解">2.2 一个词，五种理解</a></li>
 <li class="lv2"><a href="#2-3-为什么没有标准">2.3 为什么没有标准</a></li>
@@ -115,7 +145,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#2-6-标准的边界-管协作-不管创造">2.6 标准的边界：管协作，不管创造</a></li>
 <li class="lv2"><a href="#2-7-术语分裂的两个现场">2.7 术语分裂的两个现场</a></li>
 <li class="lv2"><a href="#2-8-一页术语卡怎么写">2.8 一页术语卡怎么写</a></li>
-<li class="lv1"><a href="#第-3-章-产出的差异-同样的时间-产出差一个数量级">第 3 章　产出的差异：同样的时间，产出差一个数量级</a></li>
+<li class="lv1"><a href="#第-3-章-产出的差异-同样的时间-产出差一个数量级">第 3 章　产出的差异：同样的时间，产出差一个数量级</a><span class="dots"></span><span class="pg">21</span></li>
 <li class="lv2"><a href="#3-1-10-倍工程师是统计事实">3.1 10 倍工程师是统计事实</a></li>
 <li class="lv2"><a href="#3-2-一个银行项目的账">3.2 一个银行项目的账</a></li>
 <li class="lv2"><a href="#3-3-加人为什么更慢">3.3 加人为什么更慢</a></li>
@@ -124,7 +154,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#3-6-怎么判断阈值-一次预研就够">3.6 怎么判断阈值：一次预研就够</a></li>
 <li class="lv2"><a href="#3-7-结论-阈值与结构">3.7 结论：阈值与结构</a></li>
 <li class="lv2"><a href="#3-8-两条实操-招聘与带人">3.8 两条实操：招聘与带人</a></li>
-<li class="lv1"><a href="#第-4-章-成熟的度量-先量团队-再选方法">第 4 章　成熟的度量：先量团队，再选方法</a></li>
+<li class="lv1"><a href="#第-4-章-成熟的度量-先量团队-再选方法">第 4 章　成熟的度量：先量团队，再选方法</a><span class="dots"></span><span class="pg">29</span></li>
 <li class="lv2"><a href="#4-1-一个想搬-bat-经验的-leader">4.1 一个想搬 BAT 经验的 leader</a></li>
 <li class="lv2"><a href="#4-2-cmmi-到底在说什么">4.2 CMMI 到底在说什么</a></li>
 <li class="lv2"><a href="#4-3-数学的使用程度">4.3 数学的使用程度</a></li>
@@ -133,7 +163,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#4-6-棘手问题被当成单纯问题">4.6 棘手问题被当成单纯问题</a></li>
 <li class="lv2"><a href="#4-7-cmmi-落地为什么会变形">4.7 CMMI 落地为什么会变形</a></li>
 <li class="lv2"><a href="#4-8-成熟度自评十问">4.8 成熟度自评十问</a></li>
-<li class="lv1"><a href="#第-5-章-需求的随意-一周工期-最后一天还在改">第 5 章　需求的随意：一周工期，最后一天还在改</a></li>
+<li class="lv1"><a href="#第-5-章-需求的随意-一周工期-最后一天还在改">第 5 章　需求的随意：一周工期，最后一天还在改</a><span class="dots"></span><span class="pg">37</span></li>
 <li class="lv2"><a href="#5-1-万事俱备-只差一个程序员">5.1 "万事俱备，只差一个程序员"</a></li>
 <li class="lv2"><a href="#5-2-一周工期-最后一天还在改">5.2 一周工期，最后一天还在改</a></li>
 <li class="lv2"><a href="#5-3-根因-需求没有价格">5.3 根因：需求没有价格</a></li>
@@ -144,7 +174,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#5-8-需求池的三个队列">5.8 需求池的三个队列</a></li>
 <li class="lv2"><a href="#5-9-变更评估-四个问题">5.9 变更评估：四个问题</a></li>
 <li class="lv2"><a href="#5-10-需求文档的最小规格">5.10 需求文档的最小规格</a></li>
-<li class="lv1"><a href="#第-6-章-绩效的冲突-你考核什么-就得到什么">第 6 章　绩效的冲突：你考核什么，就得到什么</a></li>
+<li class="lv1"><a href="#第-6-章-绩效的冲突-你考核什么-就得到什么">第 6 章　绩效的冲突：你考核什么，就得到什么</a><span class="dots"></span><span class="pg">46</span></li>
 <li class="lv2"><a href="#6-1-眼镜蛇效应">6.1 眼镜蛇效应</a></li>
 <li class="lv2"><a href="#6-2-五个常见的坏指标">6.2 五个常见的坏指标</a></li>
 <li class="lv2"><a href="#6-3-局部最优与全局次优">6.3 局部最优与全局次优</a></li>
@@ -154,7 +184,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#6-7-一次指标改造-从-bug-数到逃逸率">6.7 一次指标改造：从 bug 数到逃逸率</a></li>
 <li class="lv2"><a href="#6-8-指标数量上限">6.8 指标数量上限</a></li>
 <li class="lv2"><a href="#6-9-一个坏指标的长尾-加班时长">6.9 一个坏指标的长尾：加班时长</a></li>
-<li class="lv1"><a href="#第-7-章-质量的控制-从-低级错误-到-不再重犯">第 7 章　质量的控制：从"低级错误"到"不再重犯"</a></li>
+<li class="lv1"><a href="#第-7-章-质量的控制-从-低级错误-到-不再重犯">第 7 章　质量的控制：从"低级错误"到"不再重犯"</a><span class="dots"></span><span class="pg">54</span></li>
 <li class="lv2"><a href="#7-1-一个低级错误能有多贵">7.1 一个低级错误能有多贵</a></li>
 <li class="lv2"><a href="#7-2-不会-还是不能">7.2 不会，还是不能</a></li>
 <li class="lv2"><a href="#7-3-三道闸门">7.3 三道闸门</a></li>
@@ -163,7 +193,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#7-6-评审的四个反模式">7.6 评审的四个反模式</a></li>
 <li class="lv2"><a href="#7-7-自动化的投入顺序">7.7 自动化的投入顺序</a></li>
 <li class="lv2"><a href="#7-8-质量成本的三个口径">7.8 质量成本的三个口径</a></li>
-<li class="lv1"><a href="#第-8-章-系统的老化-技术债是怎么滚起来的">第 8 章　系统的老化：技术债是怎么滚起来的</a></li>
+<li class="lv1"><a href="#第-8-章-系统的老化-技术债是怎么滚起来的">第 8 章　系统的老化：技术债是怎么滚起来的</a><span class="dots"></span><span class="pg">62</span></li>
 <li class="lv2"><a href="#8-1-一个系统的一生">8.1 一个系统的一生</a></li>
 <li class="lv2"><a href="#8-2-五个症状">8.2 五个症状</a></li>
 <li class="lv2"><a href="#8-3-30-流动率的算术">8.3 30% 流动率的算术</a></li>
@@ -173,7 +203,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#8-7-为什么没人犯错-系统也会烂">8.7 为什么没人犯错，系统也会烂</a></li>
 <li class="lv2"><a href="#8-8-技术债登记表">8.8 技术债登记表</a></li>
 <li class="lv2"><a href="#8-9-两个加速器-需求波动与组织变动">8.9 两个加速器：需求波动与组织变动</a></li>
-<li class="lv1"><a href="#第-9-章-计划与节奏-用机制换确定性">第 9 章　计划与节奏：用机制换确定性</a></li>
+<li class="lv1"><a href="#第-9-章-计划与节奏-用机制换确定性">第 9 章　计划与节奏：用机制换确定性</a><span class="dots"></span><span class="pg">70</span></li>
 <li class="lv2"><a href="#9-1-从承诺日期到承诺节奏">9.1 从承诺日期到承诺节奏</a></li>
 <li class="lv2"><a href="#9-2-里程碑要切成可验证的中间态">9.2 里程碑要切成可验证的中间态</a></li>
 <li class="lv2"><a href="#9-3-三个窗口">9.3 三个窗口</a></li>
@@ -182,7 +212,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#9-6-pdca-的正确用法">9.6 PDCA 的正确用法</a></li>
 <li class="lv2"><a href="#9-7-节奏的真正目的-保护连续时间">9.7 节奏的真正目的：保护连续时间</a></li>
 <li class="lv2"><a href="#9-8-跨团队节奏怎么对齐">9.8 跨团队节奏怎么对齐</a></li>
-<li class="lv1"><a href="#第-10-章-性能与调优-延迟与吞吐之间的取舍-比调参更重要">第 10 章　性能与调优：延迟与吞吐之间的取舍，比调参更重要</a></li>
+<li class="lv1"><a href="#第-10-章-性能与调优-延迟与吞吐之间的取舍-比调参更重要">第 10 章　性能与调优：延迟与吞吐之间的取舍，比调参更重要</a><span class="dots"></span><span class="pg">78</span></li>
 <li class="lv2"><a href="#10-1-两个团队说的不是一回事">10.1 两个团队说的不是一回事</a></li>
 <li class="lv2"><a href="#10-2-延迟与吞吐-一条反向的曲线">10.2 延迟与吞吐：一条反向的曲线</a></li>
 <li class="lv2"><a href="#10-3-四个层次">10.3 四个层次</a></li>
@@ -192,7 +222,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#10-7-把性能写进设计评审">10.7 把性能写进设计评审</a></li>
 <li class="lv2"><a href="#10-8-容量规划与缓存">10.8 容量规划与缓存</a></li>
 <li class="lv2"><a href="#10-9-性能治理的组织前提">10.9 性能治理的组织前提</a></li>
-<li class="lv1"><a href="#第-11-章-稳定性与可观测-把事故当病来防">第 11 章　稳定性与可观测：把事故当病来防</a></li>
+<li class="lv1"><a href="#第-11-章-稳定性与可观测-把事故当病来防">第 11 章　稳定性与可观测：把事故当病来防</a><span class="dots"></span><span class="pg">87</span></li>
 <li class="lv2"><a href="#11-1-先算一下几个-9">11.1 先算一下几个 9</a></li>
 <li class="lv2"><a href="#11-2-事故的谱系">11.2 事故的谱系</a></li>
 <li class="lv2"><a href="#11-3-防疫四件事">11.3 防疫四件事</a></li>
@@ -202,7 +232,7 @@ a{color:#7a5c2e}
 <li class="lv2"><a href="#11-7-值班分级">11.7 值班分级</a></li>
 <li class="lv2"><a href="#11-8-slo-与错误预算">11.8 SLO 与错误预算</a></li>
 <li class="lv2"><a href="#11-9-变更管理-三件套">11.9 变更管理：三件套</a></li>
-<li class="lv1"><a href="#第-12-章-重构与演进-在旧飞机旁边造新飞机">第 12 章　重构与演进：在旧飞机旁边造新飞机</a></li>
+<li class="lv1"><a href="#第-12-章-重构与演进-在旧飞机旁边造新飞机">第 12 章　重构与演进：在旧飞机旁边造新飞机</a><span class="dots"></span><span class="pg">95</span></li>
 <li class="lv2"><a href="#12-1-领导为什么不同意">12.1 领导为什么不同意</a></li>
 <li class="lv2"><a href="#12-2-两条路径">12.2 两条路径</a></li>
 <li class="lv2"><a href="#12-3-数据清单">12.3 数据清单</a></li>
@@ -257,7 +287,7 @@ a{color:#7a5c2e}
 </svg>
 <h2 id="十二个问题-一条线">十二个问题，一条线</h2>
 <p>本册 12 章，分三篇，回答三个递进的问题。</p>
-<table><thead><tr><th>篇</th><th>章</th><th>回答</th></tr></thead><tbody><tr><td>一 难题从哪来</td><td>1–4</td><td>为什么这个行业天然不可精确</td></tr><tr><td>二 失控发生在哪</td><td>5–8</td><td>延期、返工、事故的具体机制</td></tr><tr><td>三 怎么把住</td><td>9–12</td><td>计划、质量、性能、稳定性、演进</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>篇</th><th>章</th><th>回答</th></tr></thead><tbody><tr><td>一 难题从哪来</td><td>1–4</td><td>为什么这个行业天然不可精确</td></tr><tr><td>二 失控发生在哪</td><td>5–8</td><td>延期、返工、事故的具体机制</td></tr><tr><td>三 怎么把住</td><td>9–12</td><td>计划、质量、性能、稳定性、演进</td></tr></tbody></table>
 <p>第一篇四章是"病因学"：第 1 章讲估算为什么必然失准，第 2 章讲标准缺失如何把沟通成本推成指数，第 3 章讲产出的差异为什么让加法变成减法，第 4 章讲成熟的度量做错了，好方法为什么会失效。</p>
 <p>第二篇四章是"病理学"：第 5 章讲需求为什么永远在最后一刻变，第 6 章讲考核如何精准地制造它不想要的行为，第 7 章讲低级错误为什么反复出现，第 8 章讲一个系统是怎么在没人犯错的情况下烂掉的。</p>
 <p>第三篇五章是"治疗学"：第 9 章用机制换确定性，第 10 章把性能与调优当成取舍而不是数字，第 11 章把稳定性当病来防，第 12 章把重构当成一次投资决策。</p>
@@ -272,7 +302,7 @@ a{color:#7a5c2e}
 <p>写完之后回头看，有三个误区值得提前说清。</p>
 <p><strong>误区一：以为这是一本"管理书"。</strong> 它确实讲了很多管理机制，但目标不是让你去管人，是让你<strong>在自己的位置上少被不确定性伤害</strong>。一个不带团队的工程师，读完第 1、5、7 章也能立刻用上：知道工期为什么不准，知道怎么问需求，知道质量该往哪投。</p>
 <p><strong>误区二：以为方法是通用的。</strong> 第 4 章讲得很清楚：方法必须匹配成熟度。所以这本书里每一个机制，你都要先问一句"我们团队现在配得上这个吗"。抄流程是最常见的浪费，比不改进更糟。</p>
-<p><strong>误区三：以为读完就能治。</strong> 这些机制每一个都需要跑三个月才见效，而且中途数据会变难看。第 6 章那个案例里，换指标后前两个月逃逸率从"看起来 8%"变成"真实的 34%"——<strong>先变难看，才可能变好。</strong> 如果你没有这个心理准备，任何改进都会在第一个月被叫停。</p>
+<p><strong>误区三：以为读完就能治。</strong> 这些机制每一个都需要跑三个月才见效，而且中途数据会变难看。第 6 章那个案例里，换指标后前两个月的逃逸率是 34%——因为过去很多线上问题没被记为缺陷，一改口径，历史包袱全暴露出来——<strong>先变难看，才可能变好。</strong> 如果你没有这个心理准备，任何改进都会在第一个月被叫停。</p>
 <p>这三条不是免责声明，是使用说明。<strong>诊断先行，单变量试探，耐心等数据。</strong> 这三句话贯穿全册。</p>
 <h1 id="第-1-章-工期的幻觉-为什么软件不能像盖楼一样估">第 1 章　工期的幻觉：为什么软件不能像盖楼一样估</h1>
 <blockquote><p>章前引：所有关于软件工程的争吵，最后都会落到一个数字上——什么时候能上线。而这个数字，从说出口的那一刻起，就已经错了。</p></blockquote>
@@ -364,7 +394,7 @@ a{color:#7a5c2e}
 <p><strong>第三，节奏。</strong> 一个团队两周能交付多少"已完成的、可验证的"东西，这个数字在稳定之后是很稳的。它比"这个项目要几个月"稳得多，因为它是统计量，不是预测。</p>
 <p>这三样估清楚了，日期会自然浮现，而且是一个区间，不是一个点。</p>
 <p>给一个可以直接用的做法，叫"三档报数"：</p>
-<table><thead><tr><th>档位</th><th>含义</th><th>用途</th></tr></thead><tbody><tr><td>乐观值</td><td>一切顺利、需求不变、无人请假</td><td>只用于内部推演，不对外承诺</td></tr><tr><td>现实值</td><td>按历史偏差率修正后的值</td><td>对内排期，通常要乘 1.3–1.5</td></tr><tr><td>悲观值</td><td>出现一次重大返工或一次依赖延期</td><td>用于风险沟通，决定要不要拆期</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>档位</th><th>含义</th><th>用途</th></tr></thead><tbody><tr><td>乐观值</td><td>一切顺利、需求不变、无人请假</td><td>只用于内部推演，不对外承诺</td></tr><tr><td>现实值</td><td>按历史偏差率修正后的值</td><td>对内排期，通常要乘 1.3–1.5</td></tr><tr><td>悲观值</td><td>出现一次重大返工或一次依赖延期</td><td>用于风险沟通，决定要不要拆期</td></tr></tbody></table>
 <p>报数的时候三个一起报，并且明确说：<strong>"我承诺的是现实值，乐观值是赌博，悲观值是需要你帮我兜住的边界。"</strong> 这句话的作用不是推卸责任，是把"估算"这件事从政治谈判还原成工程判断。</p>
 <p>还有一条更硬的建议：<strong>记录你的估算偏差，用它校准下一次。</strong> 每次项目结束，把"估算 vs 实际"记下来，按原因分类（需求变更、技术难点、依赖延期、人力变动）。积累 10 个项目，你会得到一个属于你团队的偏差系数——它比任何方法论都准，因为它是你自己的数据。</p>
 <h2 id="1-7-估算为什么总被政治化">1.7 估算为什么总被政治化</h2>
@@ -372,7 +402,7 @@ a{color:#7a5c2e}
 <p>一个项目的时间，通常涉及三方：业务方希望越早越好（早一天上线早一天收益），技术方希望留足余量（少背锅），老板希望"可控"（有明确时间点好向上汇报）。</p>
 <p>三方各有各的理性，但诉求互相冲突。冲突的结果不是"算出正确答案"，而是"谈出一个都能接受的数字"。而这个数字一旦写进会议纪要，就从"预估"变成了"承诺"。</p>
 <p>承诺和预估的区别，是这个行业最容易被混淆的一件事：</p>
-<table><thead><tr><th></th><th>预估</th><th>承诺</th></tr></thead><tbody><tr><td>本质</td><td>基于当前信息的概率判断</td><td>一个需要被兑现的约定</td></tr><tr><td>应该怎么表达</td><td>"有 70% 概率在 12 周内完成"</td><td>"我承诺 12 周交付 A、B、C"</td></tr><tr><td>变化时怎么处理</td><td>信息更新了就修正</td><td>要么兑现，要么解释违约</td></tr><tr><td>谁承担后果</td><td>没有人，它只是一个判断</td><td>承诺的人</td></tr></tbody></table>
+<table class="keep"><thead><tr><th></th><th>预估</th><th>承诺</th></tr></thead><tbody><tr><td>本质</td><td>基于当前信息的概率判断</td><td>一个需要被兑现的约定</td></tr><tr><td>应该怎么表达</td><td>"有 70% 概率在 12 周内完成"</td><td>"我承诺 12 周交付 A、B、C"</td></tr><tr><td>变化时怎么处理</td><td>信息更新了就修正</td><td>要么兑现，要么解释违约</td></tr><tr><td>谁承担后果</td><td>没有人，它只是一个判断</td><td>承诺的人</td></tr></tbody></table>
 <p>问题在于，组织通常只接受"承诺"这一种形式。你说"70% 概率 12 周"，老板听到的是"12 周"；你说"12 到 16 周"，纪要上写的是"12 周"。</p>
 <p>于是技术团队学会了自保：把估算往上抬，留出被砍的空间。而业务方也学会了：先砍一半再谈。双方进入一场重复博弈，估算彻底失去了信息价值——它不再是"对工作量的判断"，而是"谈判的起始报价"。</p>
 <p>破局的办法只有一个：<strong>把预估和承诺分开，并且让承诺的范围小于预估的范围。</strong></p>
@@ -433,7 +463,7 @@ a{color:#7a5c2e}
   </g>
 </svg>
 <p>再列几个高频词，你可以对照自己团队的实际情况看：</p>
-<table><thead><tr><th>词</th><th>常见理解 A</th><th>常见理解 B</th><th>分歧的后果</th></tr></thead><tbody><tr><td>中台</td><td>可复用的能力平台</td><td>一个组织单元</td><td>前者要投技术，后者要动组织，成本差 10 倍</td></tr><tr><td>闭环</td><td>数据能回流并被使用</td><td>流程能走完不卡住</td><td>前者要埋点和报表，后者只要流程通</td></tr><tr><td>平台</td><td>给别人用的基础能力</td><td>我们自己系统的总称</td><td>前者要 SLA 和文档，后者不需要</td></tr><tr><td>重构</td><td>改结构不改行为</td><td>重写一遍</td><td>前者两周，后者两年</td></tr><tr><td>高可用</td><td>故障时能切</td><td>故障时不出错</td><td>前者靠冗余，后者靠测试，投入方向完全不同</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>词</th><th>常见理解 A</th><th>常见理解 B</th><th>分歧的后果</th></tr></thead><tbody><tr><td>中台</td><td>可复用的能力平台</td><td>一个组织单元</td><td>前者要投技术，后者要动组织，成本差 10 倍</td></tr><tr><td>闭环</td><td>数据能回流并被使用</td><td>流程能走完不卡住</td><td>前者要埋点和报表，后者只要流程通</td></tr><tr><td>平台</td><td>给别人用的基础能力</td><td>我们自己系统的总称</td><td>前者要 SLA 和文档，后者不需要</td></tr><tr><td>重构</td><td>改结构不改行为</td><td>重写一遍</td><td>前者两周，后者两年</td></tr><tr><td>高可用</td><td>故障时能切</td><td>故障时不出错</td><td>前者靠冗余，后者靠测试，投入方向完全不同</td></tr></tbody></table>
 <p>这张表里最贵的是"重构"那一行。领导听到"重构"，脑子里是重写一遍（成本巨大、收益为零）；工程师说的是改结构不改行为（成本可控、收益明确）。<strong>同一个词，一边是死刑判决，一边是常规维护，怎么可能谈得下去。</strong> 第 12 章会专门处理这件事。</p>
 <h2 id="2-3-为什么没有标准">2.3 为什么没有标准</h2>
 <p>建筑有强制规范，软件没有。这不是因为软件行业的人不努力，而是三个结构性原因。</p>
@@ -464,7 +494,7 @@ a{color:#7a5c2e}
 <p>最后要说清楚一件事，否则容易走偏。</p>
 <p>标准化的价值在协作面，不在创造面。它解决的是"两个人对接时不会理解错"，不是"这个方案好不好"。</p>
 <p>所以有三件事不要标准化：</p>
-<ul><li><strong>不要标准化设计思路。</strong> 你可以要求"必须写清楚取舍理由"，但不能要求"必须用 DDD 分层"。</li><li><strong>不要标准化技术选型。</strong> 选型要看场景，标准化的选型会在场景变化时变成负债。第 4 册会讲这个。</li><li><strong>不要标准化人的成长路径。</strong> 有人靠啃源码成长，有人靠做业务成长，写成标准就变成了筛选工具。</li></ul>
+<ul><li><strong>不要标准化设计思路。</strong> 你可以要求"必须写清楚取舍理由"，但不能要求"必须用 DDD 分层"。</li><li><strong>不要标准化技术选型。</strong> 选型要看场景，标准化的选型会在场景变化时变成负债。第四册会讲这个。</li><li><strong>不要标准化人的成长路径。</strong> 有人靠啃源码成长，有人靠做业务成长，写成标准就变成了筛选工具。</li></ul>
 <p>一句话总结：<strong>标准管边界，不管内容；管"我们说清楚了吗"，不管"我们想得对不对"。</strong> 前者能靠制度保证，后者只能靠人和时间。</p>
 <h2 id="2-7-术语分裂的两个现场">2.7 术语分裂的两个现场</h2>
 <p>前面讲的是道理，这里给两个现场，你会认出来。</p>
@@ -482,7 +512,7 @@ a{color:#7a5c2e}
 <p>入职后的落差就从这里开始：候选人觉得自己"符合要求"，团队觉得他"名不副实"。双方都没错，是那个词承载了两种量级。</p>
 <p>这类分裂在组织里造成的隐性成本，比接口问题更大——它是<strong>期望管理失败</strong>，而期望管理失败会直接转化为绩效争议。</p>
 <p>所以术语表的每一条，最好都带一个"水平刻度"：</p>
-<table><thead><tr><th>词</th><th>入门</th><th>熟练</th><th>精通</th></tr></thead><tbody><tr><td>分布式</td><td>用过中间件，知道基本概念</td><td>能定位分布式下的常见问题</td><td>能做一致性取舍与容量规划</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>词</th><th>入门</th><th>熟练</th><th>精通</th></tr></thead><tbody><tr><td>分布式</td><td>用过中间件，知道基本概念</td><td>能定位分布式下的常见问题</td><td>能做一致性取舍与容量规划</td></tr></tbody></table>
 <p>这种刻度不一定准，但它让"熟悉"这个词有了可讨论的坐标。</p>
 <h2 id="2-8-一页术语卡怎么写">2.8 一页术语卡怎么写</h2>
 <p>最后给一个模板。术语不用多，一个团队 20 条就够，但每条要写全四项：</p>
@@ -525,7 +555,7 @@ a{color:#7a5c2e}
 <h2 id="3-3-加人为什么更慢">3.3 加人为什么更慢</h2>
 <p>既然个体差异这么大，直觉的解法是"多招几个强人"。但这里有个反作用力：沟通成本。</p>
 <p>人和人之间的沟通路径数量是组合数：n 个人，两两之间一条路径，总数是 n(n−1)/2。</p>
-<table><thead><tr><th>人数</th><th>沟通路径</th><th>直观感受</th></tr></thead><tbody><tr><td>3</td><td>3</td><td>站着聊两句就同步了</td></tr><tr><td>5</td><td>10</td><td>开始需要例会</td></tr><tr><td>8</td><td>28</td><td>必须有人做协调</td></tr><tr><td>12</td><td>66</td><td>需要正式的接口人和文档</td></tr><tr><td>20</td><td>190</td><td>沟通本身成了一项全职工作</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>人数</th><th>沟通路径</th><th>直观感受</th></tr></thead><tbody><tr><td>3</td><td>3</td><td>站着聊两句就同步了</td></tr><tr><td>5</td><td>10</td><td>开始需要例会</td></tr><tr><td>8</td><td>28</td><td>必须有人做协调</td></tr><tr><td>12</td><td>66</td><td>需要正式的接口人和文档</td></tr><tr><td>20</td><td>190</td><td>沟通本身成了一项全职工作</td></tr></tbody></table>
 <svg viewBox="0 0 820 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="沟通路径平方增长与能力阈值">
   <rect x="0" y="0" width="820" height="420" fill="#fbf8f1"/>
   <text x="30" y="34" font-family="Songti SC, serif" font-size="17" fill="#3a3a3a" font-weight="bold">两个不线性的地方：沟通路径按平方涨，技术价值按阈值跳</text>
@@ -593,7 +623,7 @@ a{color:#7a5c2e}
 <h2 id="3-7-结论-阈值与结构">3.7 结论：阈值与结构</h2>
 <p>把这一章收一下，三句话。</p>
 <p><strong>第一，软件团队的能力是有阈值的。</strong> 低于阈值，投入不产生价值，只会产生"虚假的沉淀"。这个阈值不是学历、不是年限，是"能不能独立把一个模糊问题变成可执行的方案"。判断方法很简单：给他一个没做过的、需求含糊的任务，看他是来问你"这个该怎么做"，还是带着两个方案来问你"我倾向 A，因为……"。</p>
-<p><strong>第二，过阈值之后，结构比人数重要。</strong> 一个 5 人团队，如果能力互补（一个懂业务、一个懂底层、一个懂数据、一个能扛事、一个能落地），产出远超 10 个同质的人。这就是第 4 册要讲的"结构"，也是第三册要讲的"角色"。</p>
+<p><strong>第二，过阈值之后，结构比人数重要。</strong> 一个 5 人团队，如果能力互补（一个懂业务、一个懂底层、一个懂数据、一个能扛事、一个能落地），产出远超 10 个同质的人。这就是第四册要讲的"结构"，也是第三册要讲的"角色"。</p>
 <p><strong>第三，管理动作要匹配阈值。</strong> 低于阈值的团队，管理重点是"减少不确定性"——把任务切小、把标准写死、把评审做密。高于阈值的团队，管理重点是"减少干扰"——少开会、少变更、让人有连续的时间。用反了，两种情况都会加速崩盘。</p>
 <p>这最后一条，正好是下一章的主题：为什么同一套方法，在不同成熟度的团队里，结果完全相反。</p>
 <h2 id="3-8-两条实操-招聘与带人">3.8 两条实操：招聘与带人</h2>
@@ -624,7 +654,7 @@ a{color:#7a5c2e}
 <p>说到成熟度，绕不开 CMMI。它在国内名声不太好，常被当成"写文档的官僚体系"，很多公司做它是为了拿资质、投标加分。但如果撇开落地变形，它的核心思想非常朴素：</p>
 <p><strong>成熟度 = 结果的可预测性。</strong></p>
 <p>CMMI 分五级，本质上是一条"从靠人到靠机制"的路：</p>
-<table><thead><tr><th>级别</th><th>名称</th><th>真实含义</th><th>一句话判断</th></tr></thead><tbody><tr><td>1</td><td>初始级</td><td>靠英雄，成功不可复制</td><td>每次项目都像第一次</td></tr><tr><td>2</td><td>已管理级</td><td>有基本纪律，能重复</td><td>相似的项目，结果差不多</td></tr><tr><td>3</td><td>已定义级</td><td>有组织级标准流程</td><td>换个人做，结果也差不多</td></tr><tr><td>4</td><td>量化管理级</td><td>用数据管过程</td><td>能提前预测偏差</td></tr><tr><td>5</td><td>优化级</td><td>持续改进</td><td>能主动优化流程本身</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>级别</th><th>名称</th><th>真实含义</th><th>一句话判断</th></tr></thead><tbody><tr><td>1</td><td>初始级</td><td>靠英雄，成功不可复制</td><td>每次项目都像第一次</td></tr><tr><td>2</td><td>已管理级</td><td>有基本纪律，能重复</td><td>相似的项目，结果差不多</td></tr><tr><td>3</td><td>已定义级</td><td>有组织级标准流程</td><td>换个人做，结果也差不多</td></tr><tr><td>4</td><td>量化管理级</td><td>用数据管过程</td><td>能提前预测偏差</td></tr><tr><td>5</td><td>优化级</td><td>持续改进</td><td>能主动优化流程本身</td></tr></tbody></table>
 <p>注意第 1 级和第 2 级之间的差别，不是"有没有流程"，而是<strong>"成功能不能复制"</strong>。</p>
 <p>一个 5 人团队，靠一个技术大牛，也能做出很好的系统。这是 CMMI 1 级。它的问题不是做得差，是<strong>无法复制</strong>：这个人一走，或者项目一大，同样的做法立刻失效。</p>
 <p>很多公司误以为自己在 3 级（因为有流程文档），实际在 1 级（因为流程是给人看的，不是给人用的）。判断标准很简单：<strong>流程在没人监督的时候还被执行吗？</strong></p>
@@ -639,7 +669,7 @@ a{color:#7a5c2e}
 <p>这条路是可行的，但它有个前提：<strong>你得有数据，而且数据得干净。</strong> 大部分团队没有这个前提，所以他们的"工程化"只能停留在"抄流程"的阶段——这就是成熟度上不去的根本原因。</p>
 <h2 id="4-4-四个可观测指标">4.4 四个可观测指标</h2>
 <p>成熟度不用评级，用四个数就能大致判断。这四个数都能从现有系统里取，不需要额外建设。</p>
-<table><thead><tr><th>指标</th><th>定义</th><th>低成熟度表现</th><th>高成熟度表现</th></tr></thead><tbody><tr><td>延期率</td><td>实际交付时间超过承诺的比例</td><td>超过 60%，且没人统计</td><td>低于 20%，且有偏差记录</td></tr><tr><td>缺陷逃逸率</td><td>上线后发现的缺陷 / 总缺陷</td><td>超过 30%，靠用户报</td><td>低于 10%，测试能拦住</td></tr><tr><td>发布频率</td><td>单位时间有效发布次数</td><td>一季度一次，每次都紧张</td><td>每周多次，日常化</td></tr><tr><td>回滚率</td><td>回滚次数 / 发布次数</td><td>超过 20%，回滚靠手工</td><td>低于 5%，回滚是一键</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>指标</th><th>定义</th><th>低成熟度表现</th><th>高成熟度表现</th></tr></thead><tbody><tr><td>延期率</td><td>实际交付时间超过承诺的比例</td><td>超过 60%，且没人统计</td><td>低于 20%，且有偏差记录</td></tr><tr><td>缺陷逃逸率</td><td>上线后发现的缺陷 / 总缺陷</td><td>超过 30%，靠用户报</td><td>低于 10%，测试能拦住</td></tr><tr><td>发布频率</td><td>单位时间有效发布次数</td><td>一季度一次，每次都紧张</td><td>每周多次，日常化</td></tr><tr><td>回滚率</td><td>回滚次数 / 发布次数</td><td>超过 20%，回滚靠手工</td><td>低于 5%，回滚是一键</td></tr></tbody></table>
 <p>这四个数放在一起看，比任何评级都准：</p>
 <ul><li>四个都差：1 级，先保交付，别谈方法。</li><li>延期率高、其他尚可：2 级，问题在估算和计划，看第 9 章。</li><li>发布频率低、回滚率高：流程和技术都有问题，先做自动化，看第 7 章。</li><li>四个都好：3 级以上，可以谈优化和演进。</li></ul>
 <p>一个提醒：这四个数<strong>不要用来考核人</strong>。一旦变成 KPI，它们会立刻失真——发布频率可以通过拆小需求刷高，回滚率可以通过不回滚（直接热修）降低。第 6 章会讲这个陷阱。</p>
@@ -722,6 +752,7 @@ a{color:#7a5c2e}
 <p><strong>L2（可重复期）该做什么。</strong> 建最小标准（第 2 章那三样），并开始记录数据：估算偏差、缺陷来源、回滚原因。这个阶段的核心动作是"把经验变成记录"，因为只有记录才能被复用。</p>
 <p><strong>L3（可预测期）该做什么。</strong> 上自动化。CI、自动化测试、一键发布、监控告警。这个阶段团队已经稳定，重复动作多，自动化的投入产出比最高。</p>
 <p><strong>L4（可优化期）该做什么。</strong> 动架构，还技术债。因为这时候团队有能力承受演进的成本，也有数据证明演进有必要。</p>
+<p><strong>L5（优化期）该做什么。</strong> 到这一级，团队开始改"做事的规则"本身：拿数据做实验，改一版、量一版，留下有效的、退回无效的。它不是"更高的成熟"，是另一个动作——前四级解决"把事做稳"，第五级解决"怎么改规则"。对绝大多数团队，L4 已经是终点：能稳定预测交付、能按计划还债，已经活得很好。</p>
 <p>反过来说，每个阶段都有一个"致命错配"：</p>
 <ul><li>L1 上敏捷框架 → 增加会议，不增加交付。</li><li>L2 堆工具平台 → 工具放大流程，也放大混乱。</li><li>L3 继续加流程 → 审批链变长，团队开始为流程打工。</li><li>L4 停止度量 → 指标一停更，退化就开始了。</li></ul>
 <h2 id="4-6-棘手问题被当成单纯问题">4.6 棘手问题被当成单纯问题</h2>
@@ -744,7 +775,7 @@ a{color:#7a5c2e}
 <p>还有一个更实际的提醒：不要试图一步到 3 级。从 1 级到 2 级（能重复）的收益，远大于从 2 级到 3 级（能标准化）。因为 1 级到 2 级解决的是"每次都不一样"，这是最痛的那一刀；2 级到 3 级解决的是"换个团队也行"，那是规模问题——小团队根本不需要。</p>
 <h2 id="4-8-成熟度自评十问">4.8 成熟度自评十问</h2>
 <p>最后给一份自评表，十道题，每题 0/1/2 分。它不能替代正式评估，但五分钟能给你一个大致位置。</p>
-<table><thead><tr><th>#</th><th>问题</th><th>0 分</th><th>1 分</th><th>2 分</th></tr></thead><tbody><tr><td>1</td><td>上个项目延期了吗？有记录吗？</td><td>延期且无记录</td><td>延期但有记录</td><td>未延期</td></tr><tr><td>2</td><td>一次普通需求从提出到上线要多久？</td><td>说不清</td><td>知道大概</td><td>有稳定周期</td></tr><tr><td>3</td><td>上线前有没有固定的检查动作？</td><td>没有</td><td>有但不固定</td><td>有且每次执行</td></tr><tr><td>4</td><td>出过的事故有复盘文档吗？</td><td>没有</td><td>有但只写现象</td><td>有根因和规则产出</td></tr><tr><td>5</td><td>核心链路的 p99 延迟是多少？</td><td>不知道</td><td>知道大概</td><td>有监控可查</td></tr><tr><td>6</td><td>新人多久能独立提交生产改动？</td><td>超过 1 个月</td><td>2–4 周</td><td>2 周内</td></tr><tr><td>7</td><td>有没有接口契约？</td><td>没有</td><td>部分有</td><td>跨团队都有</td></tr><tr><td>8</td><td>发布能回滚吗？多久？</td><td>不能</td><td>手工，很久</td><td>一键，分钟级</td></tr><tr><td>9</td><td>团队知道自己的估算偏差率吗？</td><td>不知道</td><td>感觉得到</td><td>有数据</td></tr><tr><td>10</td><td>上季度改的流程，有对比数据吗？</td><td>没有</td><td>有感觉</td><td>有前后对比</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>#</th><th>问题</th><th>0 分</th><th>1 分</th><th>2 分</th></tr></thead><tbody><tr><td>1</td><td>上个项目延期了吗？有记录吗？</td><td>延期且无记录</td><td>延期但有记录</td><td>未延期</td></tr><tr><td>2</td><td>一次普通需求从提出到上线要多久？</td><td>说不清</td><td>知道大概</td><td>有稳定周期</td></tr><tr><td>3</td><td>上线前有没有固定的检查动作？</td><td>没有</td><td>有但不固定</td><td>有且每次执行</td></tr><tr><td>4</td><td>出过的事故有复盘文档吗？</td><td>没有</td><td>有但只写现象</td><td>有根因和规则产出</td></tr><tr><td>5</td><td>核心链路的 p99 延迟是多少？</td><td>不知道</td><td>知道大概</td><td>有监控可查</td></tr><tr><td>6</td><td>新人多久能独立提交生产改动？</td><td>超过 1 个月</td><td>2–4 周</td><td>2 周内</td></tr><tr><td>7</td><td>有没有接口契约？</td><td>没有</td><td>部分有</td><td>跨团队都有</td></tr><tr><td>8</td><td>发布能回滚吗？多久？</td><td>不能</td><td>手工，很久</td><td>一键，分钟级</td></tr><tr><td>9</td><td>团队知道自己的估算偏差率吗？</td><td>不知道</td><td>感觉得到</td><td>有数据</td></tr><tr><td>10</td><td>上季度改的流程，有对比数据吗？</td><td>没有</td><td>有感觉</td><td>有前后对比</td></tr></tbody></table>
 <p><strong>16 分以上</strong>：L3 以上，可以谈优化和演进。<strong>10–15 分</strong>：L2，重点是把经验变成记录。<strong>10 分以下</strong>：L1，先保交付，别上框架。</p>
 <p>这份表最有用的不是分数，是那几道你答不上来的题——<strong>答不上来的地方，就是你没有度量的地方，也就是你最可能误判的地方。</strong></p>
 <h2 id="本章要点">本章要点</h2>
@@ -772,7 +803,7 @@ a{color:#7a5c2e}
 <p><strong>版本四：加个审批。</strong> 上线前一天，风控要求这个操作加一级审批。这一条不是改动，是流程变更——它带出了角色、权限、通知、超时处理、审计留痕五件事。</p>
 <p>四个版本的共同点：<strong>提出者都认为是"小改动"，执行者都知道是"大工程"。</strong> 这个认知差，就是需求随意性的真正来源。</p>
 <p>把这个差距量化一下，就能拿去跟业务方沟通：</p>
-<table><thead><tr><th>版本</th><th>表面看</th><th>实际牵动</th></tr></thead><tbody><tr><td>加个字段</td><td>列表多一列</td><td>建表 + 接口 + 前端 + 导入导出 + 报表 + 权限（6 处）</td></tr><tr><td>逻辑反了</td><td>改一个符号</td><td>历史数据重刷 + 下游通知 + 重新对账（3 类动作）</td></tr><tr><td>换个名字</td><td>文案改一下</td><td>字段名 + 页面文案 + 接口文档 + 对账文件 + 外部对接（5 处，其中外部不可控）</td></tr><tr><td>加个审批</td><td>多一道流程</td><td>角色 + 权限 + 通知 + 超时处理 + 审计留痕（5 件事）</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>版本</th><th>表面看</th><th>实际牵动</th></tr></thead><tbody><tr><td>加个字段</td><td>列表多一列</td><td>建表 + 接口 + 前端 + 导入导出 + 报表 + 权限（6 处）</td></tr><tr><td>逻辑反了</td><td>改一个符号</td><td>历史数据重刷 + 下游通知 + 重新对账（3 类动作）</td></tr><tr><td>换个名字</td><td>文案改一下</td><td>字段名 + 页面文案 + 接口文档 + 对账文件 + 外部对接（5 处，其中外部不可控）</td></tr><tr><td>加个审批</td><td>多一道流程</td><td>角色 + 权限 + 通知 + 超时处理 + 审计留痕（5 件事）</td></tr></tbody></table>
 <p>这张表的作用不是"教育业务方"，是<strong>在十分钟内达成成本共识</strong>。因为争论"这是不是小改动"永远没有结论，而列出"它要动 6 处"是事实。</p>
 <h2 id="5-3-根因-需求没有价格">5.3 根因：需求没有价格</h2>
 <p>很多人把这件事归因于"业务方不专业"或"客户太难缠"。这个归因没用，因为它不指向任何可执行的解法。</p>
@@ -933,7 +964,7 @@ a{color:#7a5c2e}
 </svg>
 <h2 id="6-2-五个常见的坏指标">6.2 五个常见的坏指标</h2>
 <p>软件行业的坏指标，有五个常客。它们的共同点不是"不好"，是"可以被单独制造"。</p>
-<table><thead><tr><th>指标</th><th>初衷</th><th>被扭曲后的行为</th><th>后果</th></tr></thead><tbody><tr><td>代码行数</td><td>衡量工作量</td><td>拆行、加空行、少用抽象</td><td>代码更烂，维护成本上升</td></tr><tr><td>Bug 数</td><td>衡量质量</td><td>小 bug 拆成多个、只管修不管根因</td><td>bug 越修越多，测试失真</td></tr><tr><td>工时/加班</td><td>衡量投入</td><td>磨洋工凑工时、表演式加班</td><td>效率下降，人先垮</td></tr><tr><td>需求吞吐量</td><td>衡量交付能力</td><td>把大需求切碎凑数、挑简单的做</td><td>硬骨头没人啃</td></tr><tr><td>线上故障数</td><td>衡量稳定性</td><td>瞒报、推迟上报、把故障算成"变更"</td><td>数据变好，系统变脆</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>指标</th><th>初衷</th><th>被扭曲后的行为</th><th>后果</th></tr></thead><tbody><tr><td>代码行数</td><td>衡量工作量</td><td>拆行、加空行、少用抽象</td><td>代码更烂，维护成本上升</td></tr><tr><td>Bug 数</td><td>衡量质量</td><td>小 bug 拆成多个、只管修不管根因</td><td>bug 越修越多，测试失真</td></tr><tr><td>工时/加班</td><td>衡量投入</td><td>磨洋工凑工时、表演式加班</td><td>效率下降，人先垮</td></tr><tr><td>需求吞吐量</td><td>衡量交付能力</td><td>把大需求切碎凑数、挑简单的做</td><td>硬骨头没人啃</td></tr><tr><td>线上故障数</td><td>衡量稳定性</td><td>瞒报、推迟上报、把故障算成"变更"</td><td>数据变好，系统变脆</td></tr></tbody></table>
 <p>这五个里面，最有欺骗性的是最后一个。考核"故障数"，短期数据一定变好看，因为人的第一反应不是"减少故障"，而是"减少被记录的故障"。而故障治理最需要的是<strong>真实的故障数据</strong>——数据一旦失真，你连病因都找不到。</p>
 <p>这也是我在第 4 章强调"四个成熟度指标不要用来考核"的原因。任何用于考核的度量，都会在三个月内退化成一场表演。</p>
 <h2 id="6-3-局部最优与全局次优">6.3 局部最优与全局次优</h2>
@@ -955,7 +986,7 @@ a{color:#7a5c2e}
 <h2 id="6-5-短期与长期的配比">6.5 短期与长期的配比</h2>
 <p>指标体系要解决的核心矛盾，其实是一个时间问题：<strong>季度考核看什么，年度考核看什么。</strong></p>
 <p>我的建议是做一个显式的分层：</p>
-<table><thead><tr><th>周期</th><th>看什么</th><th>目的</th><th>典型指标</th></tr></thead><tbody><tr><td>周</td><td>节奏是否正常</td><td>及早发现阻塞</td><td>计划完成率、阻塞项数量</td></tr><tr><td>季度</td><td>交付结果</td><td>兑现承诺</td><td>交付周期、变更失败率、需求达成率</td></tr><tr><td>年度</td><td>能力是否增长</td><td>保证明年还能打</td><td>缺陷逃逸率趋势、系统老化指标、人员成长</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>周期</th><th>看什么</th><th>目的</th><th>典型指标</th></tr></thead><tbody><tr><td>周</td><td>节奏是否正常</td><td>及早发现阻塞</td><td>计划完成率、阻塞项数量</td></tr><tr><td>季度</td><td>交付结果</td><td>兑现承诺</td><td>交付周期、变更失败率、需求达成率</td></tr><tr><td>年度</td><td>能力是否增长</td><td>保证明年还能打</td><td>缺陷逃逸率趋势、系统老化指标、人员成长</td></tr></tbody></table>
 <p>关键在于：<strong>年度的东西不能拿来按季度考核。</strong> 一旦按季度考核"技术债清理量"，团队就会在每个季度末突击清理一批无关紧要的债，然后在下个季度继续欠新债。</p>
 <p>所以年度指标的正确用法不是"打分"，是"上会"：每年一次，拿数据讲清楚"我们的系统在变好还是变坏"，然后决定明年的投入方向。它影响的是资源分配，不是个人奖金。</p>
 <p>这句话很重要，值得重复：<strong>长期指标影响资源分配，短期指标影响个人评价。</strong> 把两者混在一起，长期指标一定会被短期博弈毁掉。</p>
@@ -1071,7 +1102,7 @@ a{color:#7a5c2e}
 <p><strong>第一道闸：评审。</strong> 它的作用是拦"结构性问题"——设计错、边界漏、异常没处理、影响面没评估。它拦不住细节 bug，也不该指望它拦。</p>
 <p>评审最容易失败的三个原因：没人真看、看的人不对、看得太晚。对应的三条规则是：</p>
 <ul><li><strong>谁看</strong>：至少一个熟悉这块代码的人 + 一个不熟悉的人。熟悉的人看风险，不熟悉的人看可读性（他看不懂，说明下一个接手的人也看不懂）。</li><li><strong>看什么</strong>：给一张清单，不要求"全面评审"。清单五条就够，见下表。</li><li><strong>看多久</strong>：单次评审不超过 400 行改动。超过就拆，因为超过这个量，人的注意力会掉到只能看格式。</li></ul>
-<table><thead><tr><th>评审清单（五条）</th><th>判断标准</th></tr></thead><tbody><tr><td>边界是否完整</td><td>空值、零、超长、越界、时区、编码，六个都要有处理</td></tr><tr><td>异常是否有路径</td><td>每一个 catch 都有归宿（重试、降级、报错、记录）</td></tr><tr><td>影响面是否评估</td><td>有没有人依赖这个接口/表/字段，改动会不会破坏兼容</td></tr><tr><td>是否可回滚</td><td>出问题怎么退，退的时候数据怎么办</td></tr><tr><td>是否有可观测</td><td>出错能不能看出来，靠什么看出来</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>评审清单（五条）</th><th>判断标准</th></tr></thead><tbody><tr><td>边界是否完整</td><td>空值、零、超长、越界、时区、编码，六个都要有处理</td></tr><tr><td>异常是否有路径</td><td>每一个 catch 都有归宿（重试、降级、报错、记录）</td></tr><tr><td>影响面是否评估</td><td>有没有人依赖这个接口/表/字段，改动会不会破坏兼容</td></tr><tr><td>是否可回滚</td><td>出问题怎么退，退的时候数据怎么办</td></tr><tr><td>是否有可观测</td><td>出错能不能看出来，靠什么看出来</td></tr></tbody></table>
 <p>这五条不追求覆盖所有问题，只覆盖<strong>上线后最难修的那几类</strong>。</p>
 <p><strong>第二道闸：自动化。</strong> 它的作用是拦"规则性错误"——格式、类型、接口契约、回归。</p>
 <p>自动化的关键不是"有没有 CI"，是"CI 里有没有真能失败的检查"。我见过太多 CI 只做编译，编译过了就绿灯，这种 CI 的价值接近于零。</p>
@@ -1135,7 +1166,7 @@ a{color:#7a5c2e}
 <p>这时候系统已经 out of control，变成一个巨大的、无人能控制的怪兽。</p>
 <h2 id="8-2-五个症状">8.2 五个症状</h2>
 <p>把上面那段话拆开，就是五个可观察的症状。它们的作用是让你在"感觉不对"之前，就能判断自己站在生命周期的哪一段。</p>
-<table><thead><tr><th>症状</th><th>具体表现</th><th>本质</th></tr></thead><tbody><tr><td>经手人多</td><td>一个模块有 10 个人改过，谁也不完全清楚</td><td>知识碎片化</td></tr><tr><td>冗余代码</td><td>大量 if/else 分支只为兼容早已下线的场景</td><td>决策无人回收</td></tr><tr><td>文档失效</td><td>文档描述的架构与代码不符，且没人敢更新</td><td>认知与实现脱节</td></tr><tr><td>反复出 bug</td><td>同一个区域反复修，修 A 坏 B</td><td>耦合度过高</td></tr><tr><td>新人上手慢</td><td>上手从 2 周变成 2 个月，且老人要全程陪</td><td>隐性知识占比过高</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>症状</th><th>具体表现</th><th>本质</th></tr></thead><tbody><tr><td>经手人多</td><td>一个模块有 10 个人改过，谁也不完全清楚</td><td>知识碎片化</td></tr><tr><td>冗余代码</td><td>大量 if/else 分支只为兼容早已下线的场景</td><td>决策无人回收</td></tr><tr><td>文档失效</td><td>文档描述的架构与代码不符，且没人敢更新</td><td>认知与实现脱节</td></tr><tr><td>反复出 bug</td><td>同一个区域反复修，修 A 坏 B</td><td>耦合度过高</td></tr><tr><td>新人上手慢</td><td>上手从 2 周变成 2 个月，且老人要全程陪</td><td>隐性知识占比过高</td></tr></tbody></table>
 <p>五个症状里，最容易被忽视的是第二个：<strong>冗余代码</strong>。</p>
 <p>它不像 bug 那样疼，不像性能问题那样显眼，但它是老化最真实的刻度。每一段"为了兼容 xxx 保留"的代码，都代表一次没人做的决策——当时为了不冒险选择了保留，而"以后清理"从来没有排上过优先级。</p>
 <p>一段代码如果三年没人调用，它还留在系统里，说明这个团队没有"删除"这个动作。而没有删除能力的系统，只能单向增长。</p>
@@ -1202,7 +1233,7 @@ a{color:#7a5c2e}
 <h2 id="8-6-早期信号-提前-12-个月">8.6 早期信号：提前 12 个月</h2>
 <p>系统老化最麻烦的地方是，等你"感觉到"的时候，通常已经过了修复窗口。所以需要一些能提前预警的信号。</p>
 <p>下面五个指标，都能从现有工具里取，不需要额外建设。当其中三个同时恶化，通常意味着 12 个月后会进入"改不动"的状态。</p>
-<table><thead><tr><th>信号</th><th>取数方式</th><th>恶化的阈值</th></tr></thead><tbody><tr><td>新人上手时间</td><td>从入职到独立提交第一个生产改动</td><td>超过 1 个月，且在变长</td></tr><tr><td>改动牵连面</td><td>一次需求平均涉及的文件/模块数</td><td>从 3 个涨到 8 个以上</td></tr><tr><td>评审评论密度</td><td>每百行改动的评审意见数</td><td>数量暴涨或暴跌（暴涨=看不懂，暴跌=没人看）</td></tr><tr><td>热修比例</td><td>紧急修复 / 总发布次数</td><td>超过 20%</td></tr><tr><td>文档时差</td><td>架构文档最后更新时间 vs 代码</td><td>超过 12 个月</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>信号</th><th>取数方式</th><th>恶化的阈值</th></tr></thead><tbody><tr><td>新人上手时间</td><td>从入职到独立提交第一个生产改动</td><td>超过 1 个月，且在变长</td></tr><tr><td>改动牵连面</td><td>一次需求平均涉及的文件/模块数</td><td>从 3 个涨到 8 个以上</td></tr><tr><td>评审评论密度</td><td>每百行改动的评审意见数</td><td>数量暴涨或暴跌（暴涨=看不懂，暴跌=没人看）</td></tr><tr><td>热修比例</td><td>紧急修复 / 总发布次数</td><td>超过 20%</td></tr><tr><td>文档时差</td><td>架构文档最后更新时间 vs 代码</td><td>超过 12 个月</td></tr></tbody></table>
 <p>这五个信号里，我最看重第二个：<strong>改动牵连面</strong>。</p>
 <p>它是耦合度的直接度量。一个需求改 3 个文件是正常，改 15 个文件说明"边界已经烂了"。这个数不需要任何架构分析工具，随便翻三个需求的分支就能算出来。</p>
 <p>而且它有个好处：业务方能听懂。你跟老板说"耦合度高"，他没感觉；你说"以前加一个字段改 2 个地方，现在要改 11 个地方，所以工期从 2 天变成 2 周"，他立刻理解为什么慢。</p>
@@ -1217,7 +1248,7 @@ a{color:#7a5c2e}
 <h2 id="8-8-技术债登记表">8.8 技术债登记表</h2>
 <p>"让成本可见"需要一个载体，最轻的载体是一张表。不用工具，一个共享表格就够。</p>
 <p>字段六个，每个都要填，不许留空：</p>
-<table><thead><tr><th>字段</th><th>填什么</th><th>示例</th></tr></thead><tbody><tr><td>债名</td><td>一句话说清欠了什么</td><td>订单表状态字段用字符串存，没有枚举约束</td></tr><tr><td>产生原因</td><td>为什么当时这么做</td><td>赶 618，加字段来不及改模型</td></tr><tr><td>当前成本</td><td>现在每月为此多花多少</td><td>每月约 3 人天：每次查状态都要写字符串匹配</td></tr><tr><td>利息</td><td>成本会怎么增长</td><td>每加一个状态，所有匹配逻辑都要改，利息随状态数线性增长</td></tr><tr><td>偿还方式</td><td>怎么还，大概多少成本</td><td>加状态表 + 迁移脚本，约 5 人天</td></tr><tr><td>登记人 / 日期</td><td>谁记的，什么时候</td><td>——</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>字段</th><th>填什么</th><th>示例</th></tr></thead><tbody><tr><td>债名</td><td>一句话说清欠了什么</td><td>订单表状态字段用字符串存，没有枚举约束</td></tr><tr><td>产生原因</td><td>为什么当时这么做</td><td>赶 618，加字段来不及改模型</td></tr><tr><td>当前成本</td><td>现在每月为此多花多少</td><td>每月约 3 人天：每次查状态都要写字符串匹配</td></tr><tr><td>利息</td><td>成本会怎么增长</td><td>每加一个状态，所有匹配逻辑都要改，利息随状态数线性增长</td></tr><tr><td>偿还方式</td><td>怎么还，大概多少成本</td><td>加状态表 + 迁移脚本，约 5 人天</td></tr><tr><td>登记人 / 日期</td><td>谁记的，什么时候</td><td>——</td></tr></tbody></table>
 <p>六个字段里，<strong>"利息"这一列是关键</strong>。没有利息，所有债看起来都可以拖；有了利息，就能排出"先还哪笔"。</p>
 <p>利息的估法不需要精确，用"它会随什么增长"来描述就够：</p>
 <ul><li>随数据量增长（没有索引、全表扫描）</li><li>随状态数增长（硬编码分支、字符串匹配）</li><li>随人数增长（没有文档、口头传递）</li><li>随调用方增长（没有契约、直接依赖内部实现）</li></ul>
@@ -1256,7 +1287,7 @@ a{color:#7a5c2e}
 <p>因为 80% 可以指：代码写了 80%、功能测了 80%、需求做了 80%、或者"感觉快好了"。这四种 80% 对应的剩余工作量，可能分别是 20%、50%、200% 和无穷。</p>
 <p>好的里程碑只有一个标准：<strong>可验证。</strong> 验证方式必须是外部可观察的，不依赖执行者的自述。</p>
 <p>举几个对比：</p>
-<table><thead><tr><th>不可验证的里程碑</th><th>可验证的版本</th></tr></thead><tbody><tr><td>需求分析完成</td><td>需求清单签字确认，含验收口径与不做清单</td></tr><tr><td>开发完成 80%</td><td>主流程能在测试环境跑通，附操作视频或演示</td></tr><tr><td>测试基本通过</td><td>冒烟 30 条全过，P1 缺陷为零，P2 有明确计划</td></tr><tr><td>具备上线条件</td><td>灰度方案 + 回滚方案 + 监控面板已就绪并演练过</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>不可验证的里程碑</th><th>可验证的版本</th></tr></thead><tbody><tr><td>需求分析完成</td><td>需求清单签字确认，含验收口径与不做清单</td></tr><tr><td>开发完成 80%</td><td>主流程能在测试环境跑通，附操作视频或演示</td></tr><tr><td>测试基本通过</td><td>冒烟 30 条全过，P1 缺陷为零，P2 有明确计划</td></tr><tr><td>具备上线条件</td><td>灰度方案 + 回滚方案 + 监控面板已就绪并演练过</td></tr></tbody></table>
 <p>规律的：<strong>可验证的里程碑都指向一个"能演示的东西"。</strong> 不是文档，不是百分比，是能被别人点一下、看一眼的东西。</p>
 <p>这条规则对小团队尤其重要。因为小团队最容易被"进度感"欺骗——大家都在忙，代码一直在提交，但没有人能说清"现在能不能给客户看"。</p>
 <h2 id="9-3-三个窗口">9.3 三个窗口</h2>
@@ -1309,7 +1340,7 @@ a{color:#7a5c2e}
 <h2 id="9-5-估算校准-把偏差变成资产">9.5 估算校准：把偏差变成资产</h2>
 <p>第 1 章说过要记录偏差。这里说怎么记才有用。</p>
 <p>记录三列就够了：</p>
-<table><thead><tr><th>字段</th><th>说明</th><th>用途</th></tr></thead><tbody><tr><td>估了多少</td><td>承诺的人天</td><td>分母</td></tr><tr><td>实际多少</td><td>真实投入人天</td><td>分子</td></tr><tr><td>偏差原因</td><td>需求变更 / 技术难点 / 依赖 / 人力 / 低估复杂度</td><td>分类校准</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>字段</th><th>说明</th><th>用途</th></tr></thead><tbody><tr><td>估了多少</td><td>承诺的人天</td><td>分母</td></tr><tr><td>实际多少</td><td>真实投入人天</td><td>分子</td></tr><tr><td>偏差原因</td><td>需求变更 / 技术难点 / 依赖 / 人力 / 低估复杂度</td><td>分类校准</td></tr></tbody></table>
 <p>积累 10 个以上的样本，你会得到两个非常有用的数字：</p>
 <p><strong>整体偏差率</strong>：实际 / 估算。如果是 1.4，说明你团队的估算系统性偏低 40%，以后所有估算乘 1.4 就基本准了。这一步能消掉大部分"总是延期"的问题，而且不需要提高任何人的能力。</p>
 <p><strong>分类偏差率</strong>：哪一类原因最常出现。如果 60% 的偏差来自"需求变更"，那么优化估算没用，该去做第 5 章的窗口机制；如果 60% 来自"低估复杂度"，那么该做的是任务拆解和技术预研。</p>
@@ -1405,7 +1436,7 @@ a{color:#7a5c2e}
 <p>图里那条虚线路径，是大部分系统的真实演进顺序：先能扛，再变快。反过来（先压延迟再提吞吐）也能做，但通常要求架构一开始就为低延迟设计，改造成本高得多。</p>
 <h2 id="10-3-四个层次">10.3 四个层次</h2>
 <p>性能问题按"离业务多远"分四层，越往下越难改，越往上收益越直接。</p>
-<table><thead><tr><th>层</th><th>典型问题</th><th>优化手段</th><th>改造成本</th></tr></thead><tbody><tr><td>算法</td><td>复杂度选错、循环里查数据库</td><td>换算法、批量、加缓存</td><td>低，局部改</td></tr><tr><td>数据结构</td><td>用链表做随机访问、大对象频繁创建</td><td>换结构、对象复用、减少拷贝</td><td>低到中</td></tr><tr><td>IO</td><td>网络往返多、序列化重、磁盘随机写</td><td>合并调用、批量写、异步、压缩</td><td>中，常需改接口</td></tr><tr><td>并发</td><td>锁粒度过粗、线程池配置错、串行化瓶颈</td><td>分段锁、无锁结构、分片</td><td>高，常需改架构</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>层</th><th>典型问题</th><th>优化手段</th><th>改造成本</th></tr></thead><tbody><tr><td>算法</td><td>复杂度选错、循环里查数据库</td><td>换算法、批量、加缓存</td><td>低，局部改</td></tr><tr><td>数据结构</td><td>用链表做随机访问、大对象频繁创建</td><td>换结构、对象复用、减少拷贝</td><td>低到中</td></tr><tr><td>IO</td><td>网络往返多、序列化重、磁盘随机写</td><td>合并调用、批量写、异步、压缩</td><td>中，常需改接口</td></tr><tr><td>并发</td><td>锁粒度过粗、线程池配置错、串行化瓶颈</td><td>分段锁、无锁结构、分片</td><td>高，常需改架构</td></tr></tbody></table>
 <p>判断从哪层下手，有个简单办法：<strong>看资源利用率。</strong></p>
 <ul><li>CPU 高、IO 低：偏算法/数据结构。</li><li>CPU 低、IO 高（尤其网络）：偏 IO，往返太多。</li><li>都不高但延迟高：大概率是锁竞争或串行化。</li><li>都高：容量不够，先扩容再谈优化。</li></ul>
 <p>这张判断表比"上监控大盘"更快，因为它只需要 <code>top</code>、<code>iostat</code> 和一个链路耗时打点，五分钟就能定位方向。</p>
@@ -1435,10 +1466,11 @@ a{color:#7a5c2e}
 <p>从 20ms 到 3ms，不是靠"优化代码"，是靠"改变交互模型"。</p>
 <p>这个案例的普适结论是：<strong>当延迟的主要成分是"往返次数 × 单次往返耗时"时，优化单次往返的收益有限，减少往返次数才是数量级的。</strong></p>
 <p>同一条思路的现代版本很多：把多次 RPC 合并成批量接口、把计算下推到存储层、把就近的缓存和计算放在同一个进程里、把跨机房调用改成同机房。名字不同，本质都是"减少一次跨边界"。</p>
+<p>这个案例的完整决策过程——两种实现的对照、代价清单、什么场景才值得付——在第四册第 6 章。本册只借它的结论：<strong>先改交互模型，再谈优化技巧。</strong></p>
 <h2 id="10-7-把性能写进设计评审">10.7 把性能写进设计评审</h2>
 <p>性能问题最贵的不是优化，是"上线后才发现"。所以它必须进入设计评审，而不是留到运维阶段。</p>
 <p>具体做法是给每个关键链路设一个<strong>性能预算</strong>，写进设计文档：</p>
-<table><thead><tr><th>项</th><th>内容</th><th>示例</th></tr></thead><tbody><tr><td>目标</td><td>延迟 or 吞吐，哪个优先</td><td>p99 &lt; 50ms，吞吐 &gt; 2000 TPS</td></tr><tr><td>分解</td><td>每个环节分到多少</td><td>网关 5ms、服务 20ms、DB 15ms、外部依赖 10ms</td></tr><tr><td>约束</td><td>不允许突破的边界</td><td>单笔最多 3 次远程调用</td></tr><tr><td>验证</td><td>怎么证明达标</td><td>上线前压测报告，环境对齐说明</td></tr><tr><td>退化策略</td><td>超预算时怎么办</td><td>降级到只读、关闭非核心校验</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>项</th><th>内容</th><th>示例</th></tr></thead><tbody><tr><td>目标</td><td>延迟 or 吞吐，哪个优先</td><td>p99 &lt; 50ms，吞吐 &gt; 2000 TPS</td></tr><tr><td>分解</td><td>每个环节分到多少</td><td>网关 5ms、服务 20ms、DB 15ms、外部依赖 10ms</td></tr><tr><td>约束</td><td>不允许突破的边界</td><td>单笔最多 3 次远程调用</td></tr><tr><td>验证</td><td>怎么证明达标</td><td>上线前压测报告，环境对齐说明</td></tr><tr><td>退化策略</td><td>超预算时怎么办</td><td>降级到只读、关闭非核心校验</td></tr></tbody></table>
 <p>这张表最重要的两行是"分解"和"约束"。</p>
 <p>分解的作用是让性能变成可分配的资源：总预算 50ms，那么每个环节都知道自己有多少额度，超出就要解释。这比"大家一起努力优化"有效得多。</p>
 <p>约束的作用是提前挡住结构性错误：如果规定"单笔最多 3 次远程调用"，那么任何需要 6 次调用的设计，在评审阶段就会被发现——而不是在压测阶段。</p>
@@ -1478,14 +1510,14 @@ a{color:#7a5c2e}
 <p>N(SLA) = −log₁₀(1 − SLA)</p>
 <p>所以 99.95% 对应的 −log₁₀(0.0005) ≈ 3.3。</p>
 <p>这个公式的意义不在算术，在<strong>它把"高可用"翻译成了 downtime</strong>：</p>
-<table><thead><tr><th>可用性</th><th>年停机时间</th><th>直观感受</th></tr></thead><tbody><tr><td>99%</td><td>3.65 天</td><td>一年有几天不能用</td></tr><tr><td>99.9%</td><td>8.76 小时</td><td>一次大故障</td></tr><tr><td>99.95%</td><td>4.38 小时</td><td>两次中等故障</td></tr><tr><td>99.99%</td><td>52.6 分钟</td><td>几次小故障</td></tr><tr><td>99.999%</td><td>5.26 分钟</td><td>几乎不允许人工介入</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>可用性</th><th>年停机时间</th><th>直观感受</th></tr></thead><tbody><tr><td>99%</td><td>3.65 天</td><td>一年有几天不能用</td></tr><tr><td>99.9%</td><td>8.76 小时</td><td>一次大故障</td></tr><tr><td>99.95%</td><td>4.38 小时</td><td>两次中等故障</td></tr><tr><td>99.99%</td><td>52.6 分钟</td><td>几次小故障</td></tr><tr><td>99.999%</td><td>5.26 分钟</td><td>几乎不允许人工介入</td></tr></tbody></table>
 <p>从 3 个 9 到 4 个 9，停机时间从 8.76 小时压到 52 分钟，<strong>成本不是一个量级的增长，是一个数量级的增长</strong>。</p>
 <p>这里有个现实约束：你的基础设施（云主机、网络、机房）本身的可用性大概就是 3 个 9。那么问题来了——<strong>在 3 个 9 的地基上，怎么盖出 4 个 9 甚至 5 个 9 的房子？</strong></p>
 <p>答案只有一个：<strong>加冗余，用成本换可用性。</strong> 复制、分片、负载均衡、快速故障转移，用应用层的冗余去屏蔽基础设施的故障。这就是中间件集群（现在常叫技术中台）存在的根本理由——它不是在"提供功能"，它是在<strong>把底层的不可靠，封装成上层的可靠</strong>。</p>
 <p>认清这一点的意义在于：稳定性是有价的。要求 5 个 9 的系统，和能接受 3 个 9 的内部工具，应该用完全不同的投入。<strong>不区分地要求"高可用"，是最常见的资源浪费。</strong></p>
 <h2 id="11-2-事故的谱系">11.2 事故的谱系</h2>
 <p>事故不是一种东西，是五类。分类的意义在于：不同类的事故，防法完全不同。</p>
-<table><thead><tr><th>类型</th><th>典型表现</th><th>根因</th><th>主要防线</th></tr></thead><tbody><tr><td>容量</td><td>促销日扛不住、连接池打满</td><td>容量规划缺失、无背压</td><td>压测、限流、弹性扩容</td></tr><tr><td>依赖</td><td>上游超时拖垮自己、下游挂了全站挂</td><td>无隔离、无降级</td><td>舱壁、超时、熔断、降级</td></tr><tr><td>变更</td><td>上线即故障、配置改错</td><td>变更无灰度、无回滚</td><td>灰度、可回滚、变更审计</td></tr><tr><td>数据</td><td>脏数据、重复扣款、对账不平</td><td>无幂等、缺约束</td><td>幂等、对账、约束前置</td></tr><tr><td>人为</td><td>误删库、误操作、权限过大</td><td>权限设计缺陷</td><td>最小权限、二次确认、审计</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>类型</th><th>典型表现</th><th>根因</th><th>主要防线</th></tr></thead><tbody><tr><td>容量</td><td>促销日扛不住、连接池打满</td><td>容量规划缺失、无背压</td><td>压测、限流、弹性扩容</td></tr><tr><td>依赖</td><td>上游超时拖垮自己、下游挂了全站挂</td><td>无隔离、无降级</td><td>舱壁、超时、熔断、降级</td></tr><tr><td>变更</td><td>上线即故障、配置改错</td><td>变更无灰度、无回滚</td><td>灰度、可回滚、变更审计</td></tr><tr><td>数据</td><td>脏数据、重复扣款、对账不平</td><td>无幂等、缺约束</td><td>幂等、对账、约束前置</td></tr><tr><td>人为</td><td>误删库、误操作、权限过大</td><td>权限设计缺陷</td><td>最小权限、二次确认、审计</td></tr></tbody></table>
 <p>五类里，<strong>变更类占比通常最高</strong>，而它也是最容易治理的——因为变更完全在你自己手里。很多团队统计过：上线相关的事故占一半以上。这意味着"把变更管好"这一件事，就能砍掉一半事故。</p>
 <p>而"人为"这一类最危险，因为它的破坏力和权限成正比。一个能直接连生产库改数据的工程师，一次手滑就是一次数据事故。所以第 7 章那条红线"数据变更脚本没有回滚方案不允许执行"，本质上是在防这一类。</p>
 <h2 id="11-3-防疫四件事">11.3 防疫四件事</h2>
@@ -1623,7 +1655,7 @@ a{color:#7a5c2e}
 <h2 id="12-3-数据清单">12.3 数据清单</h2>
 <p>不管走哪条路，都得有一份数据清单。没有数据，你说的"很烂"在对方听来只是"你不喜欢"。</p>
 <p>清单要包含六项，都是能取到的：</p>
-<table><thead><tr><th>项</th><th>怎么取</th><th>用什么话讲</th></tr></thead><tbody><tr><td>代码规模与冗余</td><td>总行数、死代码比例、重复代码比例</td><td>"40 万行里，估算 15 万行是历史兼容和复制粘贴"</td></tr><tr><td>坑的数量</td><td>已知问题清单、未修复的 P3/P4</td><td>"登记在册的坑 120 个，其中 30 个是同一个根因"</td></tr><tr><td>缺陷率</td><td>近半年线上缺陷数 / 需求数</td><td>"每 10 个需求带来 3 个线上问题"</td></tr><tr><td>上手时间</td><td>新人到独立提交生产改动的时间</td><td>"从 2 周变成 2 个月，老人要陪 3 周"</td></tr><tr><td>性能</td><td>核心链路 p99、资源成本</td><td>"同样的量，机器数是同类系统的 2 倍"</td></tr><tr><td>维护成本</td><td>日常维护人力占比</td><td>"5 个人里 2 个人全天在处理历史问题"</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>项</th><th>怎么取</th><th>用什么话讲</th></tr></thead><tbody><tr><td>代码规模与冗余</td><td>总行数、死代码比例、重复代码比例</td><td>"40 万行里，估算 15 万行是历史兼容和复制粘贴"</td></tr><tr><td>坑的数量</td><td>已知问题清单、未修复的 P3/P4</td><td>"登记在册的坑 120 个，其中 30 个是同一个根因"</td></tr><tr><td>缺陷率</td><td>近半年线上缺陷数 / 需求数</td><td>"每 10 个需求带来 3 个线上问题"</td></tr><tr><td>上手时间</td><td>新人到独立提交生产改动的时间</td><td>"从 2 周变成 2 个月，老人要陪 3 周"</td></tr><tr><td>性能</td><td>核心链路 p99、资源成本</td><td>"同样的量，机器数是同类系统的 2 倍"</td></tr><tr><td>维护成本</td><td>日常维护人力占比</td><td>"5 个人里 2 个人全天在处理历史问题"</td></tr></tbody></table>
 <p>这六项里，最有说服力的是<strong>上手时间</strong>和<strong>维护成本</strong>，因为它们是"人力"，而人力是管理者每天都在算的东西。</p>
 <p>"新人上手从 2 周变成 2 个月"，翻译成钱就是：每招一个人，多损失 1.5 个月的产出，一年招 5 个人就是 7.5 人月。这个数字比"耦合度高"有力一百倍。</p>
 <h2 id="12-4-一个完整案例-40-万行到-10-万行">12.4 一个完整案例：40 万行到 10 万行</h2>
