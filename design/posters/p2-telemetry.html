@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>进阶书 · 数据总览海报</title><style>
+:root{
+  --bg0:#05080D; --bg1:#0C1524; --bg2:#080E18;
+  --ink:#F0F4FB; --ink2:#A8B8CE; --ink3:#7E92AB;
+  --cyan:#3AD6C4; --cyan2:#1E8F84; --gold:#E6B75F; --gold2:#8A6A2E;
+  --line:rgba(126,178,206,.16); --line2:rgba(126,178,206,.34);
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#05080D;overflow:hidden}
+.poster{position:relative;width:1600px;height:900px;overflow:hidden;color:var(--ink);
+  font-family:var(--sans);
+  background:
+    radial-gradient(760px 520px at 88% -10%, rgba(58,214,196,.15), transparent 62%),
+    radial-gradient(700px 480px at -8% 108%, rgba(230,183,95,.10), transparent 62%),
+    linear-gradient(158deg,var(--bg0) 0%,var(--bg1) 54%,var(--bg2) 100%)}
+.grid{position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(to right, rgba(126,178,206,.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(126,178,206,.05) 1px, transparent 1px),
+    linear-gradient(to right, rgba(126,178,206,.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(126,178,206,.08) 1px, transparent 1px);
+  background-size:20px 20px,20px 20px,100px 100px,100px 100px;
+  -webkit-mask-image:radial-gradient(130% 110% at 80% 0%, rgba(0,0,0,.95), rgba(0,0,0,.30) 60%, rgba(0,0,0,.85));
+          mask-image:radial-gradient(130% 110% at 80% 0%, rgba(0,0,0,.95), rgba(0,0,0,.30) 60%, rgba(0,0,0,.85))}
+.scan{position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(180deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px)}
+.sheen{position:absolute;inset:0;pointer-events:none;opacity:.75;
+  background:linear-gradient(114deg, transparent 32%, rgba(255,255,255,.032) 46%, transparent 60%)}
+.band{position:absolute;left:0;top:0;width:100%;height:3px;display:flex}
+.band i{flex:1}
+.band .a{background:linear-gradient(90deg,var(--cyan),var(--cyan2))}
+.band .b{background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.band .c{background:linear-gradient(90deg,#7C8CA3,#DCE6F2)}
+.corner{position:absolute;width:26px;height:26px;pointer-events:none;opacity:.7}
+.corner::before,.corner::after{content:"";position:absolute;background:var(--cyan)}
+.corner::before{width:26px;height:1px}.corner::after{width:1px;height:26px}
+.c-tl{left:34px;top:34px}.c-tl::before{top:0;left:0}.c-tl::after{top:0;left:0}
+.c-br{right:34px;bottom:34px}.c-br::before{bottom:0;right:0}.c-br::after{bottom:0;right:0}
+.wrap{position:absolute;inset:50px 54px 40px 54px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--mono);font-size:11px;letter-spacing:.26em;color:var(--ink3)}
+.top .l{display:flex;align-items:center;gap:11px;color:var(--cyan)}
+.top .l .bar{width:30px;height:1px;background:var(--cyan);opacity:.85}
+.top .r{display:flex;align-items:center;gap:16px}
+.top .r b{color:var(--ink2);font-weight:400}
+.led{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--cyan);
+  box-shadow:0 0 0 3px rgba(58,214,196,.13),0 0 10px rgba(58,214,196,.7);vertical-align:1px}
+h1{font-family:var(--serif);font-weight:700;letter-spacing:.02em;color:#F8FBFF;
+  text-shadow:0 0 34px rgba(58,214,196,.14)}
+.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--ink3)}
+.foot b{color:var(--ink2);font-weight:400}
+.k{font-family:var(--mono);letter-spacing:.2em;color:var(--cyan);font-size:10px}
+.ticks{position:absolute;left:54px;right:54px;bottom:22px;height:8px;display:flex;
+  justify-content:space-between;align-items:flex-end;opacity:.45}
+.ticks i{width:1px;height:4px;background:rgba(126,178,206,.45)}
+.ticks i:nth-child(5n+1){height:8px;background:rgba(58,214,196,.55)}
+
+.wrap{gap:0}
+.h2{margin-top:22px;font-size:41px;line-height:1.2}
+.h2 .thin{color:var(--ink2);font-weight:400;font-size:26px;margin-left:16px;letter-spacing:.04em}
+.sub{margin-top:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;color:var(--ink3)}
+.sub em{font-style:normal;color:var(--gold)}
+.metrics{margin-top:26px;display:flex;align-items:flex-end;border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);padding:18px 0 16px}
+.m{padding-right:34px;margin-right:34px;border-right:1px solid var(--line);flex:0 0 auto}
+.m:last-child{border-right:none;margin-right:0;padding-right:0}
+.m b{display:block;font-family:var(--mono);font-weight:600;font-size:44px;line-height:1;
+  letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums}
+.m b span{font-size:16px;color:var(--ink2);margin-left:3px;letter-spacing:0}
+.m i{display:block;font-style:normal;margin-top:9px;font-size:10px;letter-spacing:.22em;color:var(--ink3)}
+.m.c b{color:var(--cyan)} .m.g b{color:var(--gold)}
+.chart{margin-top:22px;position:relative}
+.chart .cap{display:flex;justify-content:space-between;align-items:baseline;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--ink3)}
+.chart .cap b{color:var(--ink2);font-weight:400}
+.checks{margin-top:18px;display:flex;align-items:center;gap:0;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink3)}
+.checks .c{padding-right:22px;margin-right:22px;border-right:1px solid var(--line);
+  display:flex;align-items:center;gap:8px}
+.checks .c:last-child{border-right:none;margin-right:0;padding-right:0}
+.checks b{color:var(--ink2);font-weight:400}
+.checks .ok{color:var(--cyan)}
+.mini{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;column-gap:34px}
+.panel{border-top:1px solid var(--line);padding-top:9px}
+.panel .ph{display:flex;align-items:baseline;justify-content:space-between;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--ink3);margin-bottom:8px}
+.panel .ph b{color:#D5E1EF;font-weight:400;letter-spacing:.12em}
+.bar{display:flex;align-items:center;gap:9px;margin-bottom:5px}
+.bar s{text-decoration:none;flex:0 0 12px;font-family:var(--mono);font-size:9.5px;color:var(--cyan);opacity:.85}
+.bar .track{flex:1;height:5px;background:rgba(126,178,206,.10);position:relative}
+.bar .fill{position:absolute;left:0;top:0;height:5px;
+  background:linear-gradient(90deg,rgba(58,214,196,.45),var(--cyan))}
+.bar .n{flex:0 0 46px;padding-left:8px;text-align:right;font-family:var(--mono);font-size:10.5px;
+  color:#CBD8E7;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.panel.gold .fill{background:linear-gradient(90deg,rgba(230,183,95,.4),var(--gold))}
+.panel.gold .bar s{color:var(--gold)}
+</style></head><body><div class="poster"><div class="grid"></div><div class="scan"></div><div class="sheen"></div>
+<div class="band"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+<div class="corner c-tl"></div><div class="corner c-br"></div>
+<div class="wrap">
+ <div class="top">
+  <div class="l"><span class="bar"></span><span>PROGRAMMER'S ADVANCEMENT · FIVE VOLUMES</span></div>
+  <div class="r"><b>BUILD 20261213-v1</b><span class="led"></span><span>5 VOL / 56 CH</span></div>
+ </div>
+ <h1 class="h2">全书的体温<span class="thin">56 章、五册，一张图看完体量与密度</span></h1>
+ <div class="sub">CHAPTER DENSITY · 每根柱子是一章，高度为去空白字符数（不计 SVG 内文字）　
+   <em>6,791</em> 最高（Ⅲ 第 9 章 绩效）　<em>3,519</em> 最低（Ⅴ 第 8 章 影响力）</div>
+ <div class="metrics"><div class="m "><b>56<span>章</span></b><i>CHAPTERS</i></div><div class="m g"><b>26.82<span>万</span></b><i>WORDS</i></div><div class="m c"><b>63<span>图</span></b><i>FIGURES</i></div><div class="m "><b>96<span>表</span></b><i>TABLES</i></div><div class="m "><b>477<span>页</span></b><i>A4 PDF</i></div><div class="m g"><b>5<span>册</span></b><i>VOLUMES</i></div></div>
+ <div class="chart">
+  <div class="cap"><span>[ DENSITY SPECTRUM ]　按册分组，共 56 根</span>
+    <b>目标区间 3,500–6,000 字 / 章 · 均值 4,788</b></div>
+  <svg viewBox="0 0 1492 316" width="1492" height="316" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="56 章字数分布"><line x1="52" y1="239.4" x2="1484" y2="239.4" stroke="rgba(126,178,206,.13)" stroke-width="1" stroke-dasharray="2 6"/><text x="40" y="242.9" text-anchor="end" font-family="SF Mono,Menlo,monospace" font-size="10" fill="#5E7288">3,500</text><line x1="52" y1="177.3" x2="1484" y2="177.3" stroke="rgba(126,178,206,.13)" stroke-width="1" stroke-dasharray="2 6"/><text x="40" y="180.8" text-anchor="end" font-family="SF Mono,Menlo,monospace" font-size="10" fill="#5E7288">4,500</text><line x1="52" y1="115.2" x2="1484" y2="115.2" stroke="rgba(126,178,206,.13)" stroke-width="1" stroke-dasharray="2 6"/><text x="40" y="118.7" text-anchor="end" font-family="SF Mono,Menlo,monospace" font-size="10" fill="#5E7288">5,500</text><line x1="52" y1="53.1" x2="1484" y2="53.1" stroke="rgba(126,178,206,.13)" stroke-width="1" stroke-dasharray="2 6"/><text x="40" y="56.6" text-anchor="end" font-family="SF Mono,Menlo,monospace" font-size="10" fill="#5E7288">6,500</text><line x1="52" y1="159.4" x2="1484" y2="159.4" stroke="rgba(230,183,95,.6)" stroke-width="1"/><text x="1484" y="152.4" text-anchor="end" font-family="SF Mono,Menlo,monospace" font-size="10" fill="#E6B75F" letter-spacing="1.4">AVG 4,788 字 / 章</text><rect x="66.0" y="237.3" width="13" height="20.7" fill="#3AD6C4" opacity="0.54"/><rect x="87.0" y="229.5" width="13" height="28.5" fill="#3AD6C4" opacity="0.56"/><rect x="108.0" y="192.0" width="13" height="66.0" fill="#3AD6C4" opacity="0.64"/><rect x="129.0" y="227.5" width="13" height="30.5" fill="#3AD6C4" opacity="0.56"/><rect x="150.0" y="221.5" width="13" height="36.5" fill="#3AD6C4" opacity="0.58"/><rect x="171.0" y="219.0" width="13" height="39.0" fill="#3AD6C4" opacity="0.58"/><rect x="192.0" y="206.0" width="13" height="52.0" fill="#3AD6C4" opacity="0.61"/><rect x="213.0" y="130.8" width="13" height="127.2" fill="#3AD6C4" opacity="0.77"/><rect x="234.0" y="213.5" width="13" height="44.5" fill="#3AD6C4" opacity="0.59"/><rect x="255.0" y="222.4" width="13" height="35.6" fill="#3AD6C4" opacity="0.58"/><rect x="276.0" y="206.2" width="13" height="51.8" fill="#3AD6C4" opacity="0.61"/><rect x="297.0" y="190.1" width="13" height="67.9" fill="#3AD6C4" opacity="0.64"/><rect x="344.0" y="171.2" width="13" height="86.8" fill="#3AD6C4" opacity="0.68"/><rect x="365.0" y="171.4" width="13" height="86.6" fill="#3AD6C4" opacity="0.68"/><rect x="386.0" y="164.9" width="13" height="93.1" fill="#3AD6C4" opacity="0.70"/><rect x="407.0" y="160.6" width="13" height="97.4" fill="#3AD6C4" opacity="0.71"/><rect x="428.0" y="126.9" width="13" height="131.1" fill="#3AD6C4" opacity="0.78"/><rect x="449.0" y="171.5" width="13" height="86.5" fill="#3AD6C4" opacity="0.68"/><rect x="470.0" y="159.0" width="13" height="99.0" fill="#3AD6C4" opacity="0.71"/><rect x="491.0" y="158.9" width="13" height="99.1" fill="#3AD6C4" opacity="0.71"/><rect x="512.0" y="171.7" width="13" height="86.3" fill="#3AD6C4" opacity="0.68"/><rect x="533.0" y="137.3" width="13" height="120.7" fill="#3AD6C4" opacity="0.76"/><rect x="554.0" y="159.5" width="13" height="98.5" fill="#3AD6C4" opacity="0.71"/><rect x="575.0" y="122.1" width="13" height="135.9" fill="#3AD6C4" opacity="0.79"/><rect x="622.0" y="175.3" width="13" height="82.7" fill="#3AD6C4" opacity="0.68"/><rect x="643.0" y="149.2" width="13" height="108.8" fill="#3AD6C4" opacity="0.73"/><rect x="664.0" y="168.6" width="13" height="89.4" fill="#3AD6C4" opacity="0.69"/><rect x="685.0" y="150.1" width="13" height="107.9" fill="#3AD6C4" opacity="0.73"/><rect x="706.0" y="159.5" width="13" height="98.5" fill="#3AD6C4" opacity="0.71"/><rect x="727.0" y="163.5" width="13" height="94.5" fill="#3AD6C4" opacity="0.70"/><rect x="748.0" y="159.3" width="13" height="98.7" fill="#3AD6C4" opacity="0.71"/><rect x="769.0" y="155.5" width="13" height="102.5" fill="#3AD6C4" opacity="0.72"/><rect x="790.0" y="35.0" width="13" height="223.0" fill="#E6B75F" opacity="0.97"/><text x="796.5" y="26.0" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="10" fill="#E6B75F" letter-spacing="1">6,791</text><rect x="811.0" y="154.4" width="13" height="103.6" fill="#3AD6C4" opacity="0.72"/><rect x="832.0" y="94.3" width="13" height="163.7" fill="#3AD6C4" opacity="0.85"/><rect x="853.0" y="122.8" width="13" height="135.2" fill="#3AD6C4" opacity="0.79"/><rect x="900.0" y="131.6" width="13" height="126.4" fill="#3AD6C4" opacity="0.77"/><rect x="921.0" y="137.2" width="13" height="120.8" fill="#3AD6C4" opacity="0.76"/><rect x="942.0" y="162.5" width="13" height="95.5" fill="#3AD6C4" opacity="0.70"/><rect x="963.0" y="129.3" width="13" height="128.7" fill="#3AD6C4" opacity="0.77"/><rect x="984.0" y="141.1" width="13" height="116.9" fill="#3AD6C4" opacity="0.75"/><rect x="1005.0" y="154.1" width="13" height="103.9" fill="#3AD6C4" opacity="0.72"/><rect x="1026.0" y="143.4" width="13" height="114.6" fill="#3AD6C4" opacity="0.74"/><rect x="1047.0" y="185.7" width="13" height="72.3" fill="#3AD6C4" opacity="0.65"/><rect x="1068.0" y="177.2" width="13" height="80.8" fill="#3AD6C4" opacity="0.67"/><rect x="1089.0" y="206.1" width="13" height="51.9" fill="#3AD6C4" opacity="0.61"/><rect x="1136.0" y="183.3" width="13" height="74.7" fill="#3AD6C4" opacity="0.66"/><rect x="1157.0" y="219.9" width="13" height="38.1" fill="#3AD6C4" opacity="0.58"/><rect x="1178.0" y="194.0" width="13" height="64.0" fill="#3AD6C4" opacity="0.64"/><rect x="1199.0" y="182.9" width="13" height="75.1" fill="#3AD6C4" opacity="0.66"/><rect x="1220.0" y="231.9" width="13" height="26.1" fill="#3AD6C4" opacity="0.56"/><rect x="1241.0" y="204.3" width="13" height="53.7" fill="#3AD6C4" opacity="0.61"/><rect x="1262.0" y="205.3" width="13" height="52.7" fill="#3AD6C4" opacity="0.61"/><rect x="1283.0" y="238.2" width="13" height="19.8" fill="#3AD6C4" opacity="0.54"/><rect x="1304.0" y="209.4" width="13" height="48.6" fill="#3AD6C4" opacity="0.60"/><rect x="1325.0" y="179.4" width="13" height="78.6" fill="#3AD6C4" opacity="0.67"/><text x="188.0" y="281" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="12" fill="#9FB2C8" letter-spacing="2">Ⅰ 行业定位</text><text x="188.0" y="300" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="10" fill="#6C8098" letter-spacing="1">12 章 · 5.31 万</text><text x="466.0" y="281" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="12" fill="#9FB2C8" letter-spacing="2">Ⅱ 工程难题</text><text x="466.0" y="300" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="10" fill="#6C8098" letter-spacing="1">12 章 · 6.01 万</text><text x="744.0" y="281" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="12" fill="#9FB2C8" letter-spacing="2">Ⅲ 团队困境</text><text x="744.0" y="300" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="10" fill="#6C8098" letter-spacing="1">12 章 · 6.29 万</text><text x="1001.0" y="281" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="12" fill="#9FB2C8" letter-spacing="2">Ⅳ 设计悖论</text><text x="1001.0" y="300" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="10" fill="#6C8098" letter-spacing="1">10 章 · 5.00 万</text><text x="1237.0" y="281" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="12" fill="#9FB2C8" letter-spacing="2">Ⅴ 成长迷思</text><text x="1237.0" y="300" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="10" fill="#6C8098" letter-spacing="1">10 章 · 4.21 万</text><line x1="52" y1="258" x2="1484" y2="258" stroke="rgba(126,178,206,.4)"/></svg>
+ </div>
+ <div class="mini"><div class="panel "><div class="ph"><b>图 FIGURES / 每册</b><span>Σ 63 · 5 册</span></div><div class="bar"><s>Ⅰ</s><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="n">14</span></div><div class="bar"><s>Ⅱ</s><span class="track"><span class="fill" style="width:92.9%"></span></span><span class="n">13</span></div><div class="bar"><s>Ⅲ</s><span class="track"><span class="fill" style="width:92.9%"></span></span><span class="n">13</span></div><div class="bar"><s>Ⅳ</s><span class="track"><span class="fill" style="width:78.6%"></span></span><span class="n">11</span></div><div class="bar"><s>Ⅴ</s><span class="track"><span class="fill" style="width:85.7%"></span></span><span class="n">12</span></div></div><div class="panel gold"><div class="ph"><b>表 TABLES / 每册</b><span>Σ 96 · 5 册</span></div><div class="bar"><s>Ⅰ</s><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="n">33</span></div><div class="bar"><s>Ⅱ</s><span class="track"><span class="fill" style="width:69.7%"></span></span><span class="n">23</span></div><div class="bar"><s>Ⅲ</s><span class="track"><span class="fill" style="width:36.4%"></span></span><span class="n">12</span></div><div class="bar"><s>Ⅳ</s><span class="track"><span class="fill" style="width:57.6%"></span></span><span class="n">19</span></div><div class="bar"><s>Ⅴ</s><span class="track"><span class="fill" style="width:27.3%"></span></span><span class="n">9</span></div></div></div>
+ <div class="checks">
+  <span class="c"><span class="ok">●</span><b>CHAP</b> 56/56</span>
+  <span class="c"><span class="ok">●</span><b>FIG</b> 63/63</span>
+  <span class="c"><span class="ok">●</span><b>TAB</b> 96/96</span>
+  <span class="c"><span class="ok">●</span><b>XREF</b> 279 处，越界 <b>0</b></span>
+  <span class="c"><span class="ok">●</span><b>DUP</b> 0</span>
+  <span class="c"><span class="ok">●</span><b>STATUS</b> 定稿</span>
+ </div><div class="foot"><span>BOOK TELEMETRY / 20261213-v1</span><span class="k">manuscript → HTML → PDF</span></div></div>
+<div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></body></html></div></body></html>

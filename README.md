@@ -32,7 +32,8 @@ Markdown 是唯一内容源，HTML 由脚本生成，PDF 由 HTML 打印导出�
 | 单册 HTML | [一](output/v1-行业定位.html) · [二](output/v2-工程难题.html) · [三](output/v3-团队困境.html) · [四](output/v4-设计悖论.html) · [五](output/v5-成长迷思.html) | 屏幕阅读版：左侧固定目录（当前章高亮、小节随章展开）+ 文字型封面 + **明暗双主题切换**（跟随系统 / 本地记忆）；浏览器 `Cmd+P` 亦可打印 |
 | **合订本 HTML** | [output/全书合订本.html](output/全书合订本.html) | 屏幕阅读版合订本 |
 | 构建索引 | [output/index.html](output/index.html) | 五册入口 + 封面墙 + 印刷稿入口（内部用，不上线） |
-| 海报 | [design/book-poster.png](design/book-poster.png) · [HTML 源文件](design/book-poster.html) | 16:9，3200×1800；深色高对比 + 科技感；左栏脉络与金句，右栏五册结构 |
+| 海报 · 主视觉 | [design/book-poster.png](design/book-poster.png) · [HTML 源文件](design/book-poster.html) | 16:9，3200×1800；深色高对比 + 科技感；左栏脉络与金句，右栏五册结构 |
+| 海报 · 数据组（4 张） | [design/posters/](design/posters/)（PNG + HTML 源） | 同为 16:9 / 3200×1800：① 数据总览（56 章密度谱 + 图表密度）② 五册认知栈（L1–L5 层宽递增）③ 56 章全索引（五列）④ 三种读法（线性 / 跳读 / 共读）。数字由 `tools/posters.py` 现场复算 |
 
 ## 目录
 
@@ -61,6 +62,7 @@ tools/
   merge_cover.py    文字封面 PDF 合到正文首页，产出 output/pdf/ 下的最终稿
   outline.py        把章级大纲写成 PDF 书签（读 .outline-*.json，自动补封面页偏移）
   site.py           站点首页 output/site.html（数字全部现场复算）
+  posters.py        四张海报：读 manuscript 现场算数 → HTML，--shot 出 2x PNG
   shot.js           任意 HTML → 精确尺寸 PNG（CDP，指定视口与 clip）
   check_refs.py     287 处"第 N 章"引用逐条定位到目标章，列出待人工判断的条目
   audit_book.py     结构体检：章号/骨架/小节编号/图表计数/跨册重复句/册名写法
@@ -68,6 +70,7 @@ tools/
 design/
   covers/           六张封面 HTML 源文件（v1..v5、all）
   book-poster.html  16:9 海报源文件
+  posters/          四张 16:9 科技风海报（HTML 源 + PNG，3200×1800）
 output/
   v1-行业定位.html … v5-成长迷思.html   自动生成，勿手改
   全书合订本.html
