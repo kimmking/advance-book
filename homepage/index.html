@@ -16,7 +16,7 @@
     --ink:#e9f1ff; --soft:#a8b8d6; --mute:#7183a4;
     --line:rgba(125,165,225,.16); --line-h:rgba(62,224,240,.48);
     --grid:rgba(120,160,220,.055); --tint:rgba(125,165,225,.055);
-    --cyan:#3ee0f0; --blue:#5b9dff; --purple:#a98bff; --gold:#e6b75f;
+    --cyan:#3ee0f0; --blue:#5b9dff; --purple:#a98bff; --gold:#e6b75f; --pink:#ff6fa5;
     --ink-grad:linear-gradient(100deg,#eaf6ff 0%,#8fe9ff 46%,#7aa8ff 100%);
     --brand-grad:linear-gradient(120deg,#3ee0f0,#5b9dff 52%,#a98bff);
     --shadow:0 16px 44px rgba(0,0,0,.34);
@@ -30,7 +30,7 @@
     --ink:#0d1b30; --soft:#405475; --mute:#7d8fab;
     --line:rgba(30,80,150,.16); --line-h:rgba(8,145,178,.52);
     --grid:rgba(40,90,160,.07);
-    --cyan:#0891b2; --blue:#2563eb; --purple:#7c3aed; --gold:#b07a17;
+    --cyan:#0891b2; --blue:#2563eb; --purple:#7c3aed; --gold:#b07a17; --pink:#db2777;
     --ink-grad:linear-gradient(100deg,#0d1b30,#0e7490 55%,#2563eb);
     --brand-grad:linear-gradient(120deg,#0891b2,#2563eb 55%,#7c3aed);
     --shadow:0 14px 38px rgba(30,60,110,.10);
@@ -137,6 +137,7 @@
   .c-kk .ic svg{color:var(--purple)}
   .c-pub .ic svg{color:var(--gold)}
   .c-perf .ic svg{color:var(--blue)}
+  .c-bible .ic svg{color:var(--pink)}
   .card h3{font-size:19px;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .card h3 small{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--mute);font-weight:500;
     border:1px solid var(--line);border-radius:5px;padding:2px 7px}
@@ -222,6 +223,20 @@
   <section id="works">
     <div class="sec-head"><span class="num">02 /</span><h2>作品与系列</h2><em>WORKS</em><span class="rule"></span></div>
     <div class="grid">
+      <a class="card c-bible" href="/ai-agent-bible/">
+        <div class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5z"/><path d="M7 8h2M7 11h2M15 8h2M15 11h2"/>
+          </svg>
+        </div>
+        <div>
+          <h3>AI Agent 原理与实践 <small>新书 · 三语</small></h3>
+          <p class="lead">把五个系列、92 讲课件重组成一本体系化的书——六篇 39 章、约 27.4 万字，中英日三语在线可读。</p>
+          <p class="detail"><span class="tag">内容 · 特点</span>从大模型原理、Prompt 与 RAG，到工具调用 / MCP、多智能体协作、生产落地与源码解剖；59 张配图、附录 A–D 齐全，提供在线阅读与可打印 PDF，配套目录导航与全书结构图。</p>
+        </div>
+        <span class="go">→</span>
+      </a>
+
       <a class="card c-ai" href="/ai/">
         <div class="ic">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
